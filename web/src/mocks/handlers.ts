@@ -8,6 +8,7 @@ import { mockCompany, mockCsv, mockExplain, mockDistribution, mockHistoryPoints,
 import { mockPresets } from "./presets";
 import { MockNebula, type NebulaMockFile, readPlain } from "./nebula";
 import { decide, getDebate, listDebates, roomReport } from "./room";
+import { act as actOnLesson, lessons } from "./lessons";
 import { noFundYet, readScenario, startFreshFund } from "./scenario";
 import { mockSnapshot } from "./store";
 import { type SavedSample, mockUserStore, type MockResult } from "./user";
@@ -323,6 +324,24 @@ export const handlers: HttpHandler[] = [
   http.get("*/api/fund/nav", async () => (await gate()) ?? noFund() ?? HttpResponse.json((await import("../../mocks/fund_nav.json")).default)),
   // The scorecard the engine computes for the illustrative fund (WT-63's export, shown by WT-69).
   http.get("*/api/fund/reviews/next", async () => (await gate()) ?? noFund() ?? HttpResponse.json((await import("../../mocks/fund_next_reviews.json")).default)),
+  // WT-67: the lessons queue (mocks/lessons.ts). ?mock=empty serves the illustrative fund's own
+  // queue, empty with the engine's reason; before a fresh fund starts, the engine's no-fund answer.
+  http.get("*/api/fund/lessons", async () => {
+    const blocked = await gate();
+    if (blocked) return blocked;
+    return HttpResponse.json(await lessons(noFundYet() ? "no_fund" : readScenario() === "empty" ? "fund" : "example"));
+  }),
+  http.post("*/api/fund/lessons/:lessonId/:action", async ({ params, request }) => {
+    const blocked = await gate();
+    if (blocked) return blocked;
+    const none = noFund();
+    if (none) return none;
+    const action = String(params.action);
+    if (action !== "approve" && action !== "retire") return error(404, "NOT_FOUND", `No route /api/fund/lessons/{id}/${action}`);
+    const body = (await request.json().catch(() => null)) as { reason?: string | null } | null;
+    const res = await actOnLesson(String(params.lessonId), action, body?.reason ?? null);
+    return "ok" in res ? HttpResponse.json(res.ok) : error(res.status, res.code, res.message);
+  }),
   http.get("*/api/fund/scorecard", async () => (await gate()) ?? noFund() ?? HttpResponse.json((await import("../../mocks/fund_scorecard.json")).default)),
   http.get("*/api/fund/ledger", async () => (await gate()) ?? noFund() ?? HttpResponse.json((await import("../../mocks/fund_ledger.json")).default)),
   http.post("*/api/fund/init", async () => {

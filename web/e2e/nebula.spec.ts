@@ -3,7 +3,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 // Nebula's record (WT-69): the scorecard on /fund, a holding's thesis, holding reviews and no-action
 // debates in the agent room. The room mock is hand-built from recorded debates (mocks/room.ts).
-// There is no lessons queue until WT-67: /fund/lessons is absent, not a stub.
+// The lessons queue (WT-67): /fund/lessons, reached from /fund, served from the engine's export.
 
 const HOLD = "000000000000000000000000b2d05e28";
 const REVIEW_TRADE = "000000000000000000000000ee6b2894";
@@ -131,11 +131,32 @@ test.describe("desktop", () => {
     await expect(why.locator('[data-next-review="ADBE"]')).toContainText("doesn't list ADBE: it lists the fund's holdings only, so ADBE has no next review.");
   });
 
-  test("there is no lessons queue until WT-67", async ({ page }) => {
-    const res = await page.goto("/fund/lessons?mock=ok");
-    expect(res?.status()).toBe(404);
+  test("the lessons queue: approve with a confirm, cited decisions, the empty state's reason", async ({ page }) => {
     await page.goto("/fund?mock=ok");
-    await expect(page.getByRole("link", { name: /lessons/i })).toHaveCount(0);
+    await page.getByRole("link", { name: "Lessons", exact: true }).click();
+    await page.waitForURL("**/fund/lessons");
+    await expect(page.getByRole("heading", { level: 1, name: "Lessons" })).toBeVisible();
+    const waiting = page.getByRole("region", { name: "Waiting for you" });
+    const proposed = waiting.locator('[data-lesson][data-status="proposed"]').first();
+    await expect(proposed).toContainText("Cites 5 matured decisions");
+    await expect(proposed.getByRole("link", { name: /^ADBE · buy · / })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Active" })).toHaveCount(0); // none approved yet
+    await axe(page, "/fund/lessons");
+    // Approval is a deliberate act: a confirm that says what it does, then the lesson is active.
+    await proposed.getByRole("button", { name: "Approve" }).click();
+    const dialog = page.getByRole("dialog", { name: "Approve this lesson?" });
+    await expect(dialog).toContainText("never changes a limit");
+    await axe(page, "/fund/lessons with the confirm open");
+    await dialog.getByRole("button", { name: "Approve the lesson" }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(waiting.locator("[data-lessons-empty]")).toBeVisible();
+    const active = page.getByRole("region", { name: "Active" }).locator('[data-status="active"]');
+    await expect(active).toHaveCount(1);
+    await expect(active).toContainText("90 days left");
+    await expect(active.getByRole("button", { name: "Retire" })).toBeVisible();
+    // The illustrative fund's own queue is empty, and says why.
+    await page.goto("/fund/lessons?mock=empty");
+    await expect(page.locator("[data-lessons-empty]")).toContainText("No reflection has run yet");
   });
 });
 

@@ -186,9 +186,14 @@ export function FundPage() {
           )
         }
         actions={
-          <Link href="/fund/room" className="inline-flex h-ctl items-center rounded-control border border-line-strong bg-paper px-3 text-label text-ink-soft hover:border-ink-soft">
-            Agent room
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/fund/room" className="inline-flex h-ctl items-center rounded-control border border-line-strong bg-paper px-3 text-label text-ink-soft hover:border-ink-soft">
+              Agent room
+            </Link>
+            <Link href="/fund/lessons" className="inline-flex h-ctl items-center rounded-control border border-line-strong bg-paper px-3 text-label text-ink-soft hover:border-ink-soft">
+              Lessons
+            </Link>
+          </div>
         }
       />
       <div className="mx-auto w-full max-w-290 space-y-6 px-4 pb-16 sm:px-10">

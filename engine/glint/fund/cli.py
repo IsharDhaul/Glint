@@ -31,6 +31,7 @@ from glint.fund.audit import AuditResult
 from glint.fund.engine import SessionResult
 from glint.fund.prices import PriceBook
 from glint.fund.views import nav_points
+from glint.memory import cli as memory_cli
 from glint.scorecard import cli as scorecard_cli
 from glint.user.db import UserDatabase
 
@@ -370,3 +371,5 @@ def _short(ref: object) -> str:
 app.add_typer(agents_cli.run_app, name="run")
 app.add_typer(agents_cli.review_app, name="review")  # WT-66
 app.add_typer(scorecard_cli.app, name="scorecard")  # WT-63
+app.command(name="thesis")(memory_cli.thesis)  # WT-67
+app.add_typer(memory_cli.lessons_app, name="lessons")  # WT-67

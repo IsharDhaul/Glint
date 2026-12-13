@@ -65,7 +65,9 @@ def test_the_fired_review_batches_its_analyst_turn_and_comes_out_the_same(
     batched = [c for c in calls if c[1] is not None]
     [(purpose, batch_id, cost, attempts)] = batched  # only the analyst's review turn batched
     assert purpose == REVIEW_PURPOSE and (batch_id or "").startswith("msgbatch_replay_")
-    assert cost > 0 and attempts == 1
+    # Two attempts: the recorded answer (2026-12-13) invented two figures and grounding asked
+    # once more, as it does for a live answer; the retry passed.
+    assert cost > 0 and attempts == 2
     assert {c[0] for c in calls if c[1] is None} >= {"agent_risk", "agent_pm"}  # the room: live
 
 

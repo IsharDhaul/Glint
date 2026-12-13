@@ -87,6 +87,10 @@ BUILT: set[tuple[str, str]] = {
     ("DELETE", "/api/nebula/conversations/{conversation_id}"),  # WT-71
     ("POST", "/api/nebula/conversations/{conversation_id}/messages"),  # WT-71
     ("GET", "/api/nebula/conversations/{conversation_id}/events"),  # WT-71
+    ("GET", "/api/fund/theses/{ticker}"),  # WT-67
+    ("GET", "/api/fund/lessons"),  # WT-67
+    ("POST", "/api/fund/lessons/{lesson_id}/approve"),  # WT-67
+    ("POST", "/api/fund/lessons/{lesson_id}/retire"),  # WT-67
 }
 STILL_STUBBED = [s for s in PLAN_STUBS if (s[0], s[1]) not in BUILT]
 

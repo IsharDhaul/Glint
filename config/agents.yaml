@@ -30,14 +30,14 @@ reviews:                          # holding reviews (NEBULA.md N4, decisions/WT-
     volatility_history_sessions: 756       # about three years of readings for the percentile
     volatility_min_history_sessions: 252   # fewer than a year of readings: no percentile
 
-lessons:                          # theses and lessons (NEBULA.md N5, N6); WT-67 sets these
-  every_days: null                # a scheduled reflection runs this many days after the last
-  matured_horizon_days: null      # a decision has matured when this outcome review exists
-  min_decisions: null             # a lesson cites at least this many matured decisions
-  max_proposed: null              # lessons one reflection may propose
-  expiry_days: null               # an approved lesson is active this many days
-  max_active: null                # active lessons at once
-  max_tokens: null                # the active lessons together, in a prompt
+lessons:                          # theses and lessons (NEBULA.md N5, N6; WT-67)
+  every_days: 7                   # a scheduled reflection runs this many days after the last
+  matured_horizon_days: 30        # a decision has matured when this outcome review exists
+  min_decisions: 3                # a lesson cites at least this many matured decisions
+  max_proposed: 3                 # lessons one reflection may propose
+  expiry_days: 90                 # an approved lesson is active this many days
+  max_active: 10                  # active lessons at once
+  max_tokens: 1000                # the active lessons together, in a prompt
 
 autonomy_gate:                  # both must hold before autonomous mode can be switched on
   min_days_since_first_decision: 90

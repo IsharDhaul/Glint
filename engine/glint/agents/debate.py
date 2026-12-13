@@ -143,6 +143,8 @@ from glint.llm import format as fmt
 from glint.llm.client import Completion, Gateway
 from glint.llm.grounding import TickerResolver
 from glint.llm.ladder import Work
+from glint.memory import lessons as memory_lessons
+from glint.memory import theses
 from glint.research.digest import Digest
 from glint.research.store import get_digest, get_report, latest_report
 from glint.user.db import UserDatabase
@@ -602,6 +604,10 @@ class _Debate:
         cfg = r.config.debate
         with closing(r.connect()) as con:
             hist = ins.history(con, r.owner_id, p.fund_id, p.cik)
+            thesis = theses.latest(con, r.owner_id, p.fund_id, p.cik)
+        extra: dict[str, Any] = {}
+        if thesis is not None:  # WT-67 (N5): the latest version, never an earlier turn's prose
+            extra[theses.PROMPT_KEY] = theses.prompt_view(thesis)
         return {
             "ticker": p.ticker,
             "company": self.digest.company.display_name or self.digest.company.name,
@@ -615,7 +621,19 @@ class _Debate:
                 cfg.correlation_sessions,
             ),
             "earlier_decisions_on_this_company": hist,
+            **extra,
         }
+
+    def lessons(self) -> dict[str, Any]:
+        """The approved, unexpired lessons under their one heading (WT-67, N6), for the analyst
+        and the PM; empty when none is active, so the inputs are what they were before."""
+        r = self.room
+        with closing(r.connect()) as con:
+            block = memory_lessons.for_prompt(
+                con, r.owner_id, self.record.proposal.fund_id, self.state.session,
+                r.config.lessons,
+            )  # fmt: skip
+        return {} if block is None else {memory_lessons.PROMPT_KEY: block}
 
     def turn(
         self, role: AgentRole, inputs: dict[str, Any]
@@ -696,6 +714,14 @@ class _Debate:
                 output=None if answer is None else answer.model_dump(mode="json"),
                 llm_call_id=c.call_id, rec=r.rec,
             )  # fmt: skip
+            if role is AgentRole.ANALYST and answer is not None:
+                p = self.record.proposal
+                theses.write(
+                    con, r.owner_id, fund_id=p.fund_id, cik=p.cik, ticker=p.ticker,
+                    direction=p.direction, proposal_id=self.pid, turn_id=tid, answer=answer,
+                    revision=revision, model=c.model, prompt_version=c.prompt_version,
+                    build_id=r.prices.build_id, session=self.state.session,
+                )  # fmt: skip
             if ruling is not None and self.review is not None and self.turns == 1:
                 # The review's answer, a hold or a trade: one REVIEW event, with the turn.
                 assert isinstance(answer, ReviewHold | ReviewTrade)
@@ -904,6 +930,7 @@ def _play(d: _Debate) -> None:
         return
 
     base = d.base_inputs()
+    lessons = d.lessons()  # the analyst's and the PM's only (WT-67)
     now = ins.headroom(d.state, p.ticker, d.sector)
     limits_now = {"largest_size_every_limit_allows": fmt.format_frac(now.max_size)}
     shared: dict[str, Any] = {}  # what a review's risk manager and PM read besides the debate
@@ -918,6 +945,7 @@ def _play(d: _Debate) -> None:
             "requested_action": p.action.value,
             "limits_now": limits_now,
             "allowed": allowed,
+            **lessons,
         }
     else:
         view = ins.review_view(d.review, current, room.prices)
@@ -931,6 +959,7 @@ def _play(d: _Debate) -> None:
                 "exit_trigger_kinds": EXIT_TRIGGER_KINDS,
                 "hold_reasons": {code.value: why for code, why in HOLD_REASONS.items()},
             },
+            **lessons,
         }
         shared = {"review": {"what_this_is": REVIEW_NOTE, **view}}
     answer, _ = d.turn(AgentRole.ANALYST, analyst_inputs)
@@ -991,6 +1020,7 @@ def _play(d: _Debate) -> None:
             "debate": debate,
             "limit_check": ins.check_view(check, current, latest.size),
             "checked_size": fmt.format_frac(size),
+            **lessons,
         },
     )
 
