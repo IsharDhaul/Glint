@@ -1,22 +1,23 @@
 "use client";
 
 import * as RadixSelect from "@radix-ui/react-select";
-import { Icon } from "@/components/ui/Icon";
 import { EFFORT_LABEL, type Effort } from "@/lib/nebula/chat";
 import { useNebulaChoice } from "@/lib/nebula/useChoice";
 
 // The composer's two pickers (CHAT.md A4, C4): the model by Anthropic's name and the effort by
 // Anthropic's levels, from GET /api/nebula/options. The last choice is kept per browser. Each
 // button is as wide as its widest label, so changing the choice never moves anything beside it.
-// Radix Select's own behaviour and motion; none added.
+// Under the box, as Claude's are (WT-75): plain words, the model in ink and the effort quieter,
+// with an outline only under the pointer or while open (the `ghost` utility). Radix Select's own
+// behaviour and motion; none added.
 
-function Picker<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: readonly { value: T; label: string }[] }) {
+function Picker<T extends string>({ label, value, onChange, options, quiet = false }: { label: string; value: T; onChange: (v: T) => void; options: readonly { value: T; label: string }[]; quiet?: boolean }) {
   return (
     <RadixSelect.Root value={value} onValueChange={(v) => onChange(v as T)}>
       <RadixSelect.Trigger
         aria-label={label}
         title={label}
-        className="inline-flex h-9.5 items-center gap-1.5 rounded-full bg-ground/55 px-3.5 text-label text-ink-soft ring-1 ring-line transition-colors duration-(--dur-fast) hover:text-ink hover:ring-line-strong data-[state=open]:text-ink data-[state=open]:ring-line-strong"
+        className={`ghost inline-flex h-9 items-center px-2.5 text-prose ${quiet ? "text-muted" : "text-ink"}`}
       >
         {/* Every label stacked in one cell, the unchosen ones invisible: the cell is the widest. */}
         <span className="grid text-left">
@@ -29,9 +30,6 @@ function Picker<T extends string>({ label, value, onChange, options }: { label: 
             <RadixSelect.Value />
           </span>
         </span>
-        <RadixSelect.Icon className="text-muted">
-          <Icon name="chevron-down" />
-        </RadixSelect.Icon>
       </RadixSelect.Trigger>
       <RadixSelect.Portal>
         <RadixSelect.Content position="popper" sideOffset={6} className="z-50 min-w-(--radix-select-trigger-width) rounded-panel bg-raised p-1 shadow-lift">
@@ -56,7 +54,7 @@ export function NebulaPickers() {
   return (
     <>
       <Picker label="Model" value={choice.model} onChange={(model) => setChoice({ ...choice, model })} options={o.models.map((m) => ({ value: m.id, label: m.label }))} />
-      <Picker<Effort> label="Effort" value={choice.effort} onChange={(effort) => setChoice({ ...choice, effort })} options={o.efforts.map((e) => ({ value: e, label: EFFORT_LABEL[e] }))} />
+      <Picker<Effort> quiet label="Effort" value={choice.effort} onChange={(effort) => setChoice({ ...choice, effort })} options={o.efforts.map((e) => ({ value: e, label: EFFORT_LABEL[e] }))} />
     </>
   );
 }

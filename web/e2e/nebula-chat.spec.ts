@@ -63,7 +63,8 @@ async function open(page: Page, query = "") {
   await page.goto(`/nebula?mock=ok${query}`);
   // A new chat takes the caret, except on a touch screen, where a tap on the box does (WT-74).
   if (!(await page.evaluate(() => matchMedia("(pointer: coarse)").matches))) await expect(composer(page)).toBeFocused();
-  await expect(page.locator("[data-cost-line]")).toBeVisible();
+  // The pickers are the last thing the new chat waits for (the cost line waits for words, WT-75).
+  await expect(page.getByRole("combobox", { name: "Model" })).toBeVisible();
 }
 
 async function ask(page: Page, text = Q) {
@@ -129,15 +130,38 @@ test.describe("desktop", () => {
     await expect(reply.locator('[aria-live="polite"] > [data-answer], [aria-live="polite"] [data-answer]')).toBeVisible({ timeout: 15_000 });
   });
 
-  test("the example chips fill the composer and send nothing", async ({ page }) => {
+  // WT-75: Claude's new chat. Three cards across the top, the mark and "Let's invest", the box with
+  // a still placeholder, the pickers as plain words under it; no example chips.
+  test("the new chat: three cards, Let's invest, a still placeholder, no chips; nothing is written", async ({ page }) => {
     const writes = watchWrites(page);
     await open(page);
-    await page.getByRole("list", { name: "Examples" }).getByRole("button").first().click();
-    await expect(composer(page)).not.toHaveValue("");
-    await expect(composer(page)).toBeFocused();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Let’s invest");
+    await expect(page.locator("[data-nebula-mark]")).toBeAttached();
+    await expect(composer(page)).toHaveAttribute("placeholder", "How can I help you today?");
+    await expect(page.getByRole("list", { name: "Examples" })).toHaveCount(0);
+    const cards = page.getByRole("region", { name: "Overview" }).getByRole("link");
+    await expect(cards).toHaveCount(3);
+    await expect(cards.nth(1)).toHaveAttribute("href", "/fund");
+    await expect(cards.nth(2)).toHaveAttribute("href", /^\/fund\/room/);
+    // A quiet picker: no outline at rest, one under the pointer.
+    const model = page.getByRole("combobox", { name: "Model" });
+    const outline = () => model.evaluate((el) => getComputedStyle(el).outlineColor);
+    const rest = await outline();
+    await model.hover();
+    await expect.poll(outline).not.toBe(rest);
     await page.waitForTimeout(400);
     expect(writes).toEqual([]);
     await expect(page).toHaveURL(/\/nebula\?mock=ok$/);
+  });
+
+  test("the stock card is the company last opened, with its change over the window", async ({ page }) => {
+    await page.goto("/screener/SYN0002?mock=ok");
+    // The page's heading comes before the company's data; the visit is noted once the data is in.
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("glint.lastCompany.v1"))).toContain('"ticker":"SYN0002"');
+    await open(page);
+    const card = page.getByRole("region", { name: "Overview" }).getByRole("link").first();
+    await expect(card).toHaveAttribute("href", "/screener/SYN0002");
+    await expect(card).toHaveAccessibleName(/^Last viewed: SYN0002, .+ (up|down|flat) \d+(\.\d+)?% over \d+ sessions\.$/);
   });
 
   test("opening the page or a stored chat calls no model and writes nothing", async ({ page }) => {
@@ -191,6 +215,9 @@ test.describe("desktop", () => {
     const effort = page.getByRole("combobox", { name: "Effort" });
     await expect(model).toHaveText("Sonnet 5.5", { useInnerText: true });
     await expect(effort).toHaveText("Medium", { useInnerText: true });
+    // An empty box says no cost (WT-75); words in it do.
+    await expect(page.locator("[data-cost-line]")).toHaveCount(0);
+    await composer(page).fill("What protects Adobe's margin?");
     await expect(page.locator('[data-cost-line="estimate"]')).toHaveText("About $0.02 a reply with Sonnet 5.5: the average of its 3 replies in your recent chats this month.");
     const width = (await model.boundingBox())!.width;
 
@@ -320,7 +347,9 @@ test.describe("desktop", () => {
         if (t && w.__lines.at(-1) !== t) w.__lines.push(t);
       }).observe(document, { subtree: true, childList: true, characterData: true });
     });
-    await open(page);
+    await page.goto("/nebula?mock=ok");
+    await composer(page).fill("What protects Adobe's margin?");
+    await expect(page.locator("[data-cost-line]")).toBeVisible();
     await page.waitForTimeout(800);
     expect(await page.evaluate(() => (window as unknown as { __lines: string[] }).__lines)).toEqual(["About $0.02 a reply with Sonnet 5.5: the average of its 3 replies in your recent chats this month."]);
   });

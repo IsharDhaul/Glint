@@ -4,6 +4,7 @@ import Link from "next/link";
 import { type FormEvent, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
+import { Icon } from "@/components/ui/Icon";
 import { ErrorState } from "@/components/ui/States";
 import { notify } from "@/components/ui/Toast";
 import { ApiError } from "@/lib/api/client";
@@ -37,9 +38,10 @@ export function ChatList({ chats, error, onRetry, current, go }: { chats: Summar
             e.preventDefault();
             go(null);
           }}
-          className="inline-flex items-center gap-1.5 text-label text-brand underline underline-offset-2 aria-[current=page]:text-ink aria-[current=page]:no-underline"
+          className="ghost -mr-2.5 inline-flex h-8 items-center gap-1.5 px-2.5 text-label text-ink-soft aria-[current=page]:text-ink"
           data-new-chat
         >
+          <Icon name="plus" className="text-[0.875rem]" />
           New chat
         </Link>
       </div>
@@ -84,7 +86,7 @@ function ChatRow({ chat, here, go }: { chat: Summary; here: boolean; go: Go }) {
     requestAnimationFrame(() => (deleted ? document.querySelector<HTMLElement>("[data-new-chat]") : trigger.current)?.focus());
   };
   return (
-    <li data-chat={chat.id} className={`group relative flex ${ROW_H} items-center rounded-control transition-colors duration-150 hover:bg-dune/60 ${here ? "bg-dune ring-1 ring-line-strong" : ""}`}>
+    <li data-chat={chat.id} className={`group relative flex ${ROW_H} items-center rounded-control outline-1 -outline-offset-1 outline-transparent transition-[outline-color,background-color] duration-(--dur-fast) hover:bg-ground/40 hover:outline-line-strong ${here ? "bg-dune ring-1 ring-line-strong" : ""}`}>
       <Link
         href={`/nebula/${encodeURIComponent(chat.id)}`}
         aria-current={here ? "page" : undefined}
@@ -201,7 +203,7 @@ function RowMenu({ title, triggerRef, onRename, onDelete }: { title: string; tri
             setOpen(true);
           }
         }}
-        className="mr-1 inline-flex size-7 items-center justify-center rounded-control text-muted opacity-0 transition-opacity duration-150 group-hover:opacity-100 hover:bg-dune hover:text-ink focus-visible:opacity-100 aria-expanded:opacity-100 pointer-coarse:opacity-100 group-has-[[aria-current=page]]:opacity-100"
+        className="mr-1 inline-flex size-7 items-center justify-center rounded-control text-muted opacity-0 outline-1 -outline-offset-1 outline-transparent transition-[opacity,outline-color] duration-150 group-hover:opacity-100 hover:text-ink hover:outline-line-strong focus-visible:opacity-100 aria-expanded:opacity-100 pointer-coarse:opacity-100 group-has-[[aria-current=page]]:opacity-100"
       >
         <span aria-hidden className="flex gap-0.5">
           <span className="size-[3px] rounded-full bg-current" />

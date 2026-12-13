@@ -13,6 +13,7 @@ export type IconName =
   | "check"
   | "cross"
   | "arrow-up"
+  | "plus"
   | "arrow-down"
   | "caret-up"
   | "caret-down"
@@ -45,6 +46,7 @@ const PATHS: Record<IconName, ReactNode> = {
   ),
   check: <path d="M3 8.5l3.5 3.5L13 4.5" />,
   "arrow-up": <path d="M8 13V3M4 7l4-4 4 4" />,
+  plus: <path d="M8 3v10M3 8h10" />,
   "arrow-down": <path d="M8 3v10M4 9l4 4 4-4" />,
   "caret-up": <path d="M4 10l4-4 4 4" />,
   "caret-down": <path d="M4 6l4 4 4-4" />,

@@ -2,9 +2,10 @@
 
 import { Icon } from "@/components/ui/Icon";
 import dynamic from "next/dynamic";
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Figures } from "./Figures";
 import { shownName } from "@/lib/names";
+import { recordCompany } from "@/lib/lastCompany";
 import { CATEGORY_LABEL } from "@/lib/labels";
 import { MetricValue } from "@/components/ui/MetricValue";
 import { NullValue } from "@/components/ui/NullValue";
@@ -74,6 +75,13 @@ export function CompanyView({
 }) {
   const defs = useMemo(() => new Map(metrics.map((m) => [m.id, m])), [metrics]);
   const c = data.company;
+  // The last company opened, page or drawer, is the first card on Nebula's new chat (WT-75).
+  // A filer with no ticker has no prices and no page by ticker, so it isn't recorded.
+  const shown = shownName(c);
+  const ticker = c.primary_ticker ?? c.tickers[0] ?? null;
+  useEffect(() => {
+    if (ticker) recordCompany(ticker, shown);
+  }, [ticker, shown]);
 
   return (
     <SectionLevel.Provider value={variant === "page" ? 2 : 3}>

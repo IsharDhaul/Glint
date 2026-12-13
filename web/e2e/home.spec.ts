@@ -151,13 +151,13 @@ test.describe("home", () => {
     await expect(page).toHaveTitle("Glint · Your own Analyst");
   });
 
-  test("both of Home's bars are the composer's width, 712 px, so the bar only moves on the way (1440)", async ({ page }) => {
+  test("both of Home's bars are the composer's width, 672 px (WT-75, Claude's), so the bar only moves on the way (1440)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/?mock=ok");
     await page.waitForLoadState("networkidle");
-    for (const id of ["#ask", "#ask-close"]) expect((await page.locator(`form:has(${id})`).boundingBox())!.width).toBe(712);
+    for (const id of ["#ask", "#ask-close"]) expect((await page.locator(`form:has(${id})`).boundingBox())!.width).toBe(672);
     await page.goto("/nebula?mock=ok");
-    expect((await page.locator("form:has(#nebula-composer)").boundingBox())!.width).toBe(712);
+    expect((await page.locator("form:has(#nebula-composer)").boundingBox())!.width).toBe(672);
   });
 
   for (const [prompt, href, where, link] of EXAMPLES) {

@@ -351,3 +351,69 @@ html[data-motion="reduce"] .press:active {
   size: 10in 5.625in;
   margin: 0;
 }
+
+/* A quiet control (WT-75, Nebula's new chat): no box at rest, an outline and a faint fill under
+   the pointer or while its menu is open, as Claude's are. An outline, not a box-shadow, so the
+   focus ring (a box-shadow) still shows over it. Hover only where there is a pointer to hover. */
+@utility ghost {
+  border-radius: var(--radius-control);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition:
+    outline-color var(--dur-fast) var(--ease-standard),
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+  @media (hover: hover) {
+    &:hover {
+      outline-color: var(--line-strong);
+      background-color: color-mix(in oklab, var(--ground) 40%, transparent);
+      color: var(--ink);
+    }
+  }
+  &[data-state="open"] {
+    outline-color: var(--line-strong);
+    background-color: color-mix(in oklab, var(--ground) 40%, transparent);
+    color: var(--ink);
+  }
+  &:active {
+    background-color: color-mix(in oklab, var(--ground) 60%, transparent);
+  }
+}
+
+/* Nebula's mark (WT-75, MOTION.md §9b): the Southern Ring turns once in two minutes and breathes
+   on an ambient period; while a reply is on its way the breath quickens to the ambient floor.
+   Transform and opacity only; paused off screen (data-paused); the reduced-motion rules above
+   still it at its first frame, a settled ring. */
+@keyframes mark-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes mark-breathe {
+  from {
+    scale: 1;
+    opacity: 0.5;
+  }
+  to {
+    scale: 1.06;
+    opacity: 0.9;
+  }
+}
+.nebula-mark-photo {
+  mix-blend-mode: screen;
+  animation: mark-turn 120s linear infinite;
+}
+.nebula-mark-glow {
+  background: radial-gradient(closest-side in oklab, color-mix(in oklab, var(--brand) 45%, transparent), transparent);
+  animation: mark-breathe 6s var(--ease-standard) infinite alternate;
+}
+.nebula-mark[data-working] .nebula-mark-glow {
+  animation-duration: var(--dur-ambient);
+}
+.nebula-mark[data-paused] :is(.nebula-mark-photo, .nebula-mark-glow) {
+  animation-play-state: paused;
+}
+/* On a light theme, screening would wash the ring out: it sits on its own dark disc instead. */
+:is([data-theme="assay"], [data-theme="paper"]) .nebula-mark-photo {
+  mix-blend-mode: normal;
+}

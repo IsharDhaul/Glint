@@ -339,6 +339,10 @@
   --text-headline: 2.75rem;
   --text-headline--line-height: 3.125rem;
   --text-headline--letter-spacing: -0.025em;
+  /* Nebula's greeting, "Let's invest" (WT-75): the wordmark serif at Claude's greeting size */
+  --text-greeting: 2.5rem;
+  --text-greeting--line-height: 2.75rem;
+  --text-greeting--letter-spacing: -0.01em;
   /* a page's lead, under its h1 */
   --text-lead: 1.1875rem;
   --text-lead--line-height: 1.75rem;

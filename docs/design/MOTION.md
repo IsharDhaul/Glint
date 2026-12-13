@@ -194,6 +194,18 @@ The support lands by 400 ms, with the bar: nothing is still moving after the lea
 
 **Feel check.** Step through a recording between 300 and 500 ms: the ring should close on the bar as it lands, not after. The spiral should read as one turn of a galaxy, not as a drain.
 
+## 9b. Nebula's mark
+
+Agreed 13 Dec 2026 (WT-75, DUNE.md D13). The graded Southern Ring beside "Let's invest", 48 px.
+
+| What | Motion | Why |
+|---|---|---|
+| The photo | one turn every 120 s, linear, forever | ambient: slower than anything else on the page |
+| The glow behind it | scale 1 → 1.06 and opacity 0.5 → 0.9, 6 s each way, `standard`, alternating | within the twinkle period (6 to 18 s) |
+| While a message is on its way | the glow's period drops to `ambient` (2.4 s) | the page also says it in words (§1 rule 5) |
+
+Transform and opacity only; paused off screen. Reduced motion: still, at the first frame. On a light theme the photo isn't screened (it would wash out) and sits on its own dark disc.
+
 ## 10. How to build it
 
 | Option | For | Against | Verdict |

@@ -32,6 +32,7 @@ Glint is a tool for analysts. The home page is a prompt: you ask, the agent answ
 | D10 | Titles and main figures are larger; captions and labels smaller. | Hierarchy was flat. |
 | D11 | (11 Dec 2026) Spark is retired. Nebula is the only product name; models and effort are shown by Anthropic's names. Replaces the Spark half of D5 and §1's "names only". | Ishar's call: one name to learn, and the model you pick is the model you see. |
 | D12 | (11 Dec 2026) Nebula has its own page, `/nebula`, laid out like a chat, with a model behind it. Home's bar carries you there as you type. | See `docs/nebula/CHAT.md`; the arrival is `MOTION.md` §9a. |
+| D13 | (13 Dec 2026) Nebula's new chat is laid out like Claude's: three cards across the top (the stock last viewed, the fund against SPY, the fund's latest call), Nebula's mark (the Southern Ring, graded) beside **Let's invest** in the wordmark serif, one boxed composer saying "How can I help you today?", the model and effort as plain words under it. No example chips, no lead. Quiet controls show an outline only under the pointer (the `ghost` utility). The composer is 672 px on Home and `/nebula`. | Ishar's call, from a screenshot of Claude's new chat; WT-75. |
 
 D6 changes a line in `CLAUDE.md` and in the engine's CLI output. WT-57 does that edit and nothing else in those files.
 

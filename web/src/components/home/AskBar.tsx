@@ -177,7 +177,7 @@ export function AskBar({ id, shortcut = false, inputRef: given, className = "" }
   return (
     <div className={className}>
       {/* The composer's width (WT-72's measure), so the bar only translates on the way. */}
-      <div className="mx-auto w-full max-w-178">
+      <div className="mx-auto w-full max-w-168">
         <SharedBar named={named}>
           <PromptBar
             id={id}
@@ -197,7 +197,7 @@ export function AskBar({ id, shortcut = false, inputRef: given, className = "" }
             status={state === "sent" ? TRAVELLING_TEXT : null}
             inputRef={input}
             barRef={bar}
-            pickers={<NebulaPickers />}
+            below={<NebulaPickers />}
           />
         </SharedBar>
       </div>
