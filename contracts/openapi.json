@@ -6717,6 +6717,343 @@
           }
         }
       }
+    },
+    "/api/fund/theses/{ticker}": {
+      "get": {
+        "tags": [
+          "fund"
+        ],
+        "summary": "Get Theses",
+        "operationId": "get_theses_api_fund_theses__ticker__get",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticker"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThesisResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_SCREEN / INVALID_REQUEST, with the field path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "NOT_IMPLEMENTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "NO_BUILD / SCHEMA_MISMATCH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fund/lessons": {
+      "get": {
+        "tags": [
+          "fund"
+        ],
+        "summary": "Get Lessons",
+        "operationId": "get_lessons_api_fund_lessons_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_SCREEN / INVALID_REQUEST, with the field path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "NOT_IMPLEMENTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "NO_BUILD / SCHEMA_MISMATCH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fund/lessons/{lesson_id}/approve": {
+      "post": {
+        "tags": [
+          "fund"
+        ],
+        "summary": "Approve Lesson",
+        "operationId": "approve_lesson_api_fund_lessons__lesson_id__approve_post",
+        "parameters": [
+          {
+            "name": "lesson_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Lesson Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_SCREEN / INVALID_REQUEST, with the field path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "NOT_IMPLEMENTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "NO_BUILD / SCHEMA_MISMATCH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fund/lessons/{lesson_id}/retire": {
+      "post": {
+        "tags": [
+          "fund"
+        ],
+        "summary": "Retire Lesson",
+        "operationId": "retire_lesson_api_fund_lessons__lesson_id__retire_post",
+        "parameters": [
+          {
+            "name": "lesson_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Lesson Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "INVALID_SCREEN / INVALID_REQUEST, with the field path",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "NOT_IMPLEMENTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "NO_BUILD / SCHEMA_MISMATCH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -9754,6 +10091,27 @@
         ],
         "title": "DocumentInfo"
       },
+      "DroppedLesson": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "description": "Why, in words: an id that doesn't exist, hasn't matured…"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "reason"
+        ],
+        "title": "DroppedLesson",
+        "description": "A lesson the model proposed that code didn't keep."
+      },
       "ErrorCode": {
         "type": "string",
         "enum": [
@@ -9773,6 +10131,8 @@
           "CONFIRMATION_REQUIRED",
           "UNKNOWN_CONVERSATION",
           "CONVERSATION_BUSY",
+          "UNKNOWN_LESSON",
+          "LESSON_REFUSED",
           "INTERNAL"
         ],
         "title": "ErrorCode"
@@ -11584,6 +11944,451 @@
           "chain_verified"
         ],
         "title": "LedgerResponse"
+      },
+      "Lesson": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LessonStatus",
+            "description": "Read from its events on the fund's clock"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "The lesson as a prompt shows it"
+          },
+          "when": {
+            "type": "string",
+            "title": "When",
+            "description": "When X"
+          },
+          "did": {
+            "type": "string",
+            "title": "Did",
+            "description": "We did Y"
+          },
+          "turned_out": {
+            "type": "string",
+            "title": "Turned Out",
+            "description": "It turned out Z"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/LessonDecision"
+            },
+            "type": "array",
+            "title": "Decisions",
+            "description": "The matured decisions it cites"
+          },
+          "reflection_id": {
+            "type": "string",
+            "title": "Reflection Id"
+          },
+          "proposed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Proposed At"
+          },
+          "expires_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires On",
+            "description": "Active: the first day it is no longer active"
+          },
+          "days_left": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Left",
+            "description": "Active: calendar days to `expires_on`"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/LessonEvent"
+            },
+            "type": "array",
+            "title": "Events",
+            "description": "Oldest first"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "text",
+          "when",
+          "did",
+          "turned_out",
+          "decisions",
+          "reflection_id",
+          "proposed_at",
+          "expires_on",
+          "days_left",
+          "events"
+        ],
+        "title": "Lesson"
+      },
+      "LessonActionRequest": {
+        "properties": {
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "LessonActionRequest",
+        "description": "Approve or retire a lesson: the same row `glint fund lessons approve|retire` writes."
+      },
+      "LessonDecision": {
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "title": "Decision Id"
+          },
+          "debate_id": {
+            "type": "string",
+            "title": "Debate Id"
+          },
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ProposalAction"
+          },
+          "session": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session",
+            "description": "The session of its ledger event"
+          },
+          "ledger_seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ledger Seq",
+            "description": "Its DECISION event's place in the ledger"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decision_id",
+          "debate_id",
+          "ticker",
+          "action",
+          "session",
+          "ledger_seq"
+        ],
+        "title": "LessonDecision",
+        "description": "A matured decision a lesson cites, with where it sits in the ledger."
+      },
+      "LessonEvent": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/LessonEventKind"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor",
+            "description": "The person, or code for an expiry"
+          },
+          "session": {
+            "type": "string",
+            "format": "date",
+            "title": "Session",
+            "description": "The fund session it happened on"
+          },
+          "expires_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires On",
+            "description": "Approved: the first day the lesson is no longer active"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "actor",
+          "session",
+          "expires_on",
+          "reason",
+          "created_at"
+        ],
+        "title": "LessonEvent"
+      },
+      "LessonEventKind": {
+        "type": "string",
+        "enum": [
+          "approved",
+          "retired",
+          "expired"
+        ],
+        "title": "LessonEventKind",
+        "description": "A row in `lesson_events`."
+      },
+      "LessonStatus": {
+        "type": "string",
+        "enum": [
+          "proposed",
+          "active",
+          "expired",
+          "retired"
+        ],
+        "title": "LessonStatus",
+        "description": "Where a lesson stands, read from its events on the fund's clock. Only `active` reaches a\nprompt (N6)."
+      },
+      "LessonsResponse": {
+        "properties": {
+          "build_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Build Id",
+            "description": "Build that served this response; null if none"
+          },
+          "session": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session",
+            "description": "The fund's clock; null with no fund"
+          },
+          "proposed": {
+            "items": {
+              "$ref": "#/components/schemas/Lesson"
+            },
+            "type": "array",
+            "title": "Proposed",
+            "description": "Waiting for a person, newest first"
+          },
+          "active": {
+            "items": {
+              "$ref": "#/components/schemas/Lesson"
+            },
+            "type": "array",
+            "title": "Active",
+            "description": "In the analyst's and PM's inputs, soonest to expire"
+          },
+          "past": {
+            "items": {
+              "$ref": "#/components/schemas/Lesson"
+            },
+            "type": "array",
+            "title": "Past",
+            "description": "Expired or retired, newest first"
+          },
+          "last_reflection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Reflection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "matured_decisions": {
+            "type": "integer",
+            "title": "Matured Decisions",
+            "description": "Decisions with a matured outcome review"
+          },
+          "empty_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Empty Reason",
+            "description": "Why nothing is proposed, in words (no matured decisions yet…); null when something is"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/LessonsSettings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "build_id",
+          "session",
+          "proposed",
+          "active",
+          "past",
+          "last_reflection",
+          "matured_decisions",
+          "empty_reason",
+          "settings"
+        ],
+        "title": "LessonsResponse"
+      },
+      "LessonsSettings": {
+        "properties": {
+          "every_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Every Days"
+          },
+          "matured_horizon_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matured Horizon Days"
+          },
+          "min_decisions": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Decisions"
+          },
+          "max_proposed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Proposed"
+          },
+          "expiry_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiry Days"
+          },
+          "max_active": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Active"
+          },
+          "max_tokens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Tokens"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "every_days",
+          "matured_horizon_days",
+          "min_decisions",
+          "max_proposed",
+          "expiry_days",
+          "max_active",
+          "max_tokens"
+        ],
+        "title": "LessonsSettings",
+        "description": "`lessons` in config/agents.yaml; null: not set."
       },
       "LimitCheck": {
         "properties": {
@@ -14256,6 +15061,130 @@
         ],
         "title": "RankMethod"
       },
+      "Reflection": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "session": {
+            "type": "string",
+            "format": "date",
+            "title": "Session",
+            "description": "The fund session it read up to"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/ReflectionMode"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReflectionStatus"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "description": "What came of it, in words"
+          },
+          "matured_decisions": {
+            "type": "integer",
+            "title": "Matured Decisions",
+            "description": "Matured decisions it read"
+          },
+          "proposed": {
+            "type": "integer",
+            "title": "Proposed"
+          },
+          "kept": {
+            "type": "integer",
+            "title": "Kept"
+          },
+          "dropped": {
+            "items": {
+              "$ref": "#/components/schemas/DroppedLesson"
+            },
+            "type": "array",
+            "title": "Dropped"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "Null when no model was asked"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "session",
+          "mode",
+          "status",
+          "note",
+          "matured_decisions",
+          "proposed",
+          "kept",
+          "dropped",
+          "model",
+          "prompt_version",
+          "cost_usd",
+          "created_at"
+        ],
+        "title": "Reflection"
+      },
+      "ReflectionMode": {
+        "type": "string",
+        "enum": [
+          "batch",
+          "live"
+        ],
+        "title": "ReflectionMode",
+        "description": "How a reflection asked its model (NEBULA.md N7)."
+      },
+      "ReflectionStatus": {
+        "type": "string",
+        "enum": [
+          "proposed",
+          "none_kept",
+          "nothing_matured",
+          "held",
+          "plain",
+          "not_set"
+        ],
+        "title": "ReflectionStatus",
+        "description": "What came of a reflection."
+      },
       "ReportMode": {
         "type": "string",
         "enum": [
@@ -16461,6 +17390,268 @@
         ],
         "title": "Theme",
         "description": "The two themes (PLAN.md D11). Night is the default."
+      },
+      "ThesisOrigin": {
+        "type": "string",
+        "enum": [
+          "proposal",
+          "revision",
+          "review_trade",
+          "review_hold"
+        ],
+        "title": "ThesisOrigin",
+        "description": "Which analyst answer a thesis version was written from."
+      },
+      "ThesisResponse": {
+        "properties": {
+          "build_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Build Id",
+            "description": "Build that served this response; null if none"
+          },
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "cik": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cik",
+            "description": "Null when the fund has never debated the company"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/ThesisVersion"
+            },
+            "type": "array",
+            "title": "Versions",
+            "description": "Newest first; empty when there is none"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note",
+            "description": "Why there is no version, in words; null when there is"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "build_id",
+          "ticker",
+          "cik",
+          "versions",
+          "note"
+        ],
+        "title": "ThesisResponse"
+      },
+      "ThesisVersion": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "description": "1, 2, 3… for this fund and company"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/ThesisOrigin"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ProposalAction",
+            "description": "The trade the answer asked for, or hold"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/Direction"
+          },
+          "debate_id": {
+            "type": "string",
+            "title": "Debate Id",
+            "description": "The debate whose analyst answer this version is from"
+          },
+          "thesis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thesis",
+            "description": "The analyst's thesis. A hold carries the earlier version's (see `thesis_from_version`); null when a hold had none to carry."
+          },
+          "thesis_from_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thesis From Version",
+            "description": "A hold: the version whose thesis text it carries. Null when this answer wrote the thesis."
+          },
+          "p_thesis": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Thesis",
+            "description": "The agent's probability that the thesis plays out; never a fact"
+          },
+          "upside": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Upside",
+            "description": "The agent's good case, a fraction. A choice."
+          },
+          "downside": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Downside",
+            "description": "The agent's bad case, a fraction. A choice."
+          },
+          "review_horizon_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Horizon Days"
+          },
+          "kill_criteria": {
+            "items": {
+              "$ref": "#/components/schemas/KillCriterion"
+            },
+            "type": "array",
+            "title": "Kill Criteria"
+          },
+          "key_unknowns": {
+            "items": {
+              "$ref": "#/components/schemas/KeyUnknown"
+            },
+            "type": "array",
+            "title": "Key Unknowns"
+          },
+          "cited_claims": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cited Claims",
+            "description": "Claim keys from the digest"
+          },
+          "cited_evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cited Evidence",
+            "description": "WT-65 evidence ids"
+          },
+          "build_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Build Id"
+          },
+          "session": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session",
+            "description": "The fund session of the debate"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "prompt_version": {
+            "type": "string",
+            "title": "Prompt Version"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "origin",
+          "action",
+          "direction",
+          "debate_id",
+          "thesis",
+          "thesis_from_version",
+          "p_thesis",
+          "upside",
+          "downside",
+          "review_horizon_days",
+          "kill_criteria",
+          "key_unknowns",
+          "cited_claims",
+          "cited_evidence",
+          "build_id",
+          "session",
+          "model",
+          "prompt_version",
+          "created_at"
+        ],
+        "title": "ThesisVersion"
       },
       "Tier": {
         "type": "string",

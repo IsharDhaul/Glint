@@ -630,3 +630,51 @@ class ChatPlainReason(StrEnum):
     GROUNDING_FAILED = "grounding_failed"
     TOOL_ROUNDS = "tool_rounds"  # the reply reached `chat.max_tool_rounds` without answering
     TOO_LONG = "too_long"  # the chat passed `chat.max_history_tokens`: start a new one
+
+
+# --- Theses and lessons (WT-67, docs/nebula/NEBULA.md N5, N6) -----------------------------------
+
+
+class ThesisOrigin(StrEnum):
+    """Which analyst answer a thesis version was written from."""
+
+    PROPOSAL = "proposal"  # a debate's first proposal
+    REVISION = "revision"  # the analyst's one revision after the risk manager
+    REVIEW_TRADE = "review_trade"  # a holding review that proposed a trade
+    REVIEW_HOLD = "review_hold"  # a holding review that held: the thesis text carries forward
+
+
+class ReflectionMode(StrEnum):
+    """How a reflection asked its model (NEBULA.md N7)."""
+
+    BATCH = "batch"  # scheduled: in a BatchRun at the batch price; asked live past the deadline
+    LIVE = "live"  # a person ran it
+
+
+class ReflectionStatus(StrEnum):
+    """What came of a reflection."""
+
+    PROPOSED = "proposed"  # the model answered and code kept at least one lesson
+    NONE_KEPT = "none_kept"  # the model answered; code kept none (each dropped one says why)
+    NOTHING_MATURED = "nothing_matured"  # too few matured decisions to cite: no model was asked
+    HELD = "held"  # the spend ladder held it back (one ladder event); nothing was sent
+    PLAIN = "plain"  # the model was asked and gave no usable answer (the gateway's plain view)
+    NOT_SET = "not_set"  # `lessons` in config/agents.yaml isn't set: nothing was asked
+
+
+class LessonStatus(StrEnum):
+    """Where a lesson stands, read from its events on the fund's clock. Only `active` reaches a
+    prompt (N6)."""
+
+    PROPOSED = "proposed"  # waiting for a person; never in a prompt
+    ACTIVE = "active"  # approved and not yet expired
+    EXPIRED = "expired"  # its days ran out; approving it again makes it active
+    RETIRED = "retired"  # a person retired it, for good
+
+
+class LessonEventKind(StrEnum):
+    """A row in `lesson_events`."""
+
+    APPROVED = "approved"  # by a person, until `expires_on`
+    RETIRED = "retired"  # by a person
+    EXPIRED = "expired"  # by code, when the fund's clock reached `expires_on`
