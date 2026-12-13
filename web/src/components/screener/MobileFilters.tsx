@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { BottomSheet } from "@/components/ui/Sheet";
 import { formatCount } from "@/lib/format";
 
 /**
@@ -89,11 +90,34 @@ export function FiltersSheet({
     };
   }, [open]);
 
+  const header = (
+    <header data-sheet-grab className="flex touch-none items-center justify-between gap-2 border-b border-line px-4 py-2">
+      <h2 id={titleId} className="text-section font-semibold text-ink">
+        Edit the screen
+      </h2>
+      <button type="button" onClick={onClose} aria-label="Close filters (Esc)" className="inline-flex size-ctl items-center justify-center rounded-control text-muted hover:text-ink">
+        <Icon name="close" />
+      </button>
+    </header>
+  );
+  const body = <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4">{children}</div>;
+  const footer = (
+    <footer className="border-t border-line px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+      <Button variant="primary" onClick={onClose} className="w-full justify-center">
+        {results === null ? "Show results" : `Show ${formatCount(results)} ${results === 1 ? "result" : "results"}`}
+      </Button>
+    </footer>
+  );
+  // Phones: a sheet from the bottom that you can pull down to close (WT-74).
+  if (side === "bottom")
+    return (
+      <BottomSheet open={open} onClose={onClose} panelRef={panel} labelledBy={titleId} className="h-[90dvh]">
+        {header}
+        {body}
+        {footer}
+      </BottomSheet>
+    );
   if (!open) return null;
-  const placement =
-    side === "bottom"
-      ? "inset-x-0 bottom-0 h-[90dvh] rounded-t-sheet"
-      : "top-banner bottom-0 left-0 w-[24rem] max-w-[90vw] rounded-r-sheet";
   return createPortal(
     <div className="fixed inset-x-0 top-banner bottom-0 z-30 bg-scrim" onMouseDown={onClose}>
       <div
@@ -103,22 +127,11 @@ export function FiltersSheet({
         aria-labelledby={titleId}
         tabIndex={-1}
         onMouseDown={(e) => e.stopPropagation()}
-        className={`fixed flex flex-col bg-ground shadow-overlay focus:outline-none ${placement}`}
+        className="fixed top-banner bottom-0 left-0 flex w-[24rem] max-w-[90vw] flex-col rounded-r-sheet bg-ground shadow-overlay focus:outline-none"
       >
-        <header className="flex items-center justify-between gap-2 border-b border-line px-4 py-2">
-          <h2 id={titleId} className="text-section font-semibold text-ink">
-            Edit the screen
-          </h2>
-          <button type="button" onClick={onClose} aria-label="Close filters (Esc)" className="inline-flex size-ctl items-center justify-center rounded-control text-muted hover:text-ink">
-            <Icon name="close" />
-          </button>
-        </header>
-        <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4">{children}</div>
-        <footer className="border-t border-line px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-          <Button variant="primary" onClick={onClose} className="w-full justify-center">
-            {results === null ? "Show results" : `Show ${formatCount(results)} ${results === 1 ? "result" : "results"}`}
-          </Button>
-        </footer>
+        {header}
+        {body}
+        {footer}
       </div>
     </div>,
     document.body,

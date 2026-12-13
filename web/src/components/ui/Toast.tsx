@@ -11,6 +11,8 @@ export function Toasts() {
   return (
     <Toaster
       position="bottom-right"
+      // Phones: above the tab bar and the home indicator (WT-74; --tabbar-h is 0 elsewhere).
+      mobileOffset={{ bottom: "calc(var(--tabbar-h) + 0.75rem)", left: "0.75rem", right: "0.75rem" }}
       toastOptions={{
         unstyled: true,
         classNames: {

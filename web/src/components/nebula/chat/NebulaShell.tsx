@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useState } from "react";
 import { Group, Panel, Separator } from "react-resizable-panels";
 import { Icon } from "@/components/ui/Icon";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useConversations } from "@/lib/api/hooks";
 import { ChatList } from "./ChatList";
 import { ChatSession } from "./Session";
@@ -46,7 +47,9 @@ export function NebulaShell() {
       if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       go(null);
-      requestAnimationFrame(() => document.getElementById(COMPOSER_ID)?.focus());
+      // Not on a touch screen (WT-74): the tab bar's Nebula opens a new chat, and a tap on the
+      // box brings up the keyboard (Session's own focus rule says why).
+      if (!matchMedia("(pointer: coarse)").matches) requestAnimationFrame(() => document.getElementById(COMPOSER_ID)?.focus());
     };
     // The narrow menu's "Ask Nebula" is a menu item that routes; on /nebula already, nothing
     // re-renders, and the menu puts focus back on its button as it closes. Focus the composer
@@ -62,6 +65,10 @@ export function NebulaShell() {
       document.removeEventListener("click", onItem);
     };
   }, [go]);
+  // One column below 1100 px: the separators are hidden, so the group must not resize. Left on, its
+  // document-wide hit test takes touches near the hidden separator and cancels them, so a tap on a
+  // phone never focused a field (WT-74).
+  const oneColumn = useMediaQuery("(max-width: 1099px)", false);
   const narrow = "max-[1099px]:!flex-none max-[1099px]:!overflow-visible";
   const count = list.data?.conversations.length ?? null;
   return (
@@ -78,7 +85,7 @@ export function NebulaShell() {
           {open ? "Hide chats" : `Chats${count !== null ? ` (${count})` : ""}`}
         </button>
       </div>
-      <Group orientation="horizontal" className="h-full max-[1099px]:!block max-[1099px]:!h-auto max-[1099px]:!overflow-visible">
+      <Group orientation="horizontal" disabled={oneColumn} className="h-full max-[1099px]:!block max-[1099px]:!h-auto max-[1099px]:!overflow-visible">
         <Panel id="nebula-chats" defaultSize={280} minSize={220} maxSize={400} className={`${narrow} ${open ? "" : "max-[1099px]:hidden"}`}>
           <div id={listId} className="h-full overflow-y-auto px-4 pt-2 pb-6 sm:px-10 min-[1100px]:pr-3 min-[1100px]:pl-6">
             <ChatList chats={list.data?.conversations} error={list.error} onRetry={() => void list.refetch()} current={id} go={go} />

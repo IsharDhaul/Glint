@@ -5,6 +5,54 @@
    (--header-h and --banner-h in tokens.css), so focus is never hidden (WCAG 2.4.11). */
 html {
   scroll-padding-top: calc(var(--banner-h) + var(--header-h) + 0.5rem);
+  /* …and above the phone's tab bar. */
+  scroll-padding-bottom: calc(var(--tabbar-h) + 0.5rem);
+}
+
+/* Phones (WT-74): what makes a page feel like an app on a phone, not a website.
+   - No grey flash over a tapped control: every control has its own :active state instead.
+   - No font inflation when the phone turns to landscape.
+   - The page ends above the tab bar (--tabbar-h is 0 where there is none). */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  padding-bottom: var(--tabbar-h);
+}
+
+/* The tab bar (components/layout/TabBar) steps aside while the keyboard is up: the same rule that
+   zeroes --tabbar-h in tokens.css. Where people ask for less transparency it is solid. */
+@media (max-width: 47.99rem) {
+  :root:has(:is(textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"]), [contenteditable="true"]):focus) .tabbar {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tabbar {
+    background: var(--ground);
+    backdrop-filter: none;
+  }
+}
+
+/* iOS zooms into a field whose text is under 16px and stays zoomed. On touch screens a field's
+   text is at least 16px (1rem), or its own size when that is larger. Not in a layer, so it wins
+   over the size utilities; never `maximum-scale`, which would stop people zooming at all. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"]),
+  textarea,
+  select {
+    font-size: max(1rem, 1em);
+  }
+}
+
+/* A keyboard shortcut's hint means nothing on a touch screen with no keyboard. */
+@media (hover: none) and (pointer: coarse) {
+  kbd[aria-hidden],
+  [data-kbd-hint] {
+    display: none;
+  }
 }
 
 @layer base {
@@ -40,6 +88,29 @@ html {
   input[inputmode="decimal"] {
     font-family: var(--font-numbers);
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Taps fire at once (no wait for a double-tap zoom), and holding a control doesn't select its
+     label or open the link callout: controls aren't content. Body text stays selectable. */
+  a,
+  button,
+  summary,
+  label,
+  select,
+  input,
+  textarea,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+  button,
+  summary,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
 
   :focus-visible {
@@ -200,10 +271,19 @@ html {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  /* A press darkens but no longer shrinks. */
+  .press:active {
+    scale: none;
+  }
   /* Same information, no motion: the bar shows statically. */
   .entered {
     box-shadow: inset 3px 0 0 var(--hand);
   }
+}
+
+/* The Settings toggle does the same for presses (sky.css stills the rest for it). */
+html[data-motion="reduce"] .press:active {
+  scale: none;
 }
 
 /* Home hero: one slow push into the sky, then it holds. Never loops. */

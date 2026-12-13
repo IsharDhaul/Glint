@@ -42,3 +42,19 @@ describe("scriptLiteral", () => {
     expect(scriptLiteral("glint.theme")).toBe('"glint.theme"');
   });
 });
+
+describe("PREFS_SCRIPT's theme-color (WT-74)", () => {
+  function metaFor(theme: string | null): Record<string, string> | undefined {
+    const dataset: Record<string, string> = { theme: "night", density: "compact" };
+    const added: Record<string, string>[] = [];
+    const doc = { documentElement: { dataset }, createElement: () => ({}) as Record<string, string>, head: { appendChild: (m: Record<string, string>) => added.push(m) } };
+    new Function("document", "localStorage", PREFS_SCRIPT)(doc, { getItem: (k: string) => (k === "glint.theme" ? theme : null) });
+    return added[0];
+  }
+
+  it("adds the meta in the stored theme's ground, Night's when nothing valid is stored", () => {
+    expect(metaFor("assay")).toEqual({ name: "theme-color", content: "#E8DCC4" });
+    expect(metaFor(null)).toEqual({ name: "theme-color", content: "#110E0B" });
+    expect(metaFor("light")).toEqual({ name: "theme-color", content: "#110E0B" });
+  });
+});

@@ -20,8 +20,14 @@ export function scriptLiteral(value: unknown): string {
   );
 }
 
-/** Runs in <head> before first paint so no stored preference flashes. */
-export const PREFS_SCRIPT = `(function(){var d=document.documentElement;try{var n=localStorage.getItem(${scriptLiteral(DENSITY_KEY)});if(n==="compact"||n==="comfortable")d.dataset.density=n;var t=localStorage.getItem(${scriptLiteral(THEME_KEY)});if(${scriptLiteral(THEMES)}.indexOf(t)>=0)d.dataset.theme=t;if(localStorage.getItem(${scriptLiteral(MOTION_KEY)})==="reduce")d.dataset.motion="reduce"}catch(e){}})();`;
+/** Each theme's ground (tokens.css `--ground`, in hex): a phone paints its status bar and browser
+ * chrome in it, through `<meta name="theme-color">` (WT-74). tokens.test.ts checks they match. */
+export const THEME_COLOR: Record<(typeof THEMES)[number], string> = { night: "#110E0B", assay: "#E8DCC4" };
+
+/** Runs in <head> before first paint so no stored preference flashes. It also adds the
+ * theme-color meta, in the stored theme's ground, so the status bar matches from the first frame;
+ * it is added here rather than rendered, so hydration never sees it change. */
+export const PREFS_SCRIPT = `(function(){var d=document.documentElement;try{var n=localStorage.getItem(${scriptLiteral(DENSITY_KEY)});if(n==="compact"||n==="comfortable")d.dataset.density=n;var t=localStorage.getItem(${scriptLiteral(THEME_KEY)});if(${scriptLiteral(THEMES)}.indexOf(t)>=0)d.dataset.theme=t;if(localStorage.getItem(${scriptLiteral(MOTION_KEY)})==="reduce")d.dataset.motion="reduce"}catch(e){}try{var m=document.createElement("meta");m.name="theme-color";m.content=${scriptLiteral(THEME_COLOR)}[d.dataset.theme]||${scriptLiteral(THEME_COLOR.night)};document.head.appendChild(m)}catch(e){}})();`;
 
 export function applyPref(attr: "density" | "theme", value: string, key: string): void {
   document.documentElement.dataset[attr] = value;
@@ -34,6 +40,8 @@ export function applyPref(attr: "density" | "theme", value: string, key: string)
 
 export function applyTheme(theme: Theme): void {
   applyPref("theme", theme, THEME_KEY);
+  const color = (THEME_COLOR as Partial<Record<Theme, string>>)[theme];
+  if (color) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
 }
 
 /** The "Reduce motion" toggle (MOTION.md §12): on stores the choice; off returns to the system setting. */

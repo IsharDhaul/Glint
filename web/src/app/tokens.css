@@ -209,6 +209,24 @@
   }
 }
 
+/* Phones (WT-74): the as-of line is one short line (it opens to the full text), and the tab bar
+   sits at the bottom of the screen, above the home indicator. --tabbar-h is how much of the
+   bottom it takes, so sticky bars and the page's end stay clear of it; 0 wherever it isn't shown. */
+:root {
+  --tabbar-h: 0px;
+}
+@media (max-width: 47.99rem) {
+  :root {
+    --asof-h: 1.75rem;
+    --tabbar-h: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  /* A text field has focus, so the keyboard is up: the tab bar steps aside (TabBar hides itself
+     with the same rule) and sticky bars sit on the keyboard. */
+  :root:has(:is(textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"]), [contenteditable="true"]):focus) {
+    --tabbar-h: 0px;
+  }
+}
+
 /* Sticky headers and the drawer sit below the banner when it is present. */
 :root:has([data-synthetic-banner]) {
   --banner-h: 1.75rem;
@@ -290,6 +308,7 @@
   --spacing-cell: var(--cell-x);
   --spacing-panel: var(--panel-pad);
   --spacing-touch: var(--touch);
+  --spacing-tabbar: var(--tabbar-h);
 
   /* Words: Atkinson Hyperlegible Next. Numbers and dates: IBM Plex Sans. Ids: IBM Plex Mono. */
   --font-words: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;

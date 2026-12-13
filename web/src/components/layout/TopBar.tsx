@@ -87,10 +87,14 @@ export function TopBar() {
         </nav>
         <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
           <CommandPalette />
-          {/* Settings: row density, shortcuts and the Settings page, one menu. */}
-          <SettingsMenu />
-          {/* Below xl the modules are hidden, so the Menu is the page's navigation landmark. */}
-          <nav aria-label="Site menu" className="xl:hidden">
+          {/* Settings: row density, shortcuts and the Settings page, one menu. On phones it is in
+              the tab bar's More (WT-74). */}
+          <div className="contents max-md:hidden">
+            <SettingsMenu />
+          </div>
+          {/* Below xl the modules are hidden, so the Menu is the page's navigation landmark; below
+              md the tab bar is (components/layout/TabBar). */}
+          <nav aria-label="Site menu" className="hidden md:block xl:hidden">
             <Menu label="Menu" variant="band" align="end" items={items} />
           </nav>
           <ShortcutsHelp />

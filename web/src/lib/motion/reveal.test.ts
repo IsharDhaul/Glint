@@ -68,7 +68,8 @@ describe("the stylesheet agrees with the code", () => {
     expect(SKY_CSS).toContain(`translate: 0 ${REVEAL.rise}px;`);
     const supports = SKY_CSS.slice(SKY_CSS.indexOf("@supports (animation-timeline: view())"));
     expect(supports).toContain('.reveal[data-reveal="scrub"]');
-    expect(supports).toContain("animation-timeline: view()");
+    // A zero inset, so the page's scroll-padding never shortens the stretch the engine planned (WT-74).
+    expect(supports).toContain("animation-timeline: view(block 0px);");
     expect(supports).toContain("cover var(--reveal-reach, 30vh)");
     // Outside @supports there is no rule that hides a .reveal: unstyled, it is simply shown.
     expect(SKY_CSS.slice(0, SKY_CSS.indexOf("@supports (animation-timeline: view())"))).not.toMatch(/\.reveal[^{]*\{[^}]*opacity:\s*0/);

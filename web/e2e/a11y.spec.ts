@@ -122,11 +122,11 @@ for (const theme of THEMES) {
         await scan(page, `${theme} phone filters sheet`);
       });
 
-      test("the band's menu", async ({ page }) => {
+      test("the tab bar's More sheet", async ({ page }) => {
         await page.goto("/presets?mock=ok");
-        await page.getByRole("button", { name: "Menu" }).click();
-        await expect(page.getByRole("menuitem", { name: "Library" })).toBeVisible();
-        await scan(page, `${theme} phone menu`);
+        await page.getByRole("navigation", { name: "Tabs" }).getByRole("button", { name: "More" }).click();
+        await expect(page.getByRole("dialog", { name: "More" }).getByRole("link", { name: "Library" })).toBeVisible();
+        await scan(page, `${theme} phone more`);
       });
 
       for (const path of PAGES) {

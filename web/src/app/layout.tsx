@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource/atkinson-hyperlegible-next/400.css";
 import "@fontsource/atkinson-hyperlegible-next/500.css";
@@ -10,6 +10,7 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource-variable/schibsted-grotesk/wght.css";
 import "@fontsource/cormorant-garamond/700.css";
 import { InlineScript } from "@/components/InlineScript";
+import { TabBar } from "@/components/layout/TabBar";
 import { AppFooter, TopBar } from "@/components/layout/TopBar";
 import { Sky } from "@/components/sky/Sky";
 import { SKY_SCRIPT } from "@/components/sky/script";
@@ -27,6 +28,17 @@ import { Providers } from "./providers";
 export const metadata: Metadata = {
   title: "Glint",
   description: "Your own analyst. Nebula screens SEC filers, writes the research and builds the pitch; every figure links to its source.",
+};
+
+// Phones (WT-74): the page runs under the notch and the home indicator (padded back with
+// env(safe-area-inset-*)), and the keyboard shrinks the layout, so the composer and sticky bars sit
+// on top of it. Zoom is never disabled. The theme colour is not here: PREFS_SCRIPT adds its <meta>
+// in the stored theme's ground before first paint (lib/prefs.ts).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -58,6 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <div className="@container min-w-0 flex-1">{children}</div>
             </SkyPage>
             <AppFooter />
+            <TabBar />
           </SkyProvider>
         </Providers>
       </body>

@@ -62,10 +62,12 @@ test("tapping or swiping left on a row opens the drawer full width", async ({ pa
   await expect(page.getByRole("dialog").getByRole("heading", { level: 2 })).toContainText(ticker);
 });
 
-test("the header band is one row: nav folds into a menu", async ({ page }) => {
+test("the header band is one row: the pages are in the tab bar, the rest in More (WT-74)", async ({ page }) => {
   await page.goto("/presets?mock=ok");
   await expect(page.getByRole("navigation", { name: "Main" })).toBeHidden();
-  await page.getByRole("button", { name: "Menu" }).click();
-  await page.getByRole("menuitem", { name: "Library" }).click();
+  await expect(page.getByRole("navigation", { name: "Site menu" })).toBeHidden();
+  const tabs = page.getByRole("navigation", { name: "Tabs" });
+  await tabs.getByRole("button", { name: "More" }).click();
+  await page.getByRole("dialog", { name: "More" }).getByRole("link", { name: "Library" }).click();
   await expect(page).toHaveURL(/\/library/);
 });
