@@ -34,6 +34,7 @@ from glint.evidence.models import GuidanceLabel
 from glint.fund import store as funds
 from glint.llm.ladder import Work
 from glint.llm.transport import Request
+from glint.memory import theses
 from tests.agents.conftest import (
     NOT_TOLD,
     Held,
@@ -367,7 +368,33 @@ def prose_of(output: dict[str, Any]) -> list[str]:
 
 
 def texts(request: Request) -> str:
-    return json.dumps(request, ensure_ascii=False)
+    """Everything a request carries but the fund's versioned thesis (WT-67, N5): the one block
+    allowed to carry an earlier turn's words, the latest version's thesis and nothing else
+    (`test_the_thesis_block_is_the_only_carrier`, tests/memory/test_drift_guard.py)."""
+    inputs = {k: v for k, v in sent_inputs(request).items() if k != theses.PROMPT_KEY}
+    rest = {k: v for k, v in request.items() if k != "messages"}
+    context = request["messages"][0]["content"][:-1]  # the cached digest, ahead of the inputs
+    return json.dumps([inputs, context, rest], ensure_ascii=False)
+
+
+def test_the_thesis_block_is_the_only_carrier(held: Held) -> None:
+    """A review reads the fund's thesis as one versioned block: the thesis, its kill criteria
+    and key unknowns, never the earlier turn's variant view, valuation, case against or reasons."""
+    h = held
+    h.go(due_session(h))
+    say_review(h.s.transport, "hold", hold_answer(h.s.ticker))
+    review_run(h.room)
+    block = sent_inputs(h.s.transport.sent[0])[theses.PROMPT_KEY]
+    assert block["version"] == 1 and block["action"] == "buy"
+    flat = json.dumps(block, ensure_ascii=False)
+    with closing(h.room.connect()) as con:
+        from glint.agents import store  # noqa: PLC0415 (only these tests read stored turns)
+
+        [analyst, *_] = store.read(con, h.room.owner_id, h.debate_id).turns
+    output = analyst.turn.output or {}
+    assert output["thesis"] in flat
+    for key in ("variant_view", "valuation", "case_against", "whats_new"):
+        assert output[key] not in flat
 
 
 def test_no_prompt_carries_the_prose_of_an_earlier_debates_turn(held: Held) -> None:

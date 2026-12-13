@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "note": "recorded live",
+  "request": {
+    "max_tokens": 4000,
+    "messages": [
+      {
+        "content": [
+          {
+            "text": "<inputs>\n{\n  \"calibration\": {\n    \"brier\": \"0.28\",\n    \"brier_always_half\": \"0.25\",\n    \"decisions_with_p_thesis\": 5,\n    \"what_it_means\": \"Mean of (p_thesis − outcome)², outcome 1 for a call that was right, else 0. Lower is better; always answering 0.5 scores the second figure.\"\n  },\n  \"matured_decisions\": [\n    {\n      \"action\": \"buy\",\n      \"decided\": \"2026-09-01\",\n      \"downside\": \"−15.0%\",\n      \"id\": \"0000000000000000000000000000000d\",\n      \"key_unknowns\": [\n        \"Does subscription revenue keep growing at its recent rate?\"\n      ],\n      \"kill_criteria\": [\n        \"a stop-loss at −15.0% since the fill\",\n        \"a filing shows: Adobe lowers its revenue target for the fiscal year.\"\n      ],\n      \"outcome\": \"approve\",\n      \"outcomes\": [\n        {\n          \"difference\": \"−15.7%\",\n          \"exit_triggers_fired\": [\n            \"a stop-loss at −15.0% since the fill\"\n          ],\n          \"horizon_days\": 30,\n          \"return_since_fill\": \"−15.1%\",\n          \"spy_return\": \"0.6%\"\n        },\n        {\n          \"difference\": \"−16.9%\",\n          \"exit_triggers_fired\": [\n            \"a stop-loss at −15.0% since the fill\"\n          ],\n          \"horizon_days\": 90,\n          \"return_since_fill\": \"−20.3%\",\n          \"spy_return\": \"−3.4%\"\n        }\n      ],\n      \"p_thesis\": \"60.0%\",\n      \"right\": \"no\",\n      \"size\": \"5.0%\",\n      \"ticker\": \"ADBE\",\n      \"upside\": \"25.0%\"\n    },\n    {\n      \"action\": \"add\",\n      \"decided\": \"2026-09-15\",\n      \"downside\": \"−15.0%\",\n      \"id\": \"0000000000000000000000000000002c\",\n      \"key_unknowns\": [\n        \"Does subscription revenue keep growing at its recent rate?\"\n      ],\n      \"kill_criteria\": [\n        \"a stop-loss at −15.0% since the fill\",\n        \"a filing shows: Adobe lowers its revenue target for the fiscal year.\"\n      ],\n      \"outcome\": \"approve\",\n      \"outcomes\": [\n        {\n          \"difference\": \"−3.4%\",\n          \"exit_triggers_fired\": [],\n          \"horizon_days\": 30,\n          \"return_since_fill\": \"−2.2%\",\n          \"spy_return\": \"1.2%\"\n        }\n      ],\n      \"p_thesis\": \"65.0%\",\n      \"right\": \"no\",\n      \"size\": \"7.0%\",\n      \"ticker\": \"ADBE\",\n      \"upside\": \"25.0%\"\n    },\n    {\n      \"action\": \"trim\",\n      \"decided\": \"2026-10-01\",\n      \"downside\": \"−20.0%\",\n      \"id\": \"00000000000000000000000000000051\",\n      \"key_unknowns\": [\n        \"Does subscription revenue keep growing at its recent rate?\"\n      ],\n      \"kill_criteria\": [\n        \"a stop-loss at −15.0% since the fill\",\n        \"a filing shows: Adobe lowers its revenue target for the fiscal year.\"\n      ],\n      \"outcome\": \"approve\",\n      \"outcomes\": [\n        {\n          \"difference\": \"8.1%\",\n          \"exit_triggers_fired\": [],\n          \"horizon_days\": 30,\n          \"return_since_fill\": \"5.9%\",\n          \"spy_return\": \"−2.3%\"\n        }\n      ],\n      \"p_thesis\": \"55.0%\",\n      \"right\": \"no\",\n      \"size\": \"4.0%\",\n      \"ticker\": \"ADBE\",\n      \"upside\": \"20.0%\"\n    },\n    {\n      \"action\": \"add\",\n      \"decided\": \"2026-10-15\",\n      \"downside\": \"−15.0%\",\n      \"id\": \"00000000000000000000000000000074\",\n      \"key_unknowns\": [\n        \"Does subscription revenue keep growing at its recent rate?\"\n      ],\n      \"kill_criteria\": [\n        \"a stop-loss at −15.0% since the fill\",\n        \"a filing shows: Adobe lowers its revenue target for the fiscal year.\"\n      ],\n      \"outcome\": \"approve\",\n      \"outcomes\": [\n        {\n          \"difference\": \"3.3%\",\n          \"exit_triggers_fired\": [],\n          \"horizon_days\": 30,\n          \"return_since_fill\": \"0.3%\",\n          \"spy_return\": \"−3.1%\"\n        }\n      ],\n      \"p_thesis\": \"62.0%\",\n      \"right\": \"yes\",\n      \"size\": \"6.0%\",\n      \"ticker\": \"ADBE\",\n      \"upside\": \"25.0%\"\n    },\n    {\n      \"action\": \"sell\",\n      \"decided\": \"2026-11-02\",\n      \"downside\": \"−20.0%\",\n      \"id\": \"0000000000000000000000000000009d\",\n      \"key_unknowns\": [\n        \"Does subscription revenue keep growing at its recent rate?\"\n      ],\n      \"kill_criteria\": [\n        \"a stop-loss at −15.0% since the fill\",\n        \"a filing shows: Adobe lowers its revenue target for the fiscal year.\"\n      ],\n      \"outcome\": \"approve\",\n      \"outcomes\": [\n        {\n          \"difference\": \"−9.5%\",\n          \"exit_triggers_fired\": [],\n          \"horizon_days\": 30,\n          \"return_since_fill\": \"−11.5%\",\n          \"spy_return\": \"−2.0%\"\n        }\n      ],\n      \"p_thesis\": \"58.0%\",\n      \"right\": \"yes\",\n      \"size\": \"0.0%\",\n      \"ticker\": \"ADBE\",\n      \"upside\": \"20.0%\"\n    }\n  ],\n  \"matured_horizon_days\": 30,\n  \"right_means\": \"A buy (or an add) was right when the name's return since the fill beat SPY's over the same sessions; a sale (a trim or a sell) was right when the name then lagged SPY.\",\n  \"rules\": {\n    \"max_lessons\": 3,\n    \"min_decisions_cited\": 3\n  },\n  \"session\": \"2026-12-03\"\n}\n</inputs>",
+            "type": "text"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "model": "claude-opus-5-5",
+    "output_config": {
+      "format": {
+        "schema": {
+          "$defs": {
+            "ProposedLesson": {
+              "additionalProperties": false,
+              "properties": {
+                "decision_ids": {
+                  "description": "Ids of the matured decisions this lesson rests on, from matured_decisions",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Decision Ids",
+                  "type": "array"
+                },
+                "did": {
+                  "description": "What the fund did\n\n{minLength: 1}",
+                  "title": "Did",
+                  "type": "string"
+                },
+                "turned_out": {
+                  "description": "What happened, from the outcomes\n\n{minLength: 1}",
+                  "title": "Turned Out",
+                  "type": "string"
+                },
+                "when": {
+                  "description": "The situation, as the inputs show it\n\n{minLength: 1}",
+                  "title": "When",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "when",
+                "did",
+                "turned_out",
+                "decision_ids"
+              ],
+              "title": "ProposedLesson",
+              "type": "object"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "lessons": {
+              "description": "At most rules.max_lessons lessons, each citing at least rules.min_decisions_cited matured decisions. Empty when the record shows no pattern.",
+              "items": {
+                "$ref": "#/$defs/ProposedLesson"
+              },
+              "title": "Lessons",
+              "type": "array"
+            }
+          },
+          "required": [
+            "lessons"
+          ],
+          "title": "ReflectionAnswer",
+          "type": "object"
+        },
+        "type": "json_schema"
+      }
+    },
+    "system": [
+      {
+        "cache_control": {
+          "type": "ephemeral"
+        },
+        "text": "You work for Glint's paper fund: a fictional $1,000,000 fund that trades on paper only, for education. Nothing you write moves real money. You are reflecting on how the fund's earlier calls turned out, so that its analyst and portfolio manager can learn from them.\n\nThe inputs hold, already formatted:\n\n- `matured_decisions`: every decision of the fund whose outcome review at `matured_horizon_days` has come in. Each has its `id`, the company, what was decided and when, and the analyst's choices at the time as structure: the probability that the thesis would play out (`p_thesis`), the upside and downside it chose, its kill criteria and key unknowns. Those were choices, not facts. Then the outcome, computed by code: the return since the fill at each horizon reviewed so far, SPY's return over the same sessions, the difference, whether the call was right by the fund's rule (`right_means`), and the exit triggers that fired.\n- `calibration`: the Brier score of `p_thesis` over the matured decisions that carry one, beside the score of always answering 0.5 over the same decisions. Lower is better.\n- `rules`: how many lessons you may propose, and how many matured decisions each must cite.\n\n## What to write\n\nPropose at most `rules.max_lessons` lessons, each about a pattern that more than one decision shows. A lesson has three parts, each a short clause:\n\n- `when`: the situation, as the inputs show it (\"when the analyst's probability was at the threshold\", \"when a stop-loss sat within ten points of the fill\").\n- `did`: what the fund did (\"we bought at full size\").\n- `turned_out`: what happened, from the outcomes (\"three of four trailed SPY at 30 days\").\n\nand `decision_ids`: the ids of the matured decisions the lesson rests on, at least `rules.min_decisions_cited` of them, each one that shows the pattern. Cite only ids from `matured_decisions`.\n\nA lesson is advice the analyst and the portfolio manager will weigh, never a rule: limits stay in the mandate, which code enforces. So write what was seen, not what must be done.\n\nFew matured decisions means few lessons, or none. If the record does not show a pattern across at least `rules.min_decisions_cited` decisions, answer with an empty list: that is the right answer, not a failure. Never guess a lesson the outcomes don't show.\n\n## Figures\n\nUse a figure only as the inputs give it, written exactly as given. Counts of decisions you can state in words (\"three of the four\"). No figure of your own: no averages, no sums, no new percentages.\n\n# How Glint checks your answer\n\nGlint checks every answer before anyone sees it. An answer that breaks a rule is sent back once with the reason, then replaced by a plain view.\n\n- Answer only in the JSON format you are given. Every field is required.\n- Every figure in your prose must appear in the inputs, written as the inputs write it (\"$1.24B\", \"15.2%\", \"14.2x\", \"−$3.40B\"), or be a value you give in one of the answer's own number fields. Do not compute, convert, round or estimate figures, and keep the unit and sign the inputs give. If a figure you want isn't in the inputs, describe the point in words.\n- Write other numbers in words: \"the last twelve months\", \"about three times\", \"two segments\". Any digit in your prose is checked as a figure.\n- Mention a company by a ticker only if that ticker is in the inputs or is a real listed ticker. Never guess one.\n- Spell out uncommon abbreviations in capitals; an all-capital word may be checked as a ticker.\n- Where the inputs say a value is missing (\"—\") or not meaningful (\"n/m\"), say so; never fill it in.\n- Where you choose something (an assumption, a size, a level of conviction), say that it is your choice.",
+        "type": "text"
+      }
+    ]
+  },
+  "response": {
+    "model": "claude-opus-5-5",
+    "stop_reason": "end_turn",
+    "text": "{\"lessons\":[{\"when\":\"when the analyst set p_thesis between 55.0% and 65.0% on every Adobe call\",\"did\":\"we acted on each of the five calls, buying, adding, trimming and selling\",\"turned_out\":\"only two of the five were right by the fund's rule, and the Brier score was 0.28 against 0.25 for always answering one half\",\"decision_ids\":[\"0000000000000000000000000000000d\",\"0000000000000000000000000000002c\",\"00000000000000000000000000000051\",\"00000000000000000000000000000074\",\"0000000000000000000000000000009d\"]}]}",
+    "usage": {
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_tokens": 1901,
+      "input_tokens": 2021,
+      "output_tokens": 546
+    }
+  }
+}

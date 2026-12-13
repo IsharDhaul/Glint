@@ -1,0 +1,129 @@
+{
+  "example": {
+    "active": [],
+    "build_id": "20261205T221429Z",
+    "empty_reason": null,
+    "last_reflection": {
+      "cost_usd": 0.028509,
+      "created_at": "2026-12-03T21:03:32Z",
+      "dropped": [],
+      "id": "000000000000000000000000000000d5",
+      "kept": 1,
+      "matured_decisions": 5,
+      "mode": "live",
+      "model": "claude-opus-5-5",
+      "note": "read 5 matured decision(s); the model proposed 1 lesson(s) and code kept 1",
+      "prompt_version": "1+rules.2",
+      "proposed": 1,
+      "session": "2026-12-03",
+      "status": "proposed"
+    },
+    "matured_decisions": 5,
+    "past": [],
+    "proposed": [
+      {
+        "days_left": null,
+        "decisions": [
+          {
+            "action": "buy",
+            "debate_id": "00000000000000000000000000000006",
+            "decision_id": "0000000000000000000000000000000d",
+            "ledger_seq": 7,
+            "session": "2026-09-01",
+            "ticker": "ADBE"
+          },
+          {
+            "action": "add",
+            "debate_id": "00000000000000000000000000000025",
+            "decision_id": "0000000000000000000000000000002c",
+            "ledger_seq": 22,
+            "session": "2026-09-15",
+            "ticker": "ADBE"
+          },
+          {
+            "action": "trim",
+            "debate_id": "0000000000000000000000000000004a",
+            "decision_id": "00000000000000000000000000000051",
+            "ledger_seq": 40,
+            "session": "2026-10-01",
+            "ticker": "ADBE"
+          },
+          {
+            "action": "add",
+            "debate_id": "0000000000000000000000000000006d",
+            "decision_id": "00000000000000000000000000000074",
+            "ledger_seq": 57,
+            "session": "2026-10-15",
+            "ticker": "ADBE"
+          },
+          {
+            "action": "sell",
+            "debate_id": "00000000000000000000000000000096",
+            "decision_id": "0000000000000000000000000000009d",
+            "ledger_seq": 77,
+            "session": "2026-11-02",
+            "ticker": "ADBE"
+          }
+        ],
+        "did": "we acted on each of the five calls, buying, adding, trimming and selling",
+        "events": [],
+        "expires_on": null,
+        "id": "000000000000000000000000000000d6",
+        "proposed_at": "2026-12-03T21:03:33Z",
+        "reflection_id": "000000000000000000000000000000d5",
+        "status": "proposed",
+        "text": "When the analyst set p_thesis between 55.0% and 65.0% on every Adobe call, we acted on each of the five calls, buying, adding, trimming and selling; only two of the five were right by the fund's rule, and the Brier score was 0.28 against 0.25 for always answering one half.",
+        "turned_out": "only two of the five were right by the fund's rule, and the Brier score was 0.28 against 0.25 for always answering one half",
+        "when": "when the analyst set p_thesis between 55.0% and 65.0% on every Adobe call"
+      }
+    ],
+    "session": "2026-12-03",
+    "settings": {
+      "every_days": 7,
+      "expiry_days": 90,
+      "matured_horizon_days": 30,
+      "max_active": 10,
+      "max_proposed": 3,
+      "max_tokens": 1000,
+      "min_decisions": 3
+    }
+  },
+  "fund": {
+    "active": [],
+    "build_id": "synthetic",
+    "empty_reason": "No reflection has run yet: `glint fund lessons reflect`.",
+    "last_reflection": null,
+    "matured_decisions": 5,
+    "past": [],
+    "proposed": [],
+    "session": "2026-01-01",
+    "settings": {
+      "every_days": 7,
+      "expiry_days": 90,
+      "matured_horizon_days": 30,
+      "max_active": 10,
+      "max_proposed": 3,
+      "max_tokens": 1000,
+      "min_decisions": 3
+    }
+  },
+  "no_fund": {
+    "active": [],
+    "build_id": "synthetic",
+    "empty_reason": "No fund yet: start one with `glint fund init`.",
+    "last_reflection": null,
+    "matured_decisions": 0,
+    "past": [],
+    "proposed": [],
+    "session": null,
+    "settings": {
+      "every_days": 7,
+      "expiry_days": 90,
+      "matured_horizon_days": 30,
+      "max_active": 10,
+      "max_proposed": 3,
+      "max_tokens": 1000,
+      "min_decisions": 3
+    }
+  }
+}

@@ -37,7 +37,9 @@ def test_a_config_without_the_lessons_block_still_loads(tmp_path: Path) -> None:
 def test_matured_must_be_a_review_horizon(tmp_path: Path) -> None:
     src = (CONFIG_DIR / "agents.yaml").read_text()
     cfg_path = tmp_path / "agents.yaml"
-    cfg_path.write_text(src.replace("matured_horizon_days: null", "matured_horizon_days: 45"))
+    changed = src.replace("matured_horizon_days: 30", "matured_horizon_days: 45")
+    assert changed != src
+    cfg_path.write_text(changed)
     with pytest.raises(ValidationError, match="review horizon"):
         load_agents(cfg_path)
 

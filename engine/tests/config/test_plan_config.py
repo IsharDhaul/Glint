@@ -115,8 +115,12 @@ def test_agents_config_loads_with_the_gate() -> None:
     reviews = cfg.reviews.model_dump()
     assert all(v is not None for v in (*reviews.values(), *reviews["regime"].values()))
     assert (cfg.reviews.every_days, cfg.reviews.move_sigma) == (7, 2.0)  # the brief's start
-    # Theses and lessons (WT-67): the contract PR leaves every value unset.
-    assert all(v is None for v in cfg.lessons.model_dump().values())
+    # Theses and lessons (WT-67): the brief's starting values (decisions/WT-67.md).
+    assert cfg.lessons.model_dump() == {
+        "every_days": 7, "matured_horizon_days": 30, "min_decisions": 3, "max_proposed": 3,
+        "expiry_days": 90, "max_active": 10, "max_tokens": 1000,
+    }  # fmt: skip
+    assert cfg.lessons.matured_horizon_days in cfg.review_horizons_days
 
 
 def test_scorecard_config_loads_and_judges_at_a_review_horizon(tmp_path: Path) -> None:
