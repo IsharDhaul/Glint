@@ -27,16 +27,21 @@ from glint.contracts.enums import (
     JobStatus,
     LadderStep,
     LedgerEventType,
+    LessonEventKind,
     LimitStage,
     LlmSurface,
     ModelRole,
     OrderSide,
+    ProposalAction,
+    ReflectionMode,
+    ReflectionStatus,
     ReportMode,
+    ThesisOrigin,
     TradeAction,
     ValuationKind,
 )
 
-USER_SCHEMA_VERSION = 5
+USER_SCHEMA_VERSION = 6
 """The highest migration number. `glint.user.db` refuses a database newer than this."""
 
 OWNERLESS_TABLES = frozenset({"owners", "schema_migrations"})
@@ -57,6 +62,10 @@ INSERT_ONLY_TABLES = (
     "ledger_events",
     "llm_ladder_events",
     "conversation_items",
+    "theses",
+    "reflections",
+    "lessons",
+    "lesson_events",
 )
 """Triggers reject UPDATE and DELETE on these (principle 12). Corrections are new rows."""
 
@@ -450,6 +459,94 @@ class ConversationItemRow(_Row):
     created_at: datetime
 
 
+# --- Theses and lessons (WT-67, docs/nebula/NEBULA.md N5, N6; USER_SCHEMA_VERSION 6) ------------
+
+
+class ThesisRow(_Row):
+    """One version of the fund's thesis on a company, written by code from an analyst answer that
+    passed grounding. Insert-only: a new thesis is a new version."""
+
+    id: str
+    owner_id: str
+    fund_id: str
+    cik: str
+    ticker: str
+    version: int
+    origin: ThesisOrigin
+    action: ProposalAction
+    direction: Direction
+    proposal_id: str
+    agent_turn_id: str
+    thesis: str | None
+    thesis_from_version: int | None
+    p_thesis: float | None
+    upside: float | None
+    downside: float | None
+    review_horizon_days: int | None
+    kill_criteria_json: list[dict[str, Any]]
+    key_unknowns_json: list[dict[str, Any]]
+    cited_claims_json: list[str]
+    cited_evidence_json: list[str]
+    build_id: str | None
+    session: date | None
+    model: str
+    prompt_version: str
+    created_at: datetime
+
+
+class ReflectionRow(_Row):
+    """One reflection asked for, whatever came of it. Insert-only."""
+
+    id: str
+    owner_id: str
+    fund_id: str
+    run_id: str
+    session: date
+    mode: ReflectionMode
+    status: ReflectionStatus
+    note: str
+    matured_decision_ids_json: list[str]
+    proposed: int
+    kept: int
+    dropped_json: list[dict[str, Any]]
+    build_id: str | None
+    model: str | None
+    prompt_version: str | None
+    llm_call_id: str | None
+    cost_usd: float | None
+    created_at: datetime
+
+
+class LessonRow(_Row):
+    """A lesson a reflection proposed and code kept. Inactive until approved (N6). Insert-only."""
+
+    id: str
+    owner_id: str
+    fund_id: str
+    reflection_id: str
+    seq: int
+    when_text: str
+    did_text: str
+    outcome_text: str
+    text: str
+    decision_ids_json: list[str]
+    created_at: datetime
+
+
+class LessonEventRow(_Row):
+    """A lesson approved, retired or expired. Insert-only."""
+
+    id: str
+    owner_id: str
+    lesson_id: str
+    kind: LessonEventKind
+    actor: str
+    session: date
+    expires_on: date | None
+    reason: str | None
+    created_at: datetime
+
+
 ROW_MODELS: dict[str, type[_Row]] = {
     "schema_migrations": SchemaMigrationRow,
     "owners": OwnerRow,
@@ -479,5 +576,9 @@ ROW_MODELS: dict[str, type[_Row]] = {
     "llm_ladder_events": LlmLadderEventRow,
     "conversations": ConversationRow,
     "conversation_items": ConversationItemRow,
+    "theses": ThesisRow,
+    "reflections": ReflectionRow,
+    "lessons": LessonRow,
+    "lesson_events": LessonEventRow,
 }
 """Every table in user.sqlite, in migration order, with its row model."""

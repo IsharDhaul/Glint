@@ -50,6 +50,11 @@ PLAN_STUBS: list[tuple[str, str, str, dict[str, object] | None, str]] = [
      "/api/nebula/conversations/c1/messages", {"text": "hi"}, "WT-71"),
     ("GET", "/api/nebula/conversations/{conversation_id}/events",
      "/api/nebula/conversations/c1/events", None, "WT-71"),
+    # Theses and lessons (docs/nebula/NEBULA.md N5, N6).
+    ("GET", "/api/fund/theses/{ticker}", "/api/fund/theses/ADBE", None, "WT-67"),
+    ("GET", "/api/fund/lessons", "/api/fund/lessons", None, "WT-67"),
+    ("POST", "/api/fund/lessons/{lesson_id}/approve", "/api/fund/lessons/l1/approve", {}, "WT-67"),
+    ("POST", "/api/fund/lessons/{lesson_id}/retire", "/api/fund/lessons/l1/retire", {}, "WT-67"),
 ]  # fmt: skip
 
 # Endpoints whose worktree has landed: still listed above (OpenAPI coverage in test_app.py reads

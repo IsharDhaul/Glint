@@ -51,6 +51,8 @@ class ErrorCode(StrEnum):
     CONFIRMATION_REQUIRED = "CONFIRMATION_REQUIRED"  # 409: a delete without ?confirm=<its name>
     UNKNOWN_CONVERSATION = "UNKNOWN_CONVERSATION"  # 404: no chat with that id for this owner
     CONVERSATION_BUSY = "CONVERSATION_BUSY"  # 409: the chat already has a reply in progress
+    UNKNOWN_LESSON = "UNKNOWN_LESSON"  # 404: no lesson with that id for this owner
+    LESSON_REFUSED = "LESSON_REFUSED"  # 409: a retired lesson, or past the active lessons' limits
     INTERNAL = "INTERNAL"  # 500
 
 

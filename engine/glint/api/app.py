@@ -21,6 +21,7 @@ from glint.api.routers import (
     fund,
     health,
     jobs,
+    lessons,
     mandate,
     me,
     meta,
@@ -93,6 +94,8 @@ def create_app(builds: BuildManager | None = None, user_db: UserDatabase | None 
         app.include_router(module.router, responses=ERROR_RESPONSES)
     # Nebula's chat (docs/nebula/CHAT.md): 501 stubs from its contract PR; WT-71 fills them.
     app.include_router(nebula.router, responses=ERROR_RESPONSES)
+    # Theses and lessons (WT-67): 501 stubs from its contract PR; WT-67's feature PR fills them.
+    app.include_router(lessons.router, responses=ERROR_RESPONSES)
 
     @app.middleware("http")
     async def _request_log(  # pyright: ignore[reportUnusedFunction]

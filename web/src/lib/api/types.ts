@@ -1260,6 +1260,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/fund/theses/{ticker}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Theses */
+        get: operations["get_theses_api_fund_theses__ticker__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/fund/lessons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Lessons */
+        get: operations["get_lessons_api_fund_lessons_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/fund/lessons/{lesson_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve Lesson */
+        post: operations["approve_lesson_api_fund_lessons__lesson_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/fund/lessons/{lesson_id}/retire": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Retire Lesson */
+        post: operations["retire_lesson_api_fund_lessons__lesson_id__retire_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2451,10 +2519,23 @@ export interface components {
             sha256: string;
         };
         /**
+         * DroppedLesson
+         * @description A lesson the model proposed that code didn't keep.
+         */
+        DroppedLesson: {
+            /** Text */
+            text: string;
+            /**
+             * Reason
+             * @description Why, in words: an id that doesn't exist, hasn't matured…
+             */
+            reason: string;
+        };
+        /**
          * ErrorCode
          * @enum {string}
          */
-        ErrorCode: "UNKNOWN_TICKER" | "UNKNOWN_PRESET" | "UNKNOWN_METRIC" | "INVALID_SCREEN" | "INVALID_REQUEST" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "NO_BUILD" | "USER_DB_UNAVAILABLE" | "SCHEMA_MISMATCH" | "NOT_IMPLEMENTED" | "UNKNOWN_SCREEN" | "UNKNOWN_WATCHLIST" | "CONFIRMATION_REQUIRED" | "UNKNOWN_CONVERSATION" | "CONVERSATION_BUSY" | "INTERNAL";
+        ErrorCode: "UNKNOWN_TICKER" | "UNKNOWN_PRESET" | "UNKNOWN_METRIC" | "INVALID_SCREEN" | "INVALID_REQUEST" | "NOT_FOUND" | "METHOD_NOT_ALLOWED" | "NO_BUILD" | "USER_DB_UNAVAILABLE" | "SCHEMA_MISMATCH" | "NOT_IMPLEMENTED" | "UNKNOWN_SCREEN" | "UNKNOWN_WATCHLIST" | "CONFIRMATION_REQUIRED" | "UNKNOWN_CONVERSATION" | "CONVERSATION_BUSY" | "UNKNOWN_LESSON" | "LESSON_REFUSED" | "INTERNAL";
         /** ErrorResponse */
         ErrorResponse: {
             /**
@@ -3070,6 +3151,191 @@ export interface components {
             events: components["schemas"]["LedgerEvent"][];
             /** Chain Verified */
             chain_verified: boolean;
+        };
+        /** Lesson */
+        Lesson: {
+            /** Id */
+            id: string;
+            /** @description Read from its events on the fund's clock */
+            status: components["schemas"]["LessonStatus"];
+            /**
+             * Text
+             * @description The lesson as a prompt shows it
+             */
+            text: string;
+            /**
+             * When
+             * @description When X
+             */
+            when: string;
+            /**
+             * Did
+             * @description We did Y
+             */
+            did: string;
+            /**
+             * Turned Out
+             * @description It turned out Z
+             */
+            turned_out: string;
+            /**
+             * Decisions
+             * @description The matured decisions it cites
+             */
+            decisions: components["schemas"]["LessonDecision"][];
+            /** Reflection Id */
+            reflection_id: string;
+            /**
+             * Proposed At
+             * Format: date-time
+             */
+            proposed_at: string;
+            /**
+             * Expires On
+             * @description Active: the first day it is no longer active
+             */
+            expires_on: string | null;
+            /**
+             * Days Left
+             * @description Active: calendar days to `expires_on`
+             */
+            days_left: number | null;
+            /**
+             * Events
+             * @description Oldest first
+             */
+            events: components["schemas"]["LessonEvent"][];
+        };
+        /**
+         * LessonActionRequest
+         * @description Approve or retire a lesson: the same row `glint fund lessons approve|retire` writes.
+         */
+        LessonActionRequest: {
+            /** Reason */
+            reason?: string | null;
+        };
+        /**
+         * LessonDecision
+         * @description A matured decision a lesson cites, with where it sits in the ledger.
+         */
+        LessonDecision: {
+            /** Decision Id */
+            decision_id: string;
+            /** Debate Id */
+            debate_id: string;
+            /** Ticker */
+            ticker: string;
+            action: components["schemas"]["ProposalAction"];
+            /**
+             * Session
+             * @description The session of its ledger event
+             */
+            session: string | null;
+            /**
+             * Ledger Seq
+             * @description Its DECISION event's place in the ledger
+             */
+            ledger_seq: number | null;
+        };
+        /** LessonEvent */
+        LessonEvent: {
+            kind: components["schemas"]["LessonEventKind"];
+            /**
+             * Actor
+             * @description The person, or code for an expiry
+             */
+            actor: string;
+            /**
+             * Session
+             * Format: date
+             * @description The fund session it happened on
+             */
+            session: string;
+            /**
+             * Expires On
+             * @description Approved: the first day the lesson is no longer active
+             */
+            expires_on: string | null;
+            /** Reason */
+            reason: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * LessonEventKind
+         * @description A row in `lesson_events`.
+         * @enum {string}
+         */
+        LessonEventKind: "approved" | "retired" | "expired";
+        /**
+         * LessonStatus
+         * @description Where a lesson stands, read from its events on the fund's clock. Only `active` reaches a
+         *     prompt (N6).
+         * @enum {string}
+         */
+        LessonStatus: "proposed" | "active" | "expired" | "retired";
+        /** LessonsResponse */
+        LessonsResponse: {
+            /**
+             * Build Id
+             * @description Build that served this response; null if none
+             */
+            build_id: string | null;
+            /**
+             * Session
+             * @description The fund's clock; null with no fund
+             */
+            session: string | null;
+            /**
+             * Proposed
+             * @description Waiting for a person, newest first
+             */
+            proposed: components["schemas"]["Lesson"][];
+            /**
+             * Active
+             * @description In the analyst's and PM's inputs, soonest to expire
+             */
+            active: components["schemas"]["Lesson"][];
+            /**
+             * Past
+             * @description Expired or retired, newest first
+             */
+            past: components["schemas"]["Lesson"][];
+            last_reflection: components["schemas"]["Reflection"] | null;
+            /**
+             * Matured Decisions
+             * @description Decisions with a matured outcome review
+             */
+            matured_decisions: number;
+            /**
+             * Empty Reason
+             * @description Why nothing is proposed, in words (no matured decisions yet…); null when something is
+             */
+            empty_reason: string | null;
+            settings: components["schemas"]["LessonsSettings"];
+        };
+        /**
+         * LessonsSettings
+         * @description `lessons` in config/agents.yaml; null: not set.
+         */
+        LessonsSettings: {
+            /** Every Days */
+            every_days: number | null;
+            /** Matured Horizon Days */
+            matured_horizon_days: number | null;
+            /** Min Decisions */
+            min_decisions: number | null;
+            /** Max Proposed */
+            max_proposed: number | null;
+            /** Expiry Days */
+            expiry_days: number | null;
+            /** Max Active */
+            max_active: number | null;
+            /** Max Tokens */
+            max_tokens: number | null;
         };
         /** LimitCheck */
         LimitCheck: {
@@ -4088,6 +4354,61 @@ export interface components {
          * @enum {string}
          */
         RankMethod: "percentile_composite" | "rank_sum";
+        /** Reflection */
+        Reflection: {
+            /** Id */
+            id: string;
+            /**
+             * Session
+             * Format: date
+             * @description The fund session it read up to
+             */
+            session: string;
+            mode: components["schemas"]["ReflectionMode"];
+            status: components["schemas"]["ReflectionStatus"];
+            /**
+             * Note
+             * @description What came of it, in words
+             */
+            note: string;
+            /**
+             * Matured Decisions
+             * @description Matured decisions it read
+             */
+            matured_decisions: number;
+            /** Proposed */
+            proposed: number;
+            /** Kept */
+            kept: number;
+            /** Dropped */
+            dropped: components["schemas"]["DroppedLesson"][];
+            /**
+             * Model
+             * @description Null when no model was asked
+             */
+            model: string | null;
+            /** Prompt Version */
+            prompt_version: string | null;
+            /** Cost Usd */
+            cost_usd: number | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * ReflectionMode
+         * @description How a reflection asked its model (NEBULA.md N7).
+         * @enum {string}
+         */
+        ReflectionMode: "batch" | "live";
+        /**
+         * ReflectionStatus
+         * @description What came of a reflection.
+         * @enum {string}
+         */
+        ReflectionStatus: "proposed" | "none_kept" | "nothing_matured" | "held" | "plain" | "not_set";
         /**
          * ReportMode
          * @description A research report with a narrative, or the plain view (no model, or budget spent).
@@ -4999,6 +5320,111 @@ export interface components {
          * @enum {string}
          */
         Theme: "night" | "assay";
+        /**
+         * ThesisOrigin
+         * @description Which analyst answer a thesis version was written from.
+         * @enum {string}
+         */
+        ThesisOrigin: "proposal" | "revision" | "review_trade" | "review_hold";
+        /** ThesisResponse */
+        ThesisResponse: {
+            /**
+             * Build Id
+             * @description Build that served this response; null if none
+             */
+            build_id: string | null;
+            /** Ticker */
+            ticker: string;
+            /**
+             * Cik
+             * @description Null when the fund has never debated the company
+             */
+            cik: string | null;
+            /**
+             * Versions
+             * @description Newest first; empty when there is none
+             */
+            versions: components["schemas"]["ThesisVersion"][];
+            /**
+             * Note
+             * @description Why there is no version, in words; null when there is
+             */
+            note: string | null;
+        };
+        /** ThesisVersion */
+        ThesisVersion: {
+            /**
+             * Version
+             * @description 1, 2, 3… for this fund and company
+             */
+            version: number;
+            origin: components["schemas"]["ThesisOrigin"];
+            /** @description The trade the answer asked for, or hold */
+            action: components["schemas"]["ProposalAction"];
+            direction: components["schemas"]["Direction"];
+            /**
+             * Debate Id
+             * @description The debate whose analyst answer this version is from
+             */
+            debate_id: string;
+            /**
+             * Thesis
+             * @description The analyst's thesis. A hold carries the earlier version's (see `thesis_from_version`); null when a hold had none to carry.
+             */
+            thesis: string | null;
+            /**
+             * Thesis From Version
+             * @description A hold: the version whose thesis text it carries. Null when this answer wrote the thesis.
+             */
+            thesis_from_version: number | null;
+            /**
+             * P Thesis
+             * @description The agent's probability that the thesis plays out; never a fact
+             */
+            p_thesis: number | null;
+            /**
+             * Upside
+             * @description The agent's good case, a fraction. A choice.
+             */
+            upside: number | null;
+            /**
+             * Downside
+             * @description The agent's bad case, a fraction. A choice.
+             */
+            downside: number | null;
+            /** Review Horizon Days */
+            review_horizon_days: number | null;
+            /** Kill Criteria */
+            kill_criteria: components["schemas"]["KillCriterion"][];
+            /** Key Unknowns */
+            key_unknowns: components["schemas"]["KeyUnknown"][];
+            /**
+             * Cited Claims
+             * @description Claim keys from the digest
+             */
+            cited_claims: string[];
+            /**
+             * Cited Evidence
+             * @description WT-65 evidence ids
+             */
+            cited_evidence: string[];
+            /** Build Id */
+            build_id: string | null;
+            /**
+             * Session
+             * @description The fund session of the debate
+             */
+            session: string | null;
+            /** Model */
+            model: string;
+            /** Prompt Version */
+            prompt_version: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /**
          * Tier
          * @enum {string}
@@ -10746,6 +11172,280 @@ export interface operations {
                 content: {
                     "text/event-stream": unknown;
                     "application/json": components["schemas"]["ChatEvent"];
+                };
+            };
+            /** @description UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INVALID_SCREEN / INVALID_REQUEST, with the field path */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INTERNAL */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NOT_IMPLEMENTED */
+            501: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NO_BUILD / SCHEMA_MISMATCH */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_theses_api_fund_theses__ticker__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticker: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ThesisResponse"];
+                };
+            };
+            /** @description UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INVALID_SCREEN / INVALID_REQUEST, with the field path */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INTERNAL */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NOT_IMPLEMENTED */
+            501: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NO_BUILD / SCHEMA_MISMATCH */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_lessons_api_fund_lessons_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonsResponse"];
+                };
+            };
+            /** @description UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INVALID_SCREEN / INVALID_REQUEST, with the field path */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INTERNAL */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NOT_IMPLEMENTED */
+            501: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NO_BUILD / SCHEMA_MISMATCH */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    approve_lesson_api_fund_lessons__lesson_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonActionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonsResponse"];
+                };
+            };
+            /** @description UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INVALID_SCREEN / INVALID_REQUEST, with the field path */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INTERNAL */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NOT_IMPLEMENTED */
+            501: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description NO_BUILD / SCHEMA_MISMATCH */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    retire_lesson_api_fund_lessons__lesson_id__retire_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                lesson_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonActionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonsResponse"];
                 };
             };
             /** @description UNKNOWN_TICKER / UNKNOWN_PRESET / UNKNOWN_METRIC */

@@ -80,7 +80,9 @@ def test_a_failed_migration_leaves_nothing_behind(tmp_path: Path) -> None:
 
 def test_every_user_table_has_owner_id_not_null(con: sqlite3.Connection) -> None:
     tables = _tables(con)
-    assert len(tables) == 28  # 28: conversations, conversation_items (USER_SCHEMA_VERSION 5)
+    assert (
+        len(tables) == 32
+    )  # 32: theses, reflections, lessons, lesson_events (USER_SCHEMA_VERSION 6)
     for table in tables:
         cols = {r[1]: r[3] for r in con.execute(f"PRAGMA table_info({table})")}
         if table in OWNERLESS_TABLES:

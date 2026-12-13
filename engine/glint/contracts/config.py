@@ -298,18 +298,64 @@ class ReviewsConfig(_Config):
     regime: RegimeConfig
 
 
+class LessonsConfig(_Config):
+    """Theses and lessons (WT-67, NEBULA.md N5, N6). Null: not set yet; the reflection refuses to
+    ask a model and approval refuses to run until every value is set. A lesson is advice to the
+    agents, never a limit: limits stay in the mandate (principle 11)."""
+
+    every_days: int | None = Field(
+        default=None,
+        gt=0,
+        description="A scheduled reflection runs when this many calendar days have passed since "
+        "the last one (a person's run always runs)",
+    )
+    matured_horizon_days: int | None = Field(
+        default=None,
+        gt=0,
+        description="A decision has matured when its outcome review at this horizon exists; one "
+        "of `review_horizons_days`",
+    )
+    min_decisions: int | None = Field(
+        default=None,
+        gt=0,
+        description="A lesson must cite at least this many matured decisions, or code drops it; "
+        "with fewer matured decisions than this no model is asked",
+    )
+    max_proposed: int | None = Field(
+        default=None, gt=0, description="At most this many lessons one reflection proposes"
+    )
+    expiry_days: int | None = Field(
+        default=None,
+        gt=0,
+        description="An approved lesson is active for this many calendar days on the fund's "
+        "clock, unless approved again",
+    )
+    max_active: int | None = Field(
+        default=None, gt=0, description="At most this many active lessons at once"
+    )
+    max_tokens: int | None = Field(
+        default=None,
+        gt=0,
+        description="The active lessons together stay under this many tokens in a prompt",
+    )
+
+
 class AgentsConfig(_Config):
     version: int
     debate: DebateConfig
     review_horizons_days: list[int] = Field(min_length=1)
     abstain: AbstainConfig
     reviews: ReviewsConfig
+    lessons: LessonsConfig = Field(default_factory=LessonsConfig)
     autonomy_gate: AutonomyGate
 
     @model_validator(mode="after")
     def _gate_uses_a_review_horizon(self) -> "AgentsConfig":
         if self.autonomy_gate.reviewed_horizon_days not in self.review_horizons_days:
             raise ValueError("the autonomy gate must count a configured review horizon")
+        matured = self.lessons.matured_horizon_days
+        if matured is not None and matured not in self.review_horizons_days:
+            raise ValueError("lessons must count a configured review horizon as matured")
         return self
 
 
