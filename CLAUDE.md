@@ -89,3 +89,15 @@ Full spec: docs/SPEC.md · Worktree rules: docs/worktrees/README.md · Status: d
 - Tests: build Settings with `tests.conftest.make_settings(...)` (ignores env and .env); use the `db_dir` fixture for code that reads global settings.
 - Web pins TypeScript 5.x: openapi-typescript and typescript-eslint don't support TS 7 yet.
 - SEC: User-Agent with contact required; ≤ 8 req/s; bulk files for the universe.
+
+## Lessons loop
+Mistakes become rules so the same one never happens twice. Lessons live in LESSONS.md, loaded at the end of this file.
+- **When.** Straight after Ishar corrects you, a check or test fails because of something you assumed, you undo your own change, or you find your work broke a principle above. Fix the problem first, then write the lesson in the same session without being asked.
+- **How.** Append one line to LESSONS.md: `- YYYY-MM-DD · area · rule (why: what went wrong)`. Write the rule as an instruction for next time, specific enough to act on ("Run `make contracts` after changing an API model", not "be careful with contracts"). Tell Ishar in one sentence what you added.
+- **Check first.** Read LESSONS.md before adding. If a line already covers it, sharpen that line instead of adding another. If a mistake repeats despite a lesson, the lesson was too weak: rewrite it, and add a test or a check in code where the rule can be enforced.
+- **Leave out.** One-offs that can't recur, general coding advice, anything already in this file or the docs, secrets.
+- **Promote.** A lesson that has held or come up twice moves into Conventions or Gotchas here and is deleted from LESSONS.md. Never edit Principles; they change only when Ishar says so. Keep LESSONS.md under 40 lines by merging and promoting.
+- **Automatic.** This runs in the background: never ask whether to add a lesson, and never stop the task to do it. `.claude/settings.json` lets you edit LESSONS.md without a permission prompt, and a hook (`.claude/hooks/lessons-nudge.sh`) adds a reminder to your context when Ishar's message reads like a correction. The hook is a nudge, not a judge: also write a lesson for the other triggers above, which it can't see.
+- **Worktrees.** LESSONS.md is the one shared file any worktree may append to (an exception to docs/worktrees/README.md §8.4). Commit the line with your PR; on a conflict keep both sides' lines.
+
+@LESSONS.md

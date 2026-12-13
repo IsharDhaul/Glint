@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/LESSONS.md)",
+      "Edit(/LESSONS.md)",
+      "Write(/LESSONS.md)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/lessons-nudge.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

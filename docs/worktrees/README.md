@@ -199,6 +199,7 @@ Wave 10   WT-35 autonomous              ◀ 33, 34, and the gate (D8)
 | `CLAUDE.md` commands table | WT-00 lists every planned command marked *(planned)*. A worktree changes only its own rows to live. |
 | `config/metrics.yaml` | Edited one worktree at a time (06, then 10). Never in parallel. |
 | Generated files | On conflict, take either side, then run `make contracts` or `make docs`. |
+| `LESSONS.md` | Any worktree may append one line (the Lessons loop in CLAUDE.md), committed with its PR. `.gitattributes` merges it as a union, so both sides' lines are kept. |
 
 ## 8.5 Environment per worktree
 
