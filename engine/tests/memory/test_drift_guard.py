@@ -15,18 +15,22 @@ import orjson
 
 from glint.agents.debate import start_and_run
 from glint.agents.roles import request_role
+from glint.agents.runner import review_run
 from glint.contracts.config import load_agents
 from glint.contracts.enums import AgentRole
 from glint.contracts.room import ProposalRequest
 from glint.llm.transport import Request
 from glint.memory import lessons as ls
 from tests.agents.conftest import (
+    Held,
     Setup,
     analyst_answer,
     claim,
     happy,
+    hold_answer,
     pm_answer,
     risk_answer,
+    say_review,
     sent_inputs,
 )
 from tests.memory.conftest import CFG, Memory
@@ -39,14 +43,20 @@ RETIRED = ("when a retired lesson stood", "we did the retired thing", "it was re
 EXPIRED = ("when an expired lesson stood", "we did the expired thing", "its days ran out")
 
 
-def _prose(con: Any, owner: str) -> list[str]:
-    """Every string a stored turn's answer holds, at any depth, except the ticker and ids."""
+DECISION_FIELDS = ("filing_condition", "question", "resolved_by")
+"""Strings a review is given as structure (WT-66): a kill criterion's filing condition and a key
+unknown, which the review checks one by one."""
+
+
+def _prose(con: Any, owner: str, *, skip: tuple[str, ...] = ()) -> list[str]:
+    """Every string a stored turn's answer holds, at any depth, except the ticker and ids (and
+    the fields in `skip`)."""
     out: list[str] = []
 
     def walk(x: object, key: str = "") -> None:
         if isinstance(x, str):
             if (
-                key not in ("ticker", "kind", "action", "outcome", "reason", "exit_trigger")
+                key not in ("ticker", "kind", "action", "outcome", "reason", "exit_trigger", *skip)
                 and len(x) > 12
             ):
                 out.append(x)
@@ -154,3 +164,34 @@ def test_without_an_active_lesson_the_inputs_have_no_lessons_key(setup: Setup) -
     for r in s.transport.sent:
         assert ls.PROMPT_KEY not in sent_inputs(r)
         assert THESIS_KEY not in sent_inputs(r)  # the first debate: no version yet
+
+
+def test_a_review_reads_only_the_approved_unexpired_lessons(held: Held) -> None:
+    """A holding review's analyst reads the active lesson under its heading, and never a
+    proposed, retired or expired one, nor any stored turn's prose outside the thesis block."""
+    h = held
+    h.room.config = load_agents().model_copy(update={"lessons": CFG})
+    n = 0
+    while (h.session(n) - h.decided).days < 7:  # the first scheduled review
+        n += 1
+    day = h.go(n)
+    m = Memory(h.room.user_db, h.room.owner_id, h.s.fund_id)
+    active, _proposed, retired, expired = m.plant(ACTIVE, PROPOSED, RETIRED, EXPIRED)
+    with closing(h.room.connect()) as con, con:
+        ls.approve(con, m.owner, active, actor="me", session=day, cfg=CFG)
+        ls.approve(con, m.owner, retired, actor="me", session=day, cfg=CFG)
+        ls.retire(con, m.owner, retired, actor="me", session=day)
+        ls.approve(con, m.owner, expired, actor="me", session=day - timedelta(days=200), cfg=CFG)
+        stored = _prose(con, m.owner, skip=DECISION_FIELDS)
+    h.s.transport.sent.clear()
+    say_review(h.s.transport, "hold", hold_answer(h.s.ticker))
+    [rec] = review_run(h.room).debates
+    [request] = h.s.transport.sent
+    assert request_role(request) is AgentRole.ANALYST and rec.proposal.ticker == h.s.ticker
+    block = sent_inputs(request)[ls.PROMPT_KEY]
+    assert [x["lesson"] for x in block["lessons"]] == [ls.lesson_text(*ACTIVE)]
+    text = _without_thesis_block(request)
+    for planted in (PROPOSED, RETIRED, EXPIRED):
+        assert ls.lesson_text(*planted) not in text
+    for prose in stored:
+        assert prose not in text, f"stored prose reached a review: {prose[:60]}"

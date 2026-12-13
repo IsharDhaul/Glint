@@ -87,6 +87,21 @@ def test_expiry_on_the_replay_clock_and_approving_again(memory: Memory) -> None:
     assert _prompt(memory, until) == [ls.lesson_text(*LESSON)]
 
 
+def test_a_lesson_is_absent_before_its_approval_session(memory: Memory) -> None:
+    """A debate on an earlier session (a replay clock, an older build) never sees an approval
+    written later; the latest approval by session decides the expiry."""
+    [lid] = memory.plant(LESSON)
+    later = DAY + timedelta(days=10)
+    _approve(memory, lid, session=later)
+    assert _prompt(memory, DAY) == []
+    assert _prompt(memory, later) == [ls.lesson_text(*LESSON)]
+    _approve(memory, lid, session=DAY)  # written after, dated before: the later one still rules
+    with closing(memory.db.connect()) as con:
+        x = ls.get(con, memory.owner, lid)
+    assert x.expires_on() == later + timedelta(days=90)
+    assert _prompt(memory, DAY) == [ls.lesson_text(*LESSON)]  # active from its own session
+
+
 def test_a_retired_lesson_leaves_every_prompt_and_stays_retired(memory: Memory) -> None:
     [lid] = memory.plant(LESSON)
     _approve(memory, lid)
@@ -95,6 +110,8 @@ def test_a_retired_lesson_leaves_every_prompt_and_stays_retired(memory: Memory) 
     assert _prompt(memory, DAY) == []
     with pytest.raises(ls.LessonRefusedError, match="retired"):
         _approve(memory, lid)
+    with pytest.raises(ls.LessonRefusedError, match="retired"):  # nor on an earlier session
+        _approve(memory, lid, session=DAY - timedelta(days=5))
 
 
 def test_approval_stops_at_max_active_and_max_tokens(memory: Memory) -> None:

@@ -117,10 +117,15 @@ def lessons_response(
 ) -> LessonsResponse:
     settings = settings_view(cfg)
     if fund is None or session is None:
+        why = (
+            "No fund yet: start one with `glint fund init`."
+            if fund is None
+            else "The build has no benchmark bars, so the fund's session isn't known and no"
+            " lesson can be read or acted on: run `glint ingest prices`."
+        )
         return LessonsResponse(
             build_id=build_id, session=session, proposed=[], active=[], past=[],
-            last_reflection=None, matured_decisions=0,
-            empty_reason="No fund yet: start one with `glint fund init`.", settings=settings,
+            last_reflection=None, matured_decisions=0, empty_reason=why, settings=settings,
         )  # fmt: skip
     views = [lesson_view(con, owner_id, x, session) for x in ls.all_lessons(con, owner_id, fund.id)]
     proposed = [v for v in views if v.status is LessonStatus.PROPOSED][::-1]

@@ -76,15 +76,24 @@ class StoredLesson:
         return status_of(self.events, session)
 
     def expires_on(self) -> date | None:
-        approved = [e for e in self.events if e.kind is LessonEventKind.APPROVED]
+        approved = sorted(
+            (e for e in self.events if e.kind is LessonEventKind.APPROVED), key=_by_session
+        )
         return approved[-1].expires_on if approved else None
 
 
+def _by_session(e: LessonEvent) -> tuple[date, datetime]:
+    return (e.session, e.created_at)
+
+
 def status_of(events: Sequence[LessonEvent], session: date) -> LessonStatus:
-    """Pure: a lesson's status on `session` from its events, oldest first."""
-    if any(e.kind is LessonEventKind.RETIRED for e in events):
+    """Pure: a lesson's status on `session` from its events. Only events dated on or before
+    `session` count, so a debate on an earlier session (a replay, an older build) never sees an
+    approval or a retirement that came later; the latest approval by session wins."""
+    seen = [e for e in events if e.session <= session]
+    if any(e.kind is LessonEventKind.RETIRED for e in seen):
         return LessonStatus.RETIRED
-    approved = [e for e in events if e.kind is LessonEventKind.APPROVED]
+    approved = sorted((e for e in seen if e.kind is LessonEventKind.APPROVED), key=_by_session)
     if not approved:
         return LessonStatus.PROPOSED
     last = approved[-1].expires_on
@@ -271,7 +280,8 @@ def approve(
     assert cfg.max_tokens is not None
     x = get(con, owner_id, lesson_id)
     status = x.status(session)
-    if status is LessonStatus.RETIRED:
+    # Retirement is final on any session, even one before it was written (a replay clock).
+    if any(e.kind is LessonEventKind.RETIRED for e in x.events):
         raise LessonRefusedError(f"Lesson {lesson_id} was retired; a retired lesson stays retired")
     if status is not LessonStatus.ACTIVE:
         others = active(con, owner_id, x.fund_id, session)

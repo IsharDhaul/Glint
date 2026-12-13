@@ -67,10 +67,15 @@ def _act(
     session = _session(build)
     with closing(db.connect()) as con:
         f = store.current(con, owner_id)
-        if f is None or session is None:
+        if f is None:
             raise ApiError(
                 404, ErrorCode.NOT_FOUND, "No fund yet: start one with POST /api/fund/init"
             )
+        if session is None:
+            raise ApiError(
+                409, ErrorCode.LESSON_REFUSED,
+                "The build has no benchmark bars, so the fund's session isn't known",
+            )  # fmt: skip
         try:
             with con:
                 ls.expire(con, owner_id, f.id, session)

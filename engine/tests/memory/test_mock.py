@@ -1,5 +1,5 @@
 """`web/mocks/fund_lessons.json` is the engine's answer three ways (the illustrative fund, no fund,
-and the reflection suite replayed with its first lesson approved) and regenerates byte for byte."""
+and the reflection suite replayed, nothing approved) and regenerates byte for byte."""
 
 from pathlib import Path
 
@@ -39,7 +39,14 @@ def test_the_lessons_mock_is_the_engine_s_answer(db_dir: Path, tmp_path: Path) -
         assert all(d["ledger_seq"] is not None for d in lesson["decisions"])
 
 
-def test_the_committed_mock_is_current() -> None:
+def test_the_committed_mock_is_current(db_dir: Path, tmp_path: Path) -> None:
+    """The parts that don't depend on the synthetic build's size match the committed file: the
+    suite's replayed queue and the no-fund answer (the fund's own is pinned by the full
+    `glint fixtures synthetic` run, which `test_the_lessons_mock_is_the_engine_s_answer` checks
+    regenerates the same)."""
     committed = Path(__file__).parents[3] / "web" / "mocks" / lessons_mock.MOCK_FILE
     body = orjson.loads(committed.read_bytes())
     assert set(body) == {"fund", "no_fund", "example"}
+    assert body["example"] == orjson.loads(orjson.dumps(lessons_mock.example_queue()))
+    no_fund = lessons_mock.no_fund_queue(synthetic.BUILD_ID)
+    assert body["no_fund"] == orjson.loads(orjson.dumps(no_fund))

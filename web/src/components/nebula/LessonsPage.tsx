@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Provenance } from "@/components/ui/Provenance";
 import { Panel } from "@/components/ui/Panel";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { EmptyState, ErrorState } from "@/components/ui/States";
@@ -127,6 +128,7 @@ function LessonRow({ lesson: l, onAct }: { lesson: Lesson; onAct: (l: Lesson, a:
   return (
     <li data-lesson={l.id} data-status={l.status} className="space-y-2 py-3 first:pt-0 last:pb-0">
       <p className="text-body text-ink">{l.text}</p>
+      <Provenance kind="illustrative" detail="a model's words from the reflection; its figures are the reflection's inputs, and code checked every cited decision" />
       <p className="text-meta text-muted">{stateWords(l)}</p>
       <div className="text-label text-ink-soft">
         <span>

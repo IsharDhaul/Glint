@@ -153,7 +153,15 @@ test.describe("desktop", () => {
     const active = page.getByRole("region", { name: "Active" }).locator('[data-status="active"]');
     await expect(active).toHaveCount(1);
     await expect(active).toContainText("90 days left");
-    await expect(active.getByRole("button", { name: "Retire" })).toBeVisible();
+    await expect(active.locator("[data-provenance]")).toContainText("a model's words");
+    // Retire is final, through its own confirm; the lesson moves to Past.
+    await active.getByRole("button", { name: "Retire" }).click();
+    const retire = page.getByRole("dialog", { name: "Retire this lesson?" });
+    await expect(retire).toContainText("can't be approved again");
+    await retire.getByRole("button", { name: "Retire the lesson" }).click();
+    await expect(retire).toHaveCount(0);
+    await expect(page.getByRole("region", { name: "Past" }).locator('[data-status="retired"]')).toHaveCount(1);
+    await expect(page.getByRole("region", { name: "Active" })).toHaveCount(0);
     // The illustrative fund's own queue is empty, and says why.
     await page.goto("/fund/lessons?mock=empty");
     await expect(page.locator("[data-lessons-empty]")).toContainText("No reflection has run yet");

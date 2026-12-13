@@ -207,6 +207,22 @@ def list_cmd(db: DbOption = None) -> None:
         _show(ctx)
 
 
+def _lesson(ctx: _Ctx, lesson_id: str) -> ls.StoredLesson:
+    """The lesson, if it is one of the current fund's; otherwise say so and stop."""
+    with closing(ctx.user_db.connect()) as con:
+        try:
+            x = ls.get(con, ctx.owner_id, lesson_id)
+        except ls.LessonError as exc:
+            console.print(f"[red]error:[/red] {exc.message}")
+            raise typer.Exit(1) from exc
+    if x.fund_id != ctx.fund.id:
+        console.print(
+            f"[red]error:[/red] lesson {lesson_id} belongs to an earlier fund, not this one"
+        )
+        raise typer.Exit(1)
+    return x
+
+
 @lessons_app.command()
 def approve(
     lesson_id: Annotated[str, typer.Argument(help="The lesson's id, from `list`")],
@@ -218,8 +234,7 @@ def approve(
     cfg = load_agents().lessons
     with _open(db) as ctx:
         _expire(ctx)
-        with closing(ctx.user_db.connect()) as con:
-            x = ls.get(con, ctx.owner_id, lesson_id)
+        x = _lesson(ctx, lesson_id)
         console.print(f"{x.text}")
         if not yes and not typer.confirm(
             f"Approve it for {cfg.expiry_days or '—'} days? It reaches every analyst and PM prompt"
@@ -244,8 +259,7 @@ def retire(
 ) -> None:
     """Retire a lesson for good: it never reaches a prompt again."""
     with _open(db) as ctx:
-        with closing(ctx.user_db.connect()) as con:
-            x = ls.get(con, ctx.owner_id, lesson_id)
+        x = _lesson(ctx, lesson_id)
         console.print(f"{x.text}")
         if not yes and not typer.confirm("Retire it for good?"):
             raise typer.Exit(1)

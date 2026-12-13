@@ -82,6 +82,14 @@ def test_list_approve_retire(folder: Path) -> None:
     assert refused.exit_code == 1 and "a retired lesson stays retired" in refused.output
 
 
+def test_an_unknown_lesson_is_an_error_not_a_traceback(folder: Path) -> None:
+    assert runner.invoke(app, ["fund", "init"]).exit_code == 0
+    for cmd in ("approve", "retire"):
+        r = runner.invoke(app, ["fund", "lessons", cmd, "nope", "--yes"])
+        assert (r.exit_code == 1 and r.exception is None) or isinstance(r.exception, SystemExit)
+        assert "error:" in r.output and "nope" in r.output
+
+
 def test_thesis_for_a_company_never_debated(folder: Path) -> None:
     assert runner.invoke(app, ["fund", "init"]).exit_code == 0
     r = runner.invoke(app, ["fund", "thesis", "SYN0001"])
