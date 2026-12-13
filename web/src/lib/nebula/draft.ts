@@ -90,6 +90,18 @@ export function useDraftText(): [string, (text: string) => void] {
  * over the draft. React's own state catches up on the next render (useDraftText's listener), and
  * a key pressed before then still reads right, because the box already holds every character.
  */
+/**
+ * After any commit of a box that shows the draft: if the box holds other words, put the draft back
+ * (words and caret). Every key writes the draft, so it is never older than the box; a render that
+ * React worked out before the last keys and committed after them (a background transition, such as
+ * a router update while the composer is in use, or the box's own focus render during the arrival's
+ * hold) would otherwise leave the older words in the box, and the next key would write them back
+ * over the draft: keys lost in the middle (WT-75, seen in CI on a slow runner).
+ */
+export function keepDraft(el: HTMLTextAreaElement | null): void {
+  if (el && el.value !== current.text) fillBox(el);
+}
+
 export function fillBox(el: HTMLTextAreaElement): void {
   const d = current;
   if (el.value !== d.text) el.value = d.text;

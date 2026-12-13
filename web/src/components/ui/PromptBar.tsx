@@ -91,6 +91,7 @@ export function PromptBar({
   barRef,
   below,
   sendDisabled = false,
+  afterCommit,
   label = "Ask Nebula",
   className = "",
 }: {
@@ -114,6 +115,8 @@ export function PromptBar({
   below?: ReactNode;
   /** Typing goes on, but Enter and the send button wait (Nebula is still answering). */
   sendDisabled?: boolean;
+  /** Called with the text box after every commit of the bar (the draft's `keepDraft`). */
+  afterCommit?: (el: HTMLTextAreaElement | null) => void;
   label?: string;
   className?: string;
 }) {
@@ -133,6 +136,8 @@ export function PromptBar({
   };
   const own = useRef<HTMLTextAreaElement>(null);
   const box = inputRef ?? own;
+  // After every commit, before paint (no deps on purpose): the caller may put newer words back.
+  useLayoutEffect(() => afterCommit?.(box.current));
   // The box is as tall as its text, from one line to MAX_LINES, before paint: growing follows the
   // typing (so it is not a layout shift) and nothing is drawn at the old height.
   useLayoutEffect(() => {

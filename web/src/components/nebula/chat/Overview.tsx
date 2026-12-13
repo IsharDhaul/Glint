@@ -71,6 +71,9 @@ function Card({ href, label, picture, title, meta, metaTitle }: { href: string; 
     <Link
       href={href}
       aria-label={label}
+      // Not fetched ahead: three page loads the moment the new chat lands would land in the
+      // arrival (MOTION.md §9a), and these are a glance, not the next step. Hover still fetches.
+      prefetch={false}
       className="group block w-[72%] shrink-0 snap-start overflow-hidden rounded-[12px] bg-raised-sky ring-1 ring-line transition-[box-shadow] duration-(--dur-fast) hover:ring-line-strong sm:w-auto"
     >
       <div className="relative h-24 overflow-hidden bg-well/70 px-3.5 pt-3">{picture}</div>

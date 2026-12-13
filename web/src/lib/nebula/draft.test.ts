@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { arrivalMode, arrivals, draft, glides, travelsOn, travelsOnCompositionEnd } from "./draft";
+import { arrivalMode, arrivals, draft, glides, keepDraft, travelsOn, travelsOnCompositionEnd } from "./draft";
 
 afterEach(() => {
   draft.reset();
@@ -165,5 +165,31 @@ describe("a trip's lifecycle: the marks on <html>, landing, and a trip that goes
     expect(told).toHaveBeenCalledTimes(1);
     expect(marks).toEqual({ arrival: "again" });
     off();
+  });
+});
+
+describe("keepDraft (WT-75)", () => {
+  /** A stand-in for the text box: its words and its caret, as fillBox sets them. */
+  const box = (value: string) => {
+    const el = { value, selectionStart: value.length, selectionEnd: value.length, setSelectionRange(s: number, e: number) { el.selectionStart = s; el.selectionEnd = e; } };
+    return el as unknown as HTMLTextAreaElement & { selectionStart: number; selectionEnd: number };
+  };
+
+  it("puts the newer draft back in a box a stale commit left behind, caret and all", () => {
+    draft.reset();
+    draft.write("What protects Adobe's margin", 28);
+    const el = box("What ");
+    keepDraft(el);
+    expect([el.value, el.selectionStart, el.selectionEnd]).toEqual(["What protects Adobe's margin", 28, 28]);
+  });
+
+  it("leaves a box that already shows the draft alone, caret included", () => {
+    draft.reset();
+    draft.set("Pitch Adobe", 3);
+    const el = box("Pitch Adobe");
+    el.setSelectionRange(5, 5);
+    keepDraft(el);
+    expect([el.selectionStart, el.selectionEnd]).toEqual([5, 5]);
+    keepDraft(null); // no box yet: nothing to do
   });
 });

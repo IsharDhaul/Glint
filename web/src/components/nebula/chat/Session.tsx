@@ -21,7 +21,7 @@ import { type Conversation, type Item, modelLabel, printed, replies, working, wo
 import { costLine, replyCosts } from "@/lib/nebula/cost";
 import { useFreePath } from "@/lib/nebula/free";
 import { useLiveChat } from "@/lib/nebula/live";
-import { useDraftText } from "@/lib/nebula/draft";
+import { keepDraft, useDraftText } from "@/lib/nebula/draft";
 import { useNebulaChoice } from "@/lib/nebula/useChoice";
 import { chatIdFrom, COMPOSER_ID, type Go } from "./NebulaShell";
 import { NebulaMark } from "./NebulaMark";
@@ -223,6 +223,7 @@ export function ChatSession({ id, go }: { id: string | null; go: Go }) {
         }
       }}
       placeholder={PLACEHOLDER}
+      afterCommit={keepDraft}
       sendDisabled={busy}
       status={<UnderBar text={text} open={conv} sendError={sendError} busy={busy && !sending} />}
       inputRef={input}
