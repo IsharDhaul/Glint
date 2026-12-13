@@ -23,7 +23,11 @@ export type IconName =
   | "warning"
   | "pin"
   | "grip"
-  | "spark";
+  | "spark"
+  | "home"
+  | "rows"
+  | "chart"
+  | "more";
 
 /** Stroke in grid units (1 unit = 1/16 em) for the weight of the adjacent text. */
 const STROKE: Record<400 | 500 | 600, number> = { 400: 1.35, 500: 1.6, 600: 1.85 };
@@ -64,6 +68,11 @@ const PATHS: Record<IconName, ReactNode> = {
   // a four-point star (Nebula): concave sides meeting at four points
   spark: <path d="M8 1.75C8.4 5.1 10.9 7.6 14.25 8 10.9 8.4 8.4 10.9 8 14.25 7.6 10.9 5.1 8.4 1.75 8 5.1 7.6 7.6 5.1 8 1.75z" />,
   grip: <path d="M6 4v.01M10 4v.01M6 8v.01M10 8v.01M6 12v.01M10 12v.01" strokeWidth={2.2} />,
+  // The phone's tab bar (WT-74): Home, the screener's rows, the fund's line, More.
+  home: <path d="M2.75 7.25L8 2.75l5.25 4.5M4.25 6v7.25h7.5V6M6.75 13.25v-3.5h2.5v3.5" />,
+  rows: <path d="M2.75 4h10.5M2.75 8h10.5M2.75 12h6.5" />,
+  chart: <path d="M2.5 13.25h11M3.25 10.75l3-3.5 2.5 2 4-5" />,
+  more: <path d="M3.5 8v.01M8 8v.01M12.5 8v.01" strokeWidth={2.4} />,
 };
 
 /**

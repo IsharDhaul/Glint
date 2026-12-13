@@ -175,7 +175,7 @@ export function RoomIndex() {
           Start one above, or run <code className="font-code">glint fund run</code> to have the agents debate the candidates from your saved screens. Either calls a model, capped per run. The fund has to be started first: your fund page has the button.
         </EmptyState>
       )}
-      {debates && debates.length > 0 && <p className="text-label text-muted">Pick a debate on the left to read it as a session, or press <kbd className="font-code">]</kbd> on any debate to move to the next one.</p>}
+      {debates && debates.length > 0 && <p className="text-label text-muted">Pick a debate on the left to read it as a session<span data-kbd-hint>, or press <kbd className="font-code">]</kbd> on any debate to move to the next one</span>.</p>}
     </div>
   );
   return (

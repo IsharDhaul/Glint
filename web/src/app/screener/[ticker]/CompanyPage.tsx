@@ -79,7 +79,7 @@ export function CompanyPage({ ticker }: { ticker: string }) {
   }, [router, compareHref, researchHref]);
 
   return (
-    <main className="flex min-h-[calc(100dvh-var(--banner-h)-var(--header-h))] flex-col">
+    <main className="flex min-h-[calc(100dvh-var(--banner-h)-var(--header-h)-var(--tabbar-h))] flex-col">
       <PageHeader
         compact
         photo="screener"
@@ -158,16 +158,18 @@ export function CompanyPage({ ticker }: { ticker: string }) {
           </>
         )}
       </div>
-      <nav aria-label="Next steps" className="sticky bottom-0 z-10 border-t border-line bg-ground/95 backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-290 flex-wrap items-center gap-2 px-4 py-2.5 sm:px-10">
+      <nav aria-label="Next steps" className="sticky bottom-tabbar z-10 border-t border-line bg-ground/95 backdrop-blur-sm">
+        <div className="mx-auto flex w-full max-w-290 flex-wrap items-center gap-2 px-4 py-2.5 sm:px-10 max-md:flex-nowrap max-md:overflow-x-auto max-md:overscroll-x-contain max-md:[scrollbar-width:none] max-md:*:shrink-0">
           <Link href={researchHref} aria-keyshortcuts="r" className="inline-flex h-ctl items-center gap-2 rounded-control bg-brand px-3 text-label font-medium text-on-brand hover:bg-brand/90">
-            Open research report
+            <span className="max-md:hidden">Open research report</span>
+            <span className="md:hidden">Research report</span>
             <kbd aria-hidden className="rounded-control border border-on-brand/40 px-1 text-meta">
               R
             </kbd>
           </Link>
           <Link href={compareHref} aria-keyshortcuts="c" className="inline-flex h-ctl items-center gap-2 rounded-control border border-line-strong bg-paper px-3 text-label text-ink-soft hover:border-ink-soft">
-            Compare in the screener
+            <span className="max-md:hidden">Compare in the screener</span>
+            <span className="md:hidden">Compare</span>
             <kbd aria-hidden className="rounded-control border border-line-strong px-1 text-meta">
               C
             </kbd>

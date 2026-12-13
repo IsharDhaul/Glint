@@ -17,7 +17,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex h-ctl items-center gap-1.5 rounded-control px-3 text-label transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
+      className={`press inline-flex h-ctl items-center gap-1.5 rounded-control px-3 text-label transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.97] active:duration-(--dur-instant) disabled:cursor-not-allowed disabled:active:scale-100 disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
       {...props}
     />
   );
@@ -34,7 +34,7 @@ export function IconButton({
       type="button"
       aria-label={label}
       title={label}
-      className={`inline-flex size-ctl items-center justify-center rounded-control text-muted transition-colors duration-150 ease-out hover:bg-dune hover:text-ink-soft ${className}`}
+      className={`press inline-flex size-ctl items-center justify-center rounded-control text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-dune hover:text-ink-soft active:scale-[0.94] active:bg-dune active:duration-(--dur-instant) ${className}`}
       {...props}
     />
   );

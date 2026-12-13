@@ -61,7 +61,8 @@ function watchWrites(page: Page) {
 
 async function open(page: Page, query = "") {
   await page.goto(`/nebula?mock=ok${query}`);
-  await expect(composer(page)).toBeFocused();
+  // A new chat takes the caret, except on a touch screen, where a tap on the box does (WT-74).
+  if (!(await page.evaluate(() => matchMedia("(pointer: coarse)").matches))) await expect(composer(page)).toBeFocused();
   await expect(page.locator("[data-cost-line]")).toBeVisible();
 }
 
@@ -372,20 +373,6 @@ test.describe("phone", () => {
     await axe(page, "chat 390");
   });
 
-  test("the menu's Ask Nebula focuses the composer, on /nebula and from a chat", async ({ page }) => {
-    for (const path of ["/nebula", `/nebula/${SEEDED}`]) {
-      await page.goto(`${path}?mock=ok`);
-      await page.waitForLoadState("networkidle");
-      const menu = page.getByRole("banner").getByRole("button", { name: /^Menu/ });
-      await menu.focus();
-      await page.keyboard.press("Enter");
-      const item = page.getByRole("menuitem", { name: "Ask Nebula" });
-      await item.focus();
-      await page.keyboard.press("Enter");
-      await expect(page).toHaveURL(/\/nebula(\?|$)/);
-      await expect(composer(page)).toBeFocused();
-    }
-  });
 
   test("no layout shift at 390 from the first step to the answer", async ({ page }) => {
     await page.addInitScript(WATCH_SHIFTS);
@@ -417,5 +404,22 @@ test.describe("reduced motion", () => {
     await expect(lastReply(page).locator("[data-answer]")).toBeVisible({ timeout: 15_000 });
     const opacities = await lastReply(page).locator('ol[aria-live] > li').evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
     expect(opacities.every((o) => o === "1")).toBe(true);
+  });
+});
+
+test.describe("phone, touch", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("the tab bar's Nebula opens a new chat from a chat, and leaves the keyboard down until the box is tapped (WT-74)", async ({ page }) => {
+    await page.goto(`/nebula/${SEEDED}?mock=ok`);
+    await page.waitForLoadState("networkidle");
+    const tabs = page.getByRole("navigation", { name: "Tabs" });
+    await tabs.getByRole("link", { name: "Nebula" }).tap();
+    await expect(page).toHaveURL(/\/nebula(\?|$)/);
+    await expect(composer(page)).not.toBeFocused();
+    await expect(tabs).toBeVisible();
+    await composer(page).tap();
+    await expect(composer(page)).toBeFocused();
+    await expect(tabs).toBeHidden();
   });
 });

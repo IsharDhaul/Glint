@@ -1,8 +1,12 @@
 "use client";
 
+import { animate, motion, useMotionValue } from "motion/react";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { IconButton } from "./Button";
+import { useReducedMotion } from "./motion";
+import { useDragToDismiss } from "./Sheet";
+import { SPRING } from "@/lib/motion/tokens";
 
 function typingIn(el: EventTarget | null): boolean {
   return el instanceof HTMLElement && (el.isContentEditable || ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName));
@@ -13,7 +17,7 @@ function typingIn(el: EventTarget | null): boolean {
  * small screens; on large screens it doesn't dim the page, so the table's ticker column stays
  * readable beside it. Esc and the backdrop close it; focus moves in on open, stays inside, and
  * returns to the opener on close. With `onStep`, j/k (or ↑/↓) move to the next or previous item
- * without closing.
+ * without closing. On a touch screen its header pulls it to the right to close (WT-74).
  */
 export function Drawer({
   open,
@@ -49,6 +53,36 @@ export function Drawer({
     onCloseRef.current = onClose;
     onStepRef.current = onStep;
   });
+
+  // Drag to close: the drag moves the panel by `x` (a transform), on top of the `translate` that
+  // opens and closes it, so the two never fight. Let go far or fast enough and it carries on off
+  // the edge at the finger's speed; then it closes, and `x` goes back to 0 once it is out of sight.
+  const reduced = useReducedMotion();
+  const x = useMotionValue(0);
+  const grab = useDragToDismiss({
+    value: x,
+    axis: "x",
+    panel,
+    touchOnly: true,
+    onDismiss: () => {
+      if (reduced) {
+        onCloseRef.current();
+        x.set(0);
+        return;
+      }
+      const velocity = x.getVelocity();
+      animate(x, panel.current?.offsetWidth ?? 0, { type: "spring", ...SPRING.sheet, velocity }).then(() => {
+        onCloseRef.current();
+        window.setTimeout(() => x.set(0), 400);
+      });
+    },
+  });
+  useEffect(() => {
+    if (open) {
+      x.stop();
+      x.set(0);
+    }
+  }, [open, x]);
 
   useEffect(() => {
     if (!open) return;
@@ -90,18 +124,19 @@ export function Drawer({
         onClick={onClose}
         className={`absolute inset-0 bg-scrim transition-opacity duration-200 ease-out lg:bg-transparent ${open ? "opacity-100" : "opacity-0"}`}
       />
-      <div
+      <motion.div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
         inert={!open}
-        className={`absolute top-0 right-0 bottom-0 flex w-full flex-col bg-paper shadow-overlay transition-transform duration-[160ms] ease-out focus:outline-none sm:max-w-[30rem] sm:rounded-l-sheet ${
+        style={{ x }}
+        className={`absolute top-0 right-0 bottom-0 flex w-full flex-col bg-paper shadow-overlay transition-[translate] duration-[160ms] ease-out focus:outline-none sm:max-w-[30rem] sm:rounded-l-sheet ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <header className="space-y-2 border-b border-line p-panel">
+        <header onPointerDown={grab} className="touch-pan-y space-y-2 border-b border-line p-panel">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 id={titleId} className="truncate text-section font-semibold text-ink">
@@ -119,8 +154,8 @@ export function Drawer({
           {header}
         </header>
         <div className="in-sheet flex-1 overflow-y-auto p-panel">{children}</div>
-        {footer && <footer className="border-t border-line px-panel py-2">{footer}</footer>}
-      </div>
+        {footer && <footer className="border-t border-line px-panel py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">{footer}</footer>}
+      </motion.div>
     </div>
   );
 }

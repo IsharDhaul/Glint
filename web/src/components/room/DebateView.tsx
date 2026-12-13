@@ -220,7 +220,7 @@ export function DebateView({ id }: { id: string }) {
         </div>
       </div>
       {stored && !replay && decision.open && (
-        <div className="sticky bottom-0 z-10 shrink-0">
+        <div className="sticky bottom-tabbar z-10 shrink-0">
           <div className="mx-auto w-full max-w-190">
             <DecisionDock s={decision} onLeave={leaveDock} />
           </div>

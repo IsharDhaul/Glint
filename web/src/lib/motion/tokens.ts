@@ -63,6 +63,8 @@ export const SPRING = {
   tilt: { stiffness: 180, damping: 22, mass: 1 },
   /** visible settle: release on pointer leave */
   settle: { stiffness: 140, damping: 18, mass: 1 },
+  /** quick, critically damped (response 0.3 s): a sheet or drawer opening, closing, and let go after a drag */
+  sheet: { stiffness: 440, damping: 42, mass: 1 },
 } as const satisfies Record<string, SpringToken>;
 
 export type SpringName = keyof typeof SPRING;

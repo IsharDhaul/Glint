@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef } from "react";
-import { createPortal } from "react-dom";
 import { KEY_METRICS } from "@/components/company/CompanyView";
 import { Button, IconButton } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
@@ -10,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { MetricValue } from "@/components/ui/MetricValue";
 import { NullValue } from "@/components/ui/NullValue";
 import { PercentileTick } from "@/components/ui/PercentileTick";
+import { BottomSheet } from "@/components/ui/Sheet";
 import { noteAt } from "@/lib/data/snapshot";
 import { describePercentile, formatCount, formatPrice } from "@/lib/format";
 import { shownName } from "@/lib/names";
@@ -50,7 +50,7 @@ export function CompareTray({
 }) {
   if (pinned.length === 0) return null;
   return (
-    <section aria-label="Compare tray" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper/95 shadow-overlay backdrop-blur-sm">
+    <section aria-label="Compare tray" className="fixed inset-x-0 bottom-tabbar z-20 border-t border-line bg-paper/95 shadow-overlay backdrop-blur-sm">
       <div className="mx-auto flex max-w-screen-2xl items-center gap-2 px-4 py-2">
         <span className="hidden text-label font-semibold text-ink-soft sm:inline">Compare</span>
         <FadeScroller className="min-w-0 flex-1 sm:flex-initial" aria-label="Pinned companies">
@@ -180,7 +180,9 @@ export function CompareSheet({
     return out;
   }, [open, engine, screen, pinned]);
 
-  if (!open) return null;
+  // Closed, the sheet is still rendered (empty), so the open one can animate out (WT-74).
+  const sheet = { onClose, panelRef: panel, labelledBy: titleId, z: "z-40", surface: "paper", className: "in-sheet max-h-[85dvh] max-w-5xl pb-[env(safe-area-inset-bottom,0px)]", panelProps: { "data-compare": true } } as const;
+  if (!open) return <BottomSheet open={false} {...sheet}>{null}</BottomSheet>;
   const filters = rows.filter((r) => r.path !== null).length;
   const found = pinned.filter((p) => p.row !== null);
   const sectors = [...new Set(found.map((p) => p.sector).filter(Boolean))] as string[];
@@ -191,18 +193,9 @@ export function CompareSheet({
     return code ? { code, message: NOTE_DISPLAY[code].label } : null;
   };
 
-  return createPortal(
-    <div className="fixed inset-x-0 top-banner bottom-0 z-40 flex items-end justify-center bg-scrim" onMouseDown={onClose}>
-      <div
-        ref={panel}
-        role="dialog"
-        data-compare
-        aria-modal="true"
-        aria-labelledby={titleId}
-        onMouseDown={(e) => e.stopPropagation()}
-        className="in-sheet flex max-h-[85dvh] w-full max-w-5xl flex-col rounded-t-sheet bg-paper shadow-overlay"
-      >
-        <header className="flex items-start justify-between gap-3 border-b border-line p-panel">
+  return (
+    <BottomSheet open {...sheet}>
+        <header data-sheet-grab className="flex touch-none items-start justify-between gap-3 border-b border-line px-panel pb-panel">
           <div>
             <h2 id={titleId} className="text-section font-semibold text-ink">
               Compare {formatCount(pinned.length)} companies
@@ -210,7 +203,7 @@ export function CompareSheet({
             <p className="text-label text-ink-soft">{rows[0]?.screened ? `${screen.name}: each filter, with the company's percentile in its own sector.` : "Key metrics, with each company's percentile in its own sector."}</p>
           </div>
           <button ref={closeBtn} type="button" onClick={onClose} className="inline-flex h-ctl items-center gap-1 rounded-control px-2 text-label text-muted hover:text-ink-soft">
-            Close <span className="text-meta">(Esc)</span>
+            Close <span data-kbd-hint className="text-meta">(Esc)</span>
           </button>
         </header>
 
@@ -311,9 +304,7 @@ export function CompareSheet({
           </table>
           <p className="mt-3 text-meta text-muted">Values come from this build&apos;s SEC filings and prices. Percentiles are within each company&apos;s sector, over the screen&apos;s universe.</p>
         </SheetScroller>
-      </div>
-    </div>,
-    document.body,
+    </BottomSheet>
   );
 }
 

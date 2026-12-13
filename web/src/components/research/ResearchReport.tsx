@@ -152,7 +152,7 @@ export function ResearchReport({ ticker }: { ticker: string }) {
   }, [router, detail]);
 
   return (
-    <main className="flex min-h-[calc(100dvh-var(--banner-h)-var(--header-h))] flex-col">
+    <main className="flex min-h-[calc(100dvh-var(--banner-h)-var(--header-h)-var(--tabbar-h))] flex-col">
       <PageHeader
         photo="research"
         crumb={
@@ -284,8 +284,8 @@ export function ResearchReport({ ticker }: { ticker: string }) {
           </div>
         )}
       </div>
-      <nav aria-label="Next steps" className="sticky bottom-0 z-10 border-t border-line bg-ground/95 backdrop-blur-sm">
-        <div className="mx-auto flex w-full max-w-360 flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6">
+      <nav aria-label="Next steps" className="sticky bottom-tabbar z-10 border-t border-line bg-ground/95 backdrop-blur-sm">
+        <div className="mx-auto flex w-full max-w-360 flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6 max-md:flex-nowrap max-md:overflow-x-auto max-md:overscroll-x-contain max-md:[scrollbar-width:none] max-md:*:shrink-0">
           <Link href={detail} aria-keyshortcuts="d" className="inline-flex h-ctl items-center gap-2 rounded-control border border-line-strong bg-paper px-3 text-label text-ink-soft hover:border-ink-soft">
             Company detail
             <kbd aria-hidden className="rounded-control border border-line-strong px-1 text-meta">

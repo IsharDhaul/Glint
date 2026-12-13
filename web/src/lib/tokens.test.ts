@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { THEME_COLOR } from "@/lib/prefs";
 import { COLOR_TOKENS, THEMES, type Theme } from "@/lib/tokens";
 
 // The colour tokens in app/tokens.css for both themes, checked as the browser will render them:
@@ -218,4 +219,8 @@ describe("paper, the pitch slide (DUNE.md §3)", () => {
     expect(token("paper", "pos").H).toBeGreaterThanOrEqual(220);
     expect(token("paper", "neg").H).toBeLessThanOrEqual(40);
   });
+});
+
+it("the phone's status bar colour is each theme's ground (lib/prefs THEME_COLOR, WT-74)", () => {
+  for (const theme of THEMES) expect(THEME_COLOR[theme], theme).toBe(`#${hex(token(theme, "ground"))}`);
 });

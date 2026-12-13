@@ -91,7 +91,7 @@ export function FilterPanel({
           <div className="space-y-2 rounded-panel bg-paper p-panel shadow-card ring-1 ring-line">
             <p className="text-prose text-ink-soft">Add a filter to start narrowing the universe.</p>
             <p className="text-meta text-muted">
-              Or pick a preset. Press <kbd className="font-code">f</kbd> to add a filter, <kbd className="font-code">/</kbd> to search.
+              Or pick a preset.<span data-kbd-hint> Press <kbd className="font-code">f</kbd> to add a filter, <kbd className="font-code">/</kbd> to search.</span>
             </p>
           </div>
         ) : (

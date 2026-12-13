@@ -128,7 +128,10 @@ html[data-sky] [data-sky-header] > .sky-photo {
 @supports (animation-timeline: view()) {
   html[data-sky="live"] .reveal[data-reveal="scrub"] {
     animation: reveal-rise linear both;
-    animation-timeline: view();
+    /* An explicit 0 inset: view()'s default, auto, takes the page's scroll-padding (which keeps a
+       focused field clear of the bar and the phone's tab bar), and would end every reveal early
+       by that much, against the stretch the engine planned (WT-74). */
+    animation-timeline: view(block 0px);
     animation-range: cover 0% cover var(--reveal-reach, 30vh);
   }
 }

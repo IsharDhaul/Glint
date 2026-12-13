@@ -139,9 +139,11 @@ export function ChatSession({ id, go }: { id: string | null; go: Go }) {
   const sendError = err ? `Nebula didn’t get that message: ${err instanceof ApiError ? err.message : "Glint’s API didn’t answer"}. Your words are still in the box.` : null;
   useSkyWork(conv, bar, answer);
 
-  // A new chat puts the caret in the composer (and "Ask Nebula" lands here, step 11).
+  // A new chat puts the caret in the composer (and "Ask Nebula" lands here, step 11). Not on a
+  // touch screen (WT-74): there focus brings up a keyboard over half the page, hides the tab bar,
+  // and on iOS doesn't even show the keyboard without a tap; a tap on the box does it.
   useEffect(() => {
-    if (id === null) input.current?.focus();
+    if (id === null && !(typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches)) input.current?.focus();
   }, [id]);
   // Opening a chat shows its last reply from the top; a step arriving keeps the foot of the thread
   // in view; an answer landing shows its first line.
@@ -298,7 +300,7 @@ export function ChatSession({ id, go }: { id: string | null; go: Go }) {
   }
 
   return (
-    <div className="flex h-full flex-col max-[1099px]:min-h-[calc(100dvh-var(--banner-h)-var(--shell-h)-3rem)]">
+    <div className="flex h-full flex-col max-[1099px]:min-h-[calc(100dvh-var(--banner-h)-var(--shell-h)-var(--tabbar-h)-3rem)]">
       <div className={`flex flex-1 flex-col ${empty ? "" : "min-[1100px]:overflow-y-auto"}`}>
         {/* Switching chats crossfades the thread alone (MOTION.md §8; the page doesn't, inside one shell). */}
         <SkyPart part={id}>
@@ -313,7 +315,7 @@ export function ChatSession({ id, go }: { id: string | null; go: Go }) {
         // Out of the page's crossfade, as the list is, except while it glides on the first send
         // (the glide is Motion's; a named view-transition group would move it a second time).
         style={{ viewTransitionName: glide ? "none" : "nebula-composer" }}
-        className={`z-10 shrink-0 ${empty ? "" : "sticky bottom-0 bg-gradient-to-t from-ground via-ground/90 to-transparent pt-3"}`}
+        className={`z-10 shrink-0 ${empty ? "" : "sticky bottom-tabbar bg-gradient-to-t from-ground via-ground/90 to-transparent pt-3"}`}
       >
         <div className="mx-auto w-full max-w-190 px-4 sm:px-6">
           {/* Home's bar glides here on arrival (WT-73). */}

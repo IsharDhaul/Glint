@@ -53,6 +53,7 @@ Springs (Motion's `stiffness / damping / mass`)
 | `lift` | 260 / 24 / 1 | quick, about 3% overshoot | exhibit growth, button hover |
 | `tilt` | 180 / 22 / 1 | soft | exhibit tilt and spotlight |
 | `settle` | 140 / 18 / 1 | visible settle | release on pointer leave |
+| `sheet` | 440 / 42 / 1 | quick, critically damped (response 0.3 s), takes a fling's speed | a phone sheet and the drawer: open, close, and the release of a drag (WT-74) |
 
 ## 3. Three inputs, one loop
 

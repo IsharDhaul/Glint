@@ -253,15 +253,17 @@ test.describe("phones", () => {
     await axe(page, "debate 390");
   });
 
-  test("the decision bar stays docked to the bottom of the window while you read", async ({ page }) => {
+  test("the decision bar stays docked on top of the tab bar while you read", async ({ page }) => {
     await page.goto(`/fund/room/${SUITE}?mock=ok`);
     const dock = page.getByRole("region", { name: "Your decision" });
     await expect(dock).toBeVisible();
+    // The tab bar holds the window's last strip (WT-74); the dock sits on it.
+    const tabsTop = (await page.getByRole("navigation", { name: "Tabs" }).boundingBox())!.y;
     for (const y of [0, 600]) {
       await page.evaluate((top) => window.scrollTo(0, top), y);
       const box = (await dock.boundingBox())!;
-      expect(Math.round(box.y + box.height)).toBeLessThanOrEqual(844);
-      expect(box.y + box.height).toBeGreaterThan(844 - 4);
+      expect(box.y + box.height).toBeLessThanOrEqual(tabsTop + 1);
+      expect(box.y + box.height).toBeGreaterThan(tabsTop - 4);
     }
   });
 });
