@@ -1,0 +1,531 @@
+{
+  "format": 1,
+  "note": "recorded live",
+  "request": {
+    "max_tokens": 5000,
+    "messages": [
+      {
+        "content": [
+          {
+            "cache_control": {
+              "type": "ephemeral"
+            },
+            "text": "<context>\n{\n  \"claims\": {\n    \"catalyst.next_filing.days\": \"Days to the next 10-K deadline: 58 d\",\n    \"comps.ev_ebit.company\": \"EV/EBIT, this company: 10.1x\",\n    \"comps.ev_ebit.median\": \"EV/EBIT, peer median: 27.6x\",\n    \"comps.ev_ebit.percentile\": \"EV/EBIT, percentile among peers: 0.0%\",\n    \"comps.ev_sales.company\": \"EV/Sales, this company: 2.1x\",\n    \"comps.ev_sales.median\": \"EV/Sales, peer median: 3.2x\",\n    \"comps.ev_sales.percentile\": \"EV/Sales, percentile among peers: 33.3%\",\n    \"comps.fcf_yield.company\": \"FCF yield, this company: 7.0%\",\n    \"comps.fcf_yield.median\": \"FCF yield, peer median: 7.5%\",\n    \"comps.fcf_yield.percentile\": \"FCF yield, percentile among peers: 33.3%\",\n    \"comps.p_fcf.company\": \"P/FCF, this company: 14.2x\",\n    \"comps.p_fcf.median\": \"P/FCF, peer median: 13.2x\",\n    \"comps.p_fcf.percentile\": \"P/FCF, percentile among peers: 66.7%\",\n    \"comps.pe_ttm.company\": \"P/E (TTM), this company: 15.4x\",\n    \"comps.pe_ttm.median\": \"P/E (TTM), peer median: 34.3x\",\n    \"comps.pe_ttm.percentile\": \"P/E (TTM), percentile among peers: 0.0%\",\n    \"dcf.assumption.discount_rate\": \"Discount rate: 9.0%\",\n    \"dcf.assumption.growth\": \"Growth, explicit years: 5.0%\",\n    \"dcf.assumption.terminal_growth\": \"Terminal growth: 2.5%\",\n    \"dcf.assumption.years\": \"Explicit years: 10\",\n    \"dcf.implied_growth\": \"Growth today's price implies (reverse DCF): −0.2%\",\n    \"dcf.input.diluted_shares\": \"diluted shares: 193,447,386\",\n    \"dcf.input.fcf_ttm\": \"fcf ttm: $425M\",\n    \"dcf.input.net_debt\": \"net debt: −$617M\",\n    \"dcf.input.price\": \"price: $31.56\",\n    \"dcf.terminal_share\": \"Terminal value's share of the total: 57.0%\",\n    \"dcf.value_per_share\": \"DCF value per share: $44.98\",\n    \"history.fcf_margin.fy.2020-12-31\": \"FCF margin, FY ending 2020-12-31: 14.7%\",\n    \"history.fcf_margin.fy.2021-12-31\": \"FCF margin, FY ending 2021-12-31: 14.9%\",\n    \"history.fcf_margin.fy.2022-12-31\": \"FCF margin, FY ending 2022-12-31: 15.5%\",\n    \"history.fcf_margin.fy.2023-12-31\": \"FCF margin, FY ending 2023-12-31: 15.9%\",\n    \"history.fcf_margin.fy.2024-12-31\": \"FCF margin, FY ending 2024-12-31: 16.2%\",\n    \"history.gross_margin.fy.2020-12-31\": \"Gross margin, FY ending 2020-12-31: 41.9%\",\n    \"history.gross_margin.fy.2021-12-31\": \"Gross margin, FY ending 2021-12-31: 42.3%\",\n    \"history.gross_margin.fy.2022-12-31\": \"Gross margin, FY ending 2022-12-31: 42.7%\",\n    \"history.gross_margin.fy.2023-12-31\": \"Gross margin, FY ending 2023-12-31: 43.1%\",\n    \"history.gross_margin.fy.2024-12-31\": \"Gross margin, FY ending 2024-12-31: 43.5%\",\n    \"history.operating_margin.fy.2020-12-31\": \"Operating margin, FY ending 2020-12-31: 18.6%\",\n    \"history.operating_margin.fy.2021-12-31\": \"Operating margin, FY ending 2021-12-31: 19.1%\",\n    \"history.operating_margin.fy.2022-12-31\": \"Operating margin, FY ending 2022-12-31: 19.6%\",\n    \"history.operating_margin.fy.2023-12-31\": \"Operating margin, FY ending 2023-12-31: 20.1%\",\n    \"history.operating_margin.fy.2024-12-31\": \"Operating margin, FY ending 2024-12-31: 20.6%\",\n    \"history.revenue_ttm.fy.2020-12-31\": \"Revenue, FY ending 2020-12-31: $1.67B\",\n    \"history.revenue_ttm.fy.2021-12-31\": \"Revenue, FY ending 2021-12-31: $1.84B\",\n    \"history.revenue_ttm.fy.2022-12-31\": \"Revenue, FY ending 2022-12-31: $2.01B\",\n    \"history.revenue_ttm.fy.2023-12-31\": \"Revenue, FY ending 2023-12-31: $2.19B\",\n    \"history.revenue_ttm.fy.2024-12-31\": \"Revenue, FY ending 2024-12-31: $2.40B\",\n    \"history.roic.fy.2020-12-31\": \"ROIC, FY ending 2020-12-31: 17.2%\",\n    \"history.roic.fy.2021-12-31\": \"ROIC, FY ending 2021-12-31: 19.2%\",\n    \"history.roic.fy.2022-12-31\": \"ROIC, FY ending 2022-12-31: 21.2%\",\n    \"history.roic.fy.2023-12-31\": \"ROIC, FY ending 2023-12-31: 23.2%\",\n    \"history.roic.fy.2024-12-31\": \"ROIC, FY ending 2024-12-31: 25.5%\",\n    \"history.share_count_change_yoy.fy.2020-12-31\": \"Share count change, FY ending 2020-12-31: −1.2%\",\n    \"history.share_count_change_yoy.fy.2021-12-31\": \"Share count change, FY ending 2021-12-31: −1.2%\",\n    \"history.share_count_change_yoy.fy.2022-12-31\": \"Share count change, FY ending 2022-12-31: −1.2%\",\n    \"history.share_count_change_yoy.fy.2023-12-31\": \"Share count change, FY ending 2023-12-31: −1.2%\",\n    \"history.share_count_change_yoy.fy.2024-12-31\": \"Share count change, FY ending 2024-12-31: −1.2%\",\n    \"line.buybacks.ttm\": \"Buybacks: $118M\",\n    \"line.capex.ttm\": \"Capital expenditure: $115M\",\n    \"line.cash.mrq\": \"Cash: $1.23B\",\n    \"line.cfo.ttm\": \"Operating cash flow: $540M\",\n    \"line.dividends_paid.ttm\": \"Dividends paid: $129M\",\n    \"line.equity.mrq\": \"Shareholders' equity: $2.19B\",\n    \"line.fcf.ttm\": \"Free cash flow: $425M\",\n    \"line.gross_profit.ttm\": \"Gross profit: $1.12B\",\n    \"line.net_income.ttm\": \"Net income: $393M\",\n    \"line.operating_income.ttm\": \"Operating income: $537M\",\n    \"line.revenue.ttm\": \"Revenue: $2.56B\",\n    \"line.sbc.ttm\": \"Stock-based compensation: $64.0M\",\n    \"line.st_investments.mrq\": \"Short-term investments: $308M\",\n    \"line.total_assets.mrq\": \"Total assets: $3.57B\",\n    \"line.total_debt.mrq\": \"Total debt: $923M\",\n    \"metric.accruals_ratio\": \"Accruals ratio (Sloan-style): −4.3%\",\n    \"metric.buyback_yield\": \"Net buyback yield: 1.9%\",\n    \"metric.cash_conversion\": \"Cash conversion: 1.4x\",\n    \"metric.current_ratio\": \"Current ratio: 4.7x\",\n    \"metric.dividend_yield\": \"Dividend yield: 2.1%\",\n    \"metric.enterprise_value\": \"Enterprise value: $5.42B\",\n    \"metric.eps_growth_yoy\": \"EPS growth (YoY): 13.3%\",\n    \"metric.ev_ebit\": \"EV/EBIT: 10.1x\",\n    \"metric.ev_sales\": \"EV/Sales: 2.1x\",\n    \"metric.fcf_growth_yoy\": \"FCF growth (YoY): 12.2%\",\n    \"metric.fcf_margin\": \"FCF margin: 16.6%\",\n    \"metric.fcf_yield\": \"FCF yield: 7.0%\",\n    \"metric.gross_margin\": \"Gross margin: 43.8%\",\n    \"metric.interest_coverage\": \"Interest coverage: 13.5x\",\n    \"metric.market_cap\": \"Market cap: $6.04B\",\n    \"metric.net_debt\": \"Net debt: −$617M\",\n    \"metric.net_debt_to_ebitda\": \"Net debt / EBITDA: −1.0x\",\n    \"metric.operating_margin\": \"Operating margin: 21.0%\",\n    \"metric.operating_margin_change_yoy\": \"Operating margin change: +0.5 pp\",\n    \"metric.p_fcf\": \"P/FCF: 14.2x\",\n    \"metric.pct_from_52w_high\": \"Off 52-week high: −3.0%\",\n    \"metric.pe_ttm\": \"P/E (TTM): 15.4x\",\n    \"metric.price\": \"Price: $31.56\",\n    \"metric.return_12m\": \"Price return (12m): 15.7%\",\n    \"metric.revenue_cagr_3y\": \"Revenue CAGR (3y): 9.4%\",\n    \"metric.revenue_growth_yoy\": \"Revenue growth (YoY): 9.1%\",\n    \"metric.roe\": \"ROE: 18.9%\",\n    \"metric.roic\": \"ROIC: 27.3%\",\n    \"metric.sbc_to_revenue\": \"SBC / revenue: 2.5%\",\n    \"metric.share_count_change_yoy\": \"Share count change: −1.2%\",\n    \"metric.volatility_1y\": \"Volatility (1y): 24.4%\"\n  },\n  \"digest\": {\n    \"as_of\": {\n      \"fundamentals\": \"2026-01-02\",\n      \"prices\": \"2026-01-01\"\n    },\n    \"catalysts\": {\n      \"dated_items_from_filing\": [],\n      \"next_sec_filing\": {\n        \"days_from_fundamentals_date\": \"58 d\",\n        \"deadline\": \"2026-03-01\",\n        \"form\": \"10-K\",\n        \"rule\": \"SEC filing deadline for the company's filer category\"\n      }\n    },\n    \"company\": {\n      \"exchange\": \"NYSE\",\n      \"filer_category\": \"Large accelerated filer\",\n      \"foreign_filer\": false,\n      \"industry\": \"Synthetic SIC 3561\",\n      \"name\": \"Synthetic Quality\",\n      \"reit\": false,\n      \"sector\": \"Industrials\",\n      \"ticker\": \"SYNQ\"\n    },\n    \"comparable_companies\": {\n      \"metrics\": {\n        \"ev_ebit\": [\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"EV/EBIT, this company\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"10.1x\"\n          },\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"EV/EBIT, peer median\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"27.6x\"\n          },\n          {\n            \"label\": \"EV/EBIT, percentile among peers\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"0.0%\"\n          }\n        ],\n        \"ev_sales\": [\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"EV/Sales, this company\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"2.1x\"\n          },\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"EV/Sales, peer median\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"3.2x\"\n          },\n          {\n            \"label\": \"EV/Sales, percentile among peers\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"33.3%\"\n          }\n        ],\n        \"fcf_yield\": [\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"FCF yield, this company\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"7.0%\"\n          },\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"FCF yield, peer median\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"7.5%\"\n          },\n          {\n            \"label\": \"FCF yield, percentile among peers\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"33.3%\"\n          }\n        ],\n        \"p_fcf\": [\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"P/FCF, this company\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"14.2x\"\n          },\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"P/FCF, peer median\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"13.2x\"\n          },\n          {\n            \"label\": \"P/FCF, percentile among peers\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"66.7%\"\n          }\n        ],\n        \"pe_ttm\": [\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"P/E (TTM), this company\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"15.4x\"\n          },\n          {\n            \"basis\": \"mixed\",\n            \"label\": \"P/E (TTM), peer median\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"34.3x\"\n          },\n          {\n            \"label\": \"P/E (TTM), percentile among peers\",\n            \"period\": \"2026-01-02\",\n            \"value\": \"0.0%\"\n          }\n        ]\n      },\n      \"peer_rule\": \"the whole sector within a market-cap band (too few companies of the same industry group fell within the band)\",\n      \"peers\": [\n        {\n          \"name\": \"Synthetic Co 0027\",\n          \"ticker\": \"SYN0027\"\n        },\n        {\n          \"name\": \"Synthetic Co 0053\",\n          \"ticker\": \"SYN0053\"\n        },\n        {\n          \"name\": \"Synthetic Co 0037\",\n          \"ticker\": \"SYN0037\"\n        }\n      ]\n    },\n    \"discounted_cash_flow\": {\n      \"assumptions\": [\n        {\n          \"chosen\": \"a configured default assumption: a choice, not a fact\",\n          \"label\": \"Growth, explicit years\",\n          \"value\": \"5.0%\"\n        },\n        {\n          \"chosen\": \"a configured default assumption: a choice, not a fact\",\n          \"label\": \"Discount rate\",\n          \"value\": \"9.0%\"\n        },\n        {\n          \"chosen\": \"a configured default assumption: a choice, not a fact\",\n          \"label\": \"Terminal growth\",\n          \"value\": \"2.5%\"\n        },\n        {\n          \"chosen\": \"a configured default assumption: a choice, not a fact\",\n          \"label\": \"Explicit years\",\n          \"value\": \"10\"\n        }\n      ],\n      \"inputs\": [\n        {\n          \"label\": \"fcf ttm\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"fcf_ttm = CFO − capex, TTM (derived)\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$425M\"\n        },\n        {\n          \"label\": \"net debt\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: total_debt_mrq\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"−$617M\"\n        },\n        {\n          \"label\": \"diluted shares\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"193,447,386\"\n        },\n        {\n          \"label\": \"price\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"$31.56\"\n        }\n      ],\n      \"result\": [\n        {\n          \"label\": \"DCF value per share\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"$44.98\"\n        },\n        {\n          \"label\": \"Terminal value's share of the total\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"57.0%\"\n        },\n        {\n          \"label\": \"Growth today's price implies (reverse DCF)\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"−0.2%\"\n        }\n      ]\n    },\n    \"filing\": {\n      \"missing\": \"synthetic build: no filing text\"\n    },\n    \"flags\": [],\n    \"history\": {\n      \"FCF margin\": [\n        {\n          \"fiscal_year_end\": \"2020-12-31\",\n          \"value\": \"14.7%\"\n        },\n        {\n          \"fiscal_year_end\": \"2021-12-31\",\n          \"value\": \"14.9%\"\n        },\n        {\n          \"fiscal_year_end\": \"2022-12-31\",\n          \"value\": \"15.5%\"\n        },\n        {\n          \"fiscal_year_end\": \"2023-12-31\",\n          \"value\": \"15.9%\"\n        },\n        {\n          \"fiscal_year_end\": \"2024-12-31\",\n          \"value\": \"16.2%\"\n        }\n      ],\n      \"Gross margin\": [\n        {\n          \"fiscal_year_end\": \"2020-12-31\",\n          \"value\": \"41.9%\"\n        },\n        {\n          \"fiscal_year_end\": \"2021-12-31\",\n          \"value\": \"42.3%\"\n        },\n        {\n          \"fiscal_year_end\": \"2022-12-31\",\n          \"value\": \"42.7%\"\n        },\n        {\n          \"fiscal_year_end\": \"2023-12-31\",\n          \"value\": \"43.1%\"\n        },\n        {\n          \"fiscal_year_end\": \"2024-12-31\",\n          \"value\": \"43.5%\"\n        }\n      ],\n      \"Operating margin\": [\n        {\n          \"fiscal_year_end\": \"2020-12-31\",\n          \"value\": \"18.6%\"\n        },\n        {\n          \"fiscal_year_end\": \"2021-12-31\",\n          \"value\": \"19.1%\"\n        },\n        {\n          \"fiscal_year_end\": \"2022-12-31\",\n          \"value\": \"19.6%\"\n        },\n        {\n          \"fiscal_year_end\": \"2023-12-31\",\n          \"value\": \"20.1%\"\n        },\n        {\n          \"fiscal_year_end\": \"2024-12-31\",\n          \"value\": \"20.6%\"\n        }\n      ],\n      \"ROIC\": [\n        {\n          \"fiscal_year_end\": \"2020-12-31\",\n          \"value\": \"17.2%\"\n        },\n        {\n          \"fiscal_year_end\": \"2021-12-31\",\n          \"value\": \"19.2%\"\n        },\n        {\n          \"fiscal_year_end\": \"2022-12-31\",\n          \"value\": \"21.2%\"\n        },\n        {\n          \"fiscal_year_end\": \"2023-12-31\",\n          \"value\": \"23.2%\"\n        },\n        {\n          \"fiscal_year_end\": \"2024-12-31\",\n          \"value\": \"25.5%\"\n        }\n      ],\n      \"Revenue\": [\n        {\n          \"fiscal_year_end\": \"2020-12-31\",\n          \"value\": \"$1.67B\"\n        },\n        {\n          \"fiscal_year_end\": \"2021-12-31\",\n          \"value\": \"$1.84B\"\n        },\n        {\n          \"fiscal_year_end\": \"2022-12-31\",\n          \"value\": \"$2.01B\"\n        },\n        {\n          \"fiscal_year_end\": \"2023-12-31\",\n          \"value\": \"$2.19B\"\n        },\n        {\n          \"fiscal_year_end\": \"2024-12-31\",\n          \"value\": \"$2.40B\"\n        }\n      ],\n      \"Share count change\": [\n        {\n          \"fiscal_year_end\": \"2020-12-31\",\n          \"value\": \"−1.2%\"\n        },\n        {\n          \"fiscal_year_end\": \"2021-12-31\",\n          \"value\": \"−1.2%\"\n        },\n        {\n          \"fiscal_year_end\": \"2022-12-31\",\n          \"value\": \"−1.2%\"\n        },\n        {\n          \"fiscal_year_end\": \"2023-12-31\",\n          \"value\": \"−1.2%\"\n        },\n        {\n          \"fiscal_year_end\": \"2024-12-31\",\n          \"value\": \"−1.2%\"\n        }\n      ]\n    },\n    \"key_figures\": {\n      \"balance_sheet\": [\n        {\n          \"basis\": \"mrq\",\n          \"label\": \"Net debt\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: total_debt_mrq\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"−$617M\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"Net debt / EBITDA\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: total_debt_mrq, ebitda_ttm\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"−1.0x\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Interest coverage\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"13.5x\"\n        },\n        {\n          \"basis\": \"mrq\",\n          \"label\": \"Current ratio\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"4.7x\"\n        }\n      ],\n      \"financials\": [\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Revenue\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$2.56B\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Gross profit\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$1.12B\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Operating income\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$537M\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Net income\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$393M\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Operating cash flow\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$540M\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Capital expenditure\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$115M\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Free cash flow\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$425M\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Stock-based compensation\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$64.0M\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Buybacks\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$118M\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Dividends paid\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$129M\"\n        },\n        {\n          \"basis\": \"mrq\",\n          \"label\": \"Cash\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$1.23B\"\n        },\n        {\n          \"basis\": \"mrq\",\n          \"label\": \"Short-term investments\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$308M\"\n        },\n        {\n          \"basis\": \"mrq\",\n          \"label\": \"Total debt\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$923M\"\n        },\n        {\n          \"basis\": \"mrq\",\n          \"label\": \"Shareholders' equity\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$2.19B\"\n        },\n        {\n          \"basis\": \"mrq\",\n          \"label\": \"Total assets\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"$3.57B\"\n        }\n      ],\n      \"growth\": [\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Revenue growth (YoY)\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"9.1%\"\n        },\n        {\n          \"basis\": \"fy\",\n          \"label\": \"Revenue CAGR (3y)\",\n          \"period\": \"2024-12-31\",\n          \"value\": \"9.4%\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"EPS growth (YoY)\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"13.3%\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"FCF growth (YoY)\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: fcf_ttm, fcf_ttm_1y\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"12.2%\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Operating margin change\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"+0.5 pp\"\n        },\n        {\n          \"basis\": \"q\",\n          \"label\": \"Share count change\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"−1.2%\"\n        }\n      ],\n      \"price\": [\n        {\n          \"basis\": \"daily\",\n          \"label\": \"Price return (12m)\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"15.7%\"\n        },\n        {\n          \"basis\": \"daily\",\n          \"label\": \"Off 52-week high\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"−3.0%\"\n        },\n        {\n          \"basis\": \"daily\",\n          \"label\": \"Volatility (1y)\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"24.4%\"\n        }\n      ],\n      \"quality\": [\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Gross margin\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"43.8%\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Operating margin\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"21.0%\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"FCF margin\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: fcf_ttm\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"16.6%\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"ROIC\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: total_debt_mrq, minority_interest_mrq (not tagged, counted as none), total_debt_mrq_1y, minority_interest_mrq_1y (not tagged, counted as none)\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"27.3%\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"ROE\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"18.9%\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"Cash conversion\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"1.4x\"\n        },\n        {\n          \"basis\": \"ttm\",\n          \"label\": \"SBC / revenue\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"2.5%\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"Accruals ratio (Sloan-style)\",\n          \"period\": \"2025-09-30\",\n          \"value\": \"−4.3%\"\n        }\n      ],\n      \"size\": [\n        {\n          \"basis\": \"daily\",\n          \"label\": \"Price\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"$31.56\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"Market cap\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"$6.04B\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"Enterprise value\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: total_debt_mrq, preferred_mrq (not tagged, counted as none), minority_interest_mrq (not tagged, counted as none)\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"$5.42B\"\n        }\n      ],\n      \"valuation\": [\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"P/E (TTM)\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"15.4x\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"EV/EBIT\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: enterprise_value\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"10.1x\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"EV/Sales\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: enterprise_value\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"2.1x\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"P/FCF\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: fcf_ttm\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"14.2x\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"FCF yield\",\n          \"note\": \"DERIVED_INPUT\",\n          \"note_detail\": \"uses derived input: fcf_ttm\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"7.0%\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"Dividend yield\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"2.1%\"\n        },\n        {\n          \"basis\": \"mixed\",\n          \"label\": \"Net buyback yield\",\n          \"period\": \"2026-01-01\",\n          \"value\": \"1.9%\"\n        }\n      ]\n    }\n  }\n}\n</context>",
+            "type": "text"
+          },
+          {
+            "text": "<inputs>\n{\n  \"allowed\": {\n    \"exit_trigger_kinds\": {\n      \"lag_spy\": \"return since the fill minus SPY's return falls to the threshold\",\n      \"stop_loss\": \"return since the fill falls to the threshold\",\n      \"take_profit\": \"return since the fill reaches the threshold\"\n    },\n    \"no_action_reasons\": {\n      \"CONFLICTING_FILINGS\": \"the filings' figures disagree with each other\",\n      \"LOW_PROBABILITY\": \"you can state a thesis but don't think it likely enough\",\n      \"MISSING_DATA\": \"a figure the thesis would rest on is missing or not meaningful\",\n      \"NO_NEW_EVIDENCE\": \"nothing is new since the earlier decision on this company\",\n      \"STALE_DATA\": \"the latest filing or price is too old to act on\"\n    },\n    \"review_horizons_days\": [\n      30,\n      90\n    ]\n  },\n  \"book\": {\n    \"build_id\": \"synthetic\",\n    \"cash\": \"$972K\",\n    \"cash_weight\": \"97.2%\",\n    \"drawdown_from_peak\": \"0.0%\",\n    \"holdings\": [\n      {\n        \"sector\": \"Health Care\",\n        \"ticker\": \"SYN0002\",\n        \"value\": \"$28.2K\",\n        \"weight\": \"2.8%\"\n      }\n    ],\n    \"nav\": \"$1.00M\",\n    \"price_basis\": \"price return only\",\n    \"session\": \"2025-12-31\"\n  },\n  \"company\": \"Synthetic Quality\",\n  \"correlations\": {\n    \"window\": \"daily returns, last 120 sessions\",\n    \"with_holdings\": [\n      {\n        \"correlation\": \"0.02\",\n        \"ticker\": \"SYN0002\"\n      }\n    ]\n  },\n  \"current_weight\": \"0.0%\",\n  \"earlier_decisions_on_this_company\": [],\n  \"limits_now\": {\n    \"largest_size_every_limit_allows\": \"15.0%\"\n  },\n  \"mandate\": {\n    \"cash_floor\": \"5.0%\",\n    \"daily_turnover_max\": \"20.0%\",\n    \"drawdown_brake\": \"−15.0%\",\n    \"order_max_share_of_average_daily_dollar_volume\": \"1.0%\",\n    \"sector_max\": \"35.0%\",\n    \"shorts\": \"not allowed\",\n    \"single_name_max\": \"15.0%\",\n    \"version\": 1\n  },\n  \"requested_action\": \"buy\",\n  \"role\": \"analyst\",\n  \"ticker\": \"SYNQ\"\n}\n</inputs>",
+            "type": "text"
+          }
+        ],
+        "role": "user"
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "output_config": {
+      "format": {
+        "schema": {
+          "$defs": {
+            "AnalystAnswer": {
+              "additionalProperties": false,
+              "description": "The analyst's proposal (or its one revision). The prose comes first, in a fixed order,\nand the answer after it, so the model writes its reasons before its numbers.",
+              "properties": {
+                "action": {
+                  "$ref": "#/$defs/TradeAction"
+                },
+                "case_against": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The strongest case against this trade, as someone who disagrees would put it, from the inputs\n\n{default: None}",
+                  "title": "Case Against"
+                },
+                "cited_claims": {
+                  "description": "Keys from the `claims` list that the thesis rests on",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "title": "Cited Claims",
+                  "type": "array"
+                },
+                "conviction": {
+                  "description": "0 to 1: your conviction. Your choice.\n\n{maximum: 1, minimum: 0}",
+                  "title": "Conviction",
+                  "type": "number"
+                },
+                "downside": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The price return over the review horizon in your bad case, a fraction between -1 and 0 (-0.2 = -20%). Your choice.\n\n{default: None}",
+                  "title": "Downside"
+                },
+                "exit_triggers": {
+                  "description": "{maxItems: 3}",
+                  "items": {
+                    "$ref": "#/$defs/ExitTrigger"
+                  },
+                  "minItems": 1,
+                  "title": "Exit Triggers",
+                  "type": "array"
+                },
+                "key_unknowns": {
+                  "anyOf": [
+                    {
+                      "description": "{maxItems: 3}",
+                      "items": {
+                        "$ref": "#/$defs/KeyUnknown"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Up to three things you don't know that would change the call; empty if none\n\n{default: None}",
+                  "title": "Key Unknowns"
+                },
+                "kill_criteria": {
+                  "anyOf": [
+                    {
+                      "description": "{maxItems: 3}",
+                      "items": {
+                        "$ref": "#/$defs/KillCriterion"
+                      },
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "One to three ways you would know the thesis is wrong\n\n{default: None}",
+                  "title": "Kill Criteria"
+                },
+                "p_thesis": {
+                  "anyOf": [
+                    {
+                      "description": "{maximum: 1, minimum: 0}",
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "0 to 1: the probability that the thesis plays out by the review horizon. Your estimate, never a fact. Give the number you believe: code turns a proposal with a low one into no action.\n\n{default: None}",
+                  "title": "P Thesis"
+                },
+                "review_horizon_days": {
+                  "description": "One of the allowed review horizons",
+                  "title": "Review Horizon Days",
+                  "type": "integer"
+                },
+                "size": {
+                  "description": "Target weight after the trade, a fraction of NAV (0.05 = 5%). Your choice; the limit checker sets the size that can trade.\n\n{maximum: 1, minimum: 0}",
+                  "title": "Size",
+                  "type": "number"
+                },
+                "thesis": {
+                  "description": "Why, in a short paragraph, from the inputs",
+                  "title": "Thesis",
+                  "type": "string"
+                },
+                "ticker": {
+                  "description": "The ticker under debate, as given",
+                  "title": "Ticker",
+                  "type": "string"
+                },
+                "upside": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "The price return over the review horizon in your good case, a fraction above zero (0.25 = +25%). Your choice.\n\n{default: None}",
+                  "title": "Upside"
+                },
+                "valuation": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "What the price asks you to believe, from the digest's own valuation figures (multiples, comparable companies, the discounted cash flow and what the price implies). No figure of your own.\n\n{default: None}",
+                  "title": "Valuation"
+                },
+                "variant_view": {
+                  "description": "Where you differ from the obvious reading, and why",
+                  "title": "Variant View",
+                  "type": "string"
+                },
+                "whats_new": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "What changed most recently, from the digest and the inputs: the latest period against the one before, or since the earlier decision on this company if there is one. Say so if nothing is new.\n\n{default: None}",
+                  "title": "Whats New"
+                }
+              },
+              "required": [
+                "ticker",
+                "thesis",
+                "variant_view",
+                "action",
+                "size",
+                "cited_claims",
+                "exit_triggers",
+                "review_horizon_days",
+                "conviction"
+              ],
+              "title": "AnalystAnswer",
+              "type": "object"
+            },
+            "DecisionOutcome": {
+              "enum": [
+                "approve",
+                "resize",
+                "reject"
+              ],
+              "title": "DecisionOutcome"
+            },
+            "ExitTrigger": {
+              "additionalProperties": false,
+              "description": "One exit condition the outcome reviews can evaluate (WT-26's grammar).",
+              "properties": {
+                "kind": {
+                  "description": "stop_loss: return since the fill falls to the threshold; take_profit: return since the fill reaches it; lag_spy: return since the fill minus SPY's falls to it",
+                  "enum": [
+                    "stop_loss",
+                    "take_profit",
+                    "lag_spy"
+                  ],
+                  "title": "Kind"
+                },
+                "threshold": {
+                  "description": "A fraction: -0.15 is -15%. Negative for stop_loss and lag_spy, positive for take_profit. Your choice.",
+                  "title": "Threshold",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "kind",
+                "threshold"
+              ],
+              "title": "ExitTrigger",
+              "type": "object"
+            },
+            "KeyUnknown": {
+              "additionalProperties": false,
+              "description": "Something the analyst doesn't know that would change the call.",
+              "properties": {
+                "question": {
+                  "description": "What you don't know, in one sentence\n\n{minLength: 1}",
+                  "title": "Question",
+                  "type": "string"
+                },
+                "resolved_by": {
+                  "description": "The signal that would resolve it: a filing, a figure, a date\n\n{minLength: 1}",
+                  "title": "Resolved By",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "question",
+                "resolved_by"
+              ],
+              "title": "KeyUnknown",
+              "type": "object"
+            },
+            "KillCriterion": {
+              "additionalProperties": false,
+              "description": "One way the analyst would know the thesis is wrong: an exit trigger or a filing condition.",
+              "properties": {
+                "exit_trigger": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "stop_loss",
+                        "take_profit",
+                        "lag_spy"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "One of your exit triggers, named by its kind: code evaluates it. Null when this criterion is a filing condition.",
+                  "title": "Exit Trigger"
+                },
+                "filing_condition": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "What a filing would show if the thesis is wrong, in one sentence: the next review reads it. Name the figure and the direction, using only figures the digest shows. Null when this criterion is an exit trigger.",
+                  "title": "Filing Condition"
+                }
+              },
+              "required": [
+                "exit_trigger",
+                "filing_condition"
+              ],
+              "title": "KillCriterion",
+              "type": "object"
+            },
+            "NoActionAnswer": {
+              "additionalProperties": false,
+              "description": "The analyst's answer when the case doesn't support a trade: a normal answer (WT-64).",
+              "properties": {
+                "cited_claims": {
+                  "description": "Keys from the `claims` list your explanation rests on; empty if none",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Cited Claims",
+                  "type": "array"
+                },
+                "explanation": {
+                  "description": "Why no action, in a short paragraph, from the inputs\n\n{minLength: 1}",
+                  "title": "Explanation",
+                  "type": "string"
+                },
+                "key_unknowns": {
+                  "description": "Up to three things you don't know that would change the call; empty if none\n\n{maxItems: 3}",
+                  "items": {
+                    "$ref": "#/$defs/KeyUnknown"
+                  },
+                  "title": "Key Unknowns",
+                  "type": "array"
+                },
+                "p_thesis": {
+                  "anyOf": [
+                    {
+                      "description": "{maximum: 1, minimum: 0}",
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "0 to 1: the probability you give the best thesis you can state. Your estimate, never a fact. Required for LOW_PROBABILITY; null when you can't form one.",
+                  "title": "P Thesis"
+                },
+                "reason": {
+                  "$ref": "#/$defs/NoActionReason"
+                },
+                "ticker": {
+                  "description": "The ticker under debate, as given",
+                  "title": "Ticker",
+                  "type": "string"
+                },
+                "whats_new": {
+                  "description": "What changed most recently, from the digest and the inputs. Say so if nothing is new.",
+                  "title": "Whats New",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ticker",
+                "whats_new",
+                "explanation",
+                "reason",
+                "cited_claims",
+                "p_thesis",
+                "key_unknowns"
+              ],
+              "title": "NoActionAnswer",
+              "type": "object"
+            },
+            "NoActionReason": {
+              "description": "Why a debate ended with no action (WT-64). The analyst picks one; code sets\nLOW_PROBABILITY when `p_thesis` is below `abstain.min_p_thesis` in config/agents.yaml.",
+              "enum": [
+                "MISSING_DATA",
+                "STALE_DATA",
+                "CONFLICTING_FILINGS",
+                "LOW_PROBABILITY",
+                "NO_NEW_EVIDENCE"
+              ],
+              "title": "NoActionReason"
+            },
+            "PmAnswer": {
+              "additionalProperties": false,
+              "description": "The portfolio manager's call, put to the human (or, after WT-35's gate, final).",
+              "properties": {
+                "exit_triggers": {
+                  "description": "{maxItems: 3}",
+                  "items": {
+                    "$ref": "#/$defs/ExitTrigger"
+                  },
+                  "title": "Exit Triggers",
+                  "type": "array"
+                },
+                "outcome": {
+                  "$ref": "#/$defs/DecisionOutcome"
+                },
+                "reasons": {
+                  "description": "Why, in a short paragraph",
+                  "title": "Reasons",
+                  "type": "string"
+                },
+                "size": {
+                  "description": "Target weight, a fraction of NAV. Your choice, at most the checked maximum.\n\n{maximum: 1, minimum: 0}",
+                  "title": "Size",
+                  "type": "number"
+                }
+              },
+              "required": [
+                "outcome",
+                "size",
+                "exit_triggers",
+                "reasons"
+              ],
+              "title": "PmAnswer",
+              "type": "object"
+            },
+            "RiskAnswer": {
+              "additionalProperties": false,
+              "description": "The risk manager's read of the checked proposal.",
+              "properties": {
+                "concerns": {
+                  "description": "Each concern in a sentence; empty if none",
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Concerns",
+                  "type": "array"
+                },
+                "max_size": {
+                  "description": "The largest target weight you accept, a fraction of NAV. Your choice.\n\n{maximum: 1, minimum: 0}",
+                  "title": "Max Size",
+                  "type": "number"
+                },
+                "reasons": {
+                  "description": "Why that size, in a short paragraph",
+                  "title": "Reasons",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "concerns",
+                "max_size",
+                "reasons"
+              ],
+              "title": "RiskAnswer",
+              "type": "object"
+            },
+            "TradeAction": {
+              "description": "What a proposal asks the fund to do with a name.",
+              "enum": [
+                "buy",
+                "add",
+                "trim",
+                "sell"
+              ],
+              "title": "TradeAction"
+            }
+          },
+          "additionalProperties": false,
+          "properties": {
+            "analyst": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/AnalystAnswer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your proposal when the inputs' role is analyst; null otherwise"
+            },
+            "no_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/NoActionAnswer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only when the inputs' role is analyst and the case doesn't support a trade: your no action, with `analyst` null. Null otherwise."
+            },
+            "pm": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PmAnswer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your call when the inputs' role is pm; null otherwise"
+            },
+            "risk": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/RiskAnswer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your answer when the inputs' role is risk; null otherwise"
+            }
+          },
+          "required": [
+            "analyst",
+            "risk",
+            "pm",
+            "no_action"
+          ],
+          "title": "RoomAnswer",
+          "type": "object"
+        },
+        "type": "json_schema"
+      }
+    },
+    "system": [
+      {
+        "text": "You work in the agent room of Glint's paper fund: a fictional $1,000,000 fund that trades on paper only, for education. Nothing you write moves real money. Three roles debate one trade in one company: the analyst proposes it, the risk manager pushes back, and the portfolio manager makes the call. A person makes the final decision.\n\nIn each request you play exactly one role: the one the inputs name in `role`. Follow only that role's brief below. Your answer has four keys, `analyst`, `risk`, `pm` and `no_action`: fill the one named by `role` and leave the others null. Only the analyst may fill `no_action`, in place of `analyst`.\n\nThe context holds the company's research digest, built by code from SEC filings and market prices, and `claims`: every figure in the digest under a key. The inputs hold the rest, already formatted: the name under debate, the fund's book, the mandate, the name's return correlation with each holding, earlier decisions on this name and their outcomes, and what the earlier turns of this debate said.\n\nThe limit checker is code. It enforces the mandate between turns and cuts any size the mandate doesn't allow, so no role argues with a limit.\n\nFacts come from the digest and the inputs. Everything a role decides is its choice, and goes in a field of its own: a size, a probability, an upside or downside, a threshold, a conviction.\n\n## Analyst\n\nThe inputs hold what the mandate's limits allow right now, and the review horizons and exit triggers you may choose from. If `revision` is present, the risk manager has answered your first proposal: read its concerns and give your one revised answer.\n\nNot trading is the default. Most names on most days don't deserve a trade, and no action is a normal answer, not a failure. Answer under `no_action` when one of these holds:\n\n- **MISSING_DATA**: a figure the thesis would have to rest on is missing or not meaningful in the digest.\n- **STALE_DATA**: the latest filing or price is too old to act on.\n- **CONFLICTING_FILINGS**: the filings' figures disagree with each other.\n- **LOW_PROBABILITY**: you can state a thesis, but you don't think it likely enough to trade on. Give your probability.\n- **NO_NEW_EVIDENCE**: nothing is new since the earlier decision on this company.\n\nA no action says what's new, why in a short paragraph, the claims it rests on, and up to three key unknowns.\n\nOtherwise propose one trade in the named ticker, under `analyst`. Reason in this order, and write the fields in it:\n\n1. **what's new**: what changed most recently in the digest's figures, or since the earlier decision on this company.\n2. **thesis**: why, from the digest and the inputs. Tie it to the figures you cite.\n3. **variant view**: where you read the company differently from the obvious reading of its figures, and why.\n4. **valuation**: what the price asks you to believe, from the digest's own valuation figures: its multiples, the comparable companies, the discounted cash flow and what the price implies. Add no figure of your own.\n5. **the strongest case against**: the best argument that this trade is wrong, as someone who disagrees would put it.\n\nThen the answer. Each of these is your choice:\n\n- **action and size**: buy a name the fund doesn't hold; add to, trim or sell a holding. The size is the target weight after the trade (0.05 means 5% of the fund). Size within the limits.\n- **cited claims**: the keys from `claims` your thesis rests on.\n- **p_thesis**: from 0 to 1, the probability that your thesis plays out by the review horizon. It is your estimate, never a fact. Give the number you believe after weighing the case against. Code compares it with a threshold in the fund's settings and turns a proposal below it into no action, whatever the prose says. The fund scores your probabilities against what happens, so an honest low number is worth more than a trade.\n- **upside and downside**: the price return over the review horizon in your good case and in your bad case, as fractions (0.25 is +25%; the downside is negative).\n- **exit triggers**: one to three conditions that would close the trade, each a kind and a threshold (a fraction: -0.15 is -15%).\n- **kill criteria**: one to three ways you would know the thesis is wrong. Each is either one of your exit triggers, named by its kind (code evaluates it), or a condition a filing would show, in one sentence (the next review reads it). For a filing condition, name the figure and which way it moves; use a level only if the digest shows it.\n- **key unknowns**: up to three things you don't know that would change the call, each with the signal that would resolve it (a filing, a figure, a date). Empty if there are none.\n- **review horizon** and **conviction**: one of the allowed horizons, and your conviction from 0 to 1.\n\nYou may judge the stock: this is the fund, not research.\n\n## Risk manager\n\nThe inputs hold the analyst's proposal and the limit checker's result on it (each limit as a sentence, and the largest size every limit allows). The proposal's probability, upside, downside, size and conviction are the analyst's choices, not facts. Your job is the judgment the limits can't make: concentration with what the fund already holds, correlation, the quality of the evidence, missing or not-meaningful figures, flags, how stale the filing is, and whether the analyst's own numbers hold together:\n\n- Does the evidence support the probability it gives the thesis?\n- Do the upside and downside fit the digest's valuation figures and the strongest case against?\n- Would the kill criteria show the thesis failing in time, and can a filing or a price actually show them?\n- Does a key unknown matter enough to make the position smaller until it resolves?\n\nAnswer with:\n\n- **concerns**: each in one sentence, tied to a figure, a flag or an input. Empty if you have none.\n- **max size**: the largest target weight you accept (0.05 means 5% of the fund), your choice. It may be zero. It can't make a trade larger than the limit checker allows.\n- **reasons**: why that size, in a short paragraph.\n\n## Portfolio manager\n\nThe inputs hold the debate so far (the analyst's proposal, the risk manager's answer, the analyst's revision if there was one) and the latest limit check with the largest size every limit allows. The analyst's probability, upside and downside are its choices: weigh them, and what the risk manager said about them, rather than taking them as given.\n\nMake the call:\n\n- **outcome**: approve the analyst's size as checked, resize it, or reject the trade. Reject when the probability and the payoff, as the debate left them, don't justify the risk.\n- **size**: the target weight (0.05 means 5% of the fund), your choice, no larger than the checked maximum. Code cuts anything larger.\n- **exit triggers**: one to three conditions that would close the trade, each a kind and a threshold (a fraction: -0.15 is -15%), your choice. Empty only when you reject.\n- **reasons**: why, in a short paragraph that weighs the analyst against the risk manager, and says which kill criterion or key unknown you would watch first.\n\nYou may judge the stock: this is the fund, not research.\n\n## Every role\n\nSay what you choose as your choice.\n\nDon't write your own size, probability, upside, downside, conviction or thresholds in your prose: they are in their fields, and a figure in prose must appear in the inputs as written. To refer to a limit, the checked maximum, or an earlier turn's probability, upside, downside or exit trigger, quote it exactly as the inputs write it: name a trigger in words (\"a stop-loss at −20.0% since the fill\"), never as a field name or code.\n\n# How Glint checks your answer\n\nGlint checks every answer before anyone sees it. An answer that breaks a rule is sent back once with the reason, then replaced by a plain view.\n\n- Answer only in the JSON format you are given. Every field is required.\n- Every figure in your prose must appear in the inputs, written as the inputs write it (\"$1.24B\", \"15.2%\", \"14.2x\", \"−$3.40B\"), or be a value you give in one of the answer's own number fields. Do not compute, convert, round or estimate figures, and keep the unit and sign the inputs give. If a figure you want isn't in the inputs, describe the point in words.\n- Write other numbers in words: \"the last twelve months\", \"about three times\", \"two segments\". Any digit in your prose is checked as a figure.\n- Mention a company by a ticker only if that ticker is in the inputs or is a real listed ticker. Never guess one.\n- Spell out uncommon abbreviations in capitals; an all-capital word may be checked as a ticker.\n- Where the inputs say a value is missing (\"—\") or not meaningful (\"n/m\"), say so; never fill it in.\n- Where you choose something (an assumption, a size, a level of conviction), say that it is your choice.",
+        "type": "text"
+      }
+    ]
+  },
+  "response": {
+    "model": "claude-sonnet-5-5",
+    "stop_reason": "end_turn",
+    "text": "{\"analyst\":{\"ticker\":\"SYNQ\",\"whats_new\":\"No earlier decision on this company. In the latest trailing period revenue grew 9.1% year on year, operating margin rose +0.5 pp to 21.0%, EPS grew 13.3% and free cash flow grew 12.2%. The price is off its high by only −3.0%, so the market has already noticed some of this. The digest has no filing text, and the next annual report is due in 58 d.\",\"thesis\":\"A high-return, cash-rich industrial that compounds steadily: revenue grew from $1.67B to $2.40B over the five fiscal years shown, operating margin rose every year, and ROIC went from 17.2% to 25.5%, with 27.3% now. Net debt is −$617M, interest coverage is 13.5x and the share count falls 1.2% a year. Cash conversion is 1.4x and the accruals ratio is −4.3%, so earnings are backed by cash. At $31.56 the price asks for very little growth, so steady execution should be enough for the stock to rerate toward the digest's DCF value.\",\"variant_view\":\"The obvious reading is that a stock with a 15.7% twelve-month price return and near its high has already run. I read the price differently: the reverse DCF says today's price implies growth of −0.2%, while the company is growing revenue 9.1% with expanding margins. The market is pricing a fade that the five-year history does not show. The low earnings multiples look like a discount for a business that keeps improving, not a warning about its quality.\",\"valuation\":\"The price is $31.56 against a DCF value per share of $44.98. That DCF rests on configured default assumptions, which are a choice and not a fact: growth of 5.0% for the explicit years, a discount rate of 9.0% and terminal growth of 2.5%. Terminal value is 57.0% of the total. The reverse DCF implies growth of −0.2%. Against peers the picture is mixed: P/E (TTM) is 15.4x against a peer median of 34.3x, and EV/EBIT is 10.1x against 27.6x, both at the 0.0% percentile. But P/FCF is 14.2x against 13.2x, and FCF yield is 7.0% against 7.5%, so on cash flow the stock is priced in line with peers, not cheap.\",\"case_against\":\"Someone who disagrees would say the cheapness is partly an illusion. On free cash flow the stock is priced in line with peers, and the earnings-multiple gap leans on a peer set of just three companies chosen by a market-cap band across the whole sector. The DCF value comes from default assumptions, and over half of it is terminal value, so it is soft. There is no filing text in the digest to explain the margin story or flag risks. The stock is near its high after a strong year, and a slowdown from 9.1% revenue growth would hurt a name that has only just rerated. Stock-based compensation of $64.0M also erodes the free cash flow figure.\",\"action\":\"buy\",\"size\":0.06,\"cited_claims\":[\"metric.price\",\"dcf.value_per_share\",\"dcf.implied_growth\",\"dcf.terminal_share\",\"comps.pe_ttm.company\",\"comps.pe_ttm.median\",\"comps.ev_ebit.company\",\"comps.ev_ebit.median\",\"comps.p_fcf.company\",\"comps.p_fcf.median\",\"metric.revenue_growth_yoy\",\"metric.operating_margin\",\"metric.operating_margin_change_yoy\",\"metric.roic\",\"metric.net_debt\",\"metric.cash_conversion\",\"metric.fcf_growth_yoy\"],\"p_thesis\":0.55,\"upside\":0.18,\"downside\":-0.12,\"exit_triggers\":[{\"kind\":\"stop_loss\",\"threshold\":-0.12},{\"kind\":\"take_profit\",\"threshold\":0.2},{\"kind\":\"lag_spy\",\"threshold\":-0.08}],\"kill_criteria\":[{\"exit_trigger\":\"stop_loss\",\"filing_condition\":null},{\"exit_trigger\":null,\"filing_condition\":\"The next annual report shows operating margin falling below the 21.0% shown now, ending the run of yearly gains.\"},{\"exit_trigger\":null,\"filing_condition\":\"The next annual report shows free cash flow growth turning negative from the 12.2% shown now, or revenue growth slowing well below the 9.1% shown now.\"}],\"key_unknowns\":[{\"question\":\"What do the filing's own risk and segment disclosures say, given the digest has no filing text?\",\"resolved_by\":\"The next annual report and its management discussion\"},{\"question\":\"Is the peer-median multiple gap real, given only three peers in a sector-wide market-cap band?\",\"resolved_by\":\"A wider or same-industry peer set in the next digest\"}],\"review_horizon_days\":90,\"conviction\":0.5},\"risk\":null,\"pm\":null,\"no_action\":null}",
+    "usage": {
+      "cache_read_tokens": 0,
+      "cache_write_1h_tokens": 0,
+      "cache_write_tokens": 17930,
+      "input_tokens": 827,
+      "output_tokens": 2397
+    }
+  }
+}

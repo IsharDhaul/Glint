@@ -1,13 +1,14 @@
-"""The live debate on the coherent synthetic company (SYNQ), replayed.
+"""The live debate on the coherent synthetic company (SYNQ), replayed: a whole debate on
+synthetic data, from the analyst's proposal to "Your decision", then a paper fill.
 
-`glint llm record glint.agents.coherent_suite:run` recorded it once, with the abstention rule off,
-into `tests/fixtures/llm/agents_coherent_suite_run/` ($0.0615). A missing recording fails the test.
+`glint llm record glint.agents.coherent_suite:run` recorded it with the abstention rule off,
+into `tests/fixtures/llm/agents_coherent_suite_run/` (4 calls, $0.2542). A missing recording
+fails the test.
 
-The analyst answered **no action** itself (LOW_PROBABILITY, `p_thesis` 0.48): a quality business
-priced at its DCF value, with no edge to trade on. Unlike the agent-room suite's companies, it
-didn't stop for missing or conflicting figures: it reasoned from the DCF, the comps, ROIC and
-growth, and every figure it cited has a value. The path past the analyst to a fill on SYNQ is
-tested on planted answers (`test_coherent_debate.py`).
+The analyst proposed a buy (`p_thesis` 0.55): SYNQ at $31.56 against a DCF value of $44.98, a
+price that implies −0.2% growth for a company growing 9.1% with rising margins and ROIC. The risk
+manager accepted 4.0% at most; the analyst revised to that; the PM approved it. 0.55 is not below
+the configured threshold, so the debate reaches the PM under it too.
 """
 
 from contextlib import closing
@@ -18,8 +19,9 @@ import pytest
 
 from glint.agents import coherent_suite, suite
 from glint.agents import inputs as ins
+from glint.agents.debate import decide
 from glint.agents.store import DebateRecord
-from glint.contracts.enums import AgentRole, DebateStatus, LedgerEventType, NoActionReason
+from glint.contracts.enums import AgentRole, DebateStatus, DecisionOutcome, LedgerEventType
 from glint.fund import engine, ledger
 from glint.fund.audit import audit
 from glint.llm.client import Gateway
@@ -30,6 +32,7 @@ from glint.user.db import UserDatabase
 from tests.agents.conftest import gateway_config
 
 NOW = datetime(2026, 12, 5, 12, 0, tzinfo=UTC)
+SIZE = 0.04
 
 
 def _replay(tmp_path: Path) -> Gateway:
@@ -41,67 +44,63 @@ def _replay(tmp_path: Path) -> Gateway:
     )
 
 
-def _the_analysts_own_no_action(rec: DebateRecord) -> None:
-    assert rec.status is DebateStatus.NO_ACTION
+def _the_whole_debate(rec: DebateRecord) -> None:
+    assert rec.status is DebateStatus.AWAITING_DECISION
     assert rec.proposal.ticker == coherent_suite.COMPANY
-    [t] = rec.turns
-    assert t.turn.agent is AgentRole.ANALYST and t.turn.grounded and not t.turn.withheld
-    assert t.turn.model == "claude-sonnet-5-5" and t.turn.prompt_version.startswith("3+rules.")
-    na = t.turn.no_action
-    assert na is not None and not na.forced  # the analyst's answer, not code's
-    assert na.reason is NoActionReason.LOW_PROBABILITY
-    assert t.turn.p_thesis == pytest.approx(0.48)
-    assert t.turn.key_unknowns and all(u.question and u.resolved_by for u in t.turn.key_unknowns)
-    assert not rec.checks and rec.decision is None
+    roles = [t.turn.agent for t in rec.turns]
+    assert roles == [AgentRole.ANALYST, AgentRole.RISK, AgentRole.ANALYST, AgentRole.PM]
+    assert all(t.turn.grounded and not t.turn.withheld for t in rec.turns)
+    assert [t.turn.model for t in rec.turns] == [
+        "claude-sonnet-5-5", "claude-sonnet-5-5", "claude-sonnet-5-5", "claude-opus-5-5",
+    ]  # fmt: skip
+    assert all(t.turn.prompt_version.startswith("3+rules.") for t in rec.turns)
+    first, risk, revised, pm = (t.turn for t in rec.turns)
+    assert first.no_action is None and first.p_thesis == pytest.approx(0.55)
+    assert first.kill_criteria and first.key_unknowns
+    assert risk.output is not None and risk.output["max_size"] == pytest.approx(SIZE)
+    assert revised.output is not None and revised.output["size"] == pytest.approx(SIZE)
+    assert pm.output is not None
+    assert (pm.output["outcome"], pm.output["size"]) == ("approve", pytest.approx(SIZE))
+    assert rec.checks and rec.decision is None  # the PM recommends; a person decides
 
 
 @pytest.mark.parametrize("abstain", [False, True], ids=["rule off", "configured threshold"])
-def test_the_recorded_debate_replays_under_either_threshold(tmp_path: Path, abstain: bool) -> None:
+def test_the_recorded_debate_reaches_the_pm_under_either_threshold(
+    tmp_path: Path, abstain: bool
+) -> None:
     with suite.suite_world(_replay(tmp_path), tmp_path / "world", coherent_pair=True) as world:
-        _the_analysts_own_no_action(coherent_suite.debate(world, "replay", abstain=abstain))
+        _the_whole_debate(coherent_suite.debate(world, "replay", abstain=abstain))
 
 
-def test_it_reasoned_from_figures_that_all_have_values(tmp_path: Path) -> None:
-    """The point of the coherent company: the no action rests on the DCF, the comps and the
-    returns, and none of what it cites is missing (the suite company's stopped on
-    CONFLICTING_FILINGS, the thin one's on MISSING_DATA)."""
+def test_every_figure_cited_has_a_value(tmp_path: Path) -> None:
+    """The point of the coherent company: the case rests on the DCF, the reverse DCF, the comps
+    and the returns, and none of what a turn cites is missing."""
     with suite.suite_world(_replay(tmp_path), tmp_path / "world", coherent_pair=True) as world:
-        rec = coherent_suite.debate(world, "replay", abstain=False)
-        [t] = rec.turns
-        assert t.turn.output is not None
-        cited = set(t.turn.output["cited_claims"])
-        assert {"dcf.value_per_share", "metric.price", "metric.roic"} <= cited
-        assert any(c.startswith("comps.") for c in cited)
+        rec = coherent_suite.debate(world, "replay")
         assert rec.proposal.report_id is not None
         with closing(world.room.connect()) as con:
             digest = get_digest(con, world.room.owner_id, rec.proposal.report_id)
         assert digest is not None
         claims = ins.claims_view(digest)
+        cited = {c for t in rec.turns for c in (t.turn.output or {}).get("cited_claims", [])}
+        assert {"dcf.value_per_share", "dcf.implied_growth", "metric.price", "metric.roic"} <= cited
         assert cited <= set(claims)
         assert all(claims[c] is not None for c in cited)
 
 
-def test_the_ledger_says_why_and_nothing_traded_on_it(tmp_path: Path) -> None:
+def test_an_approval_places_the_order_and_it_fills(tmp_path: Path) -> None:
     with suite.suite_world(_replay(tmp_path), tmp_path / "world", coherent_pair=True) as world:
         rec = coherent_suite.debate(world, "replay")
+        done = decide(world.room, rec.proposal.id, DecisionOutcome.APPROVE, reason="Agreed")
+        assert done.status is DebateStatus.DECIDED and done.order is not None
         owner = world.user_db.ensure().id
         with closing(world.user_db.connect()) as con:
             engine.advance(con, owner, world.fund_id, world.prices, world.prices.calendar[-1])
             events = ledger.events(con, owner, world.fund_id)
             assert audit(con, owner, world.fund_id, world.prices).ok
             assert ledger.verify_fund(con, owner, world.fund_id).ok
-            spent = sum(float(r[0]) for r in con.execute("SELECT cost_usd FROM llm_calls"))
-            history = ins.history(con, owner, world.fund_id, rec.proposal.cik)
-
-        [e] = [e for e in events if e.event_type is LedgerEventType.NO_ACTION]
-        assert e.payload["ticker"] == coherent_suite.COMPANY
-        assert e.payload["reason"] == "LOW_PROBABILITY" and e.payload["forced"] is False
-        assert e.payload["p_thesis"] == pytest.approx(0.48)
-        [turn] = e.payload["turns"]
-        assert turn["turn_id"] == rec.turns[0].id == e.ref_id
-        assert turn["grounded"] is True and turn["llm_call_id"]
-        assert turn["build_id"] == world.prices.build_id
-        assert e.payload["cost_usd"] == pytest.approx(spent) and spent > 0
-        traded = {e.payload.get("ticker") for e in events if e.event_type is LedgerEventType.ORDER}
-        assert traded == {world.holding}  # only the suite's own opening holding
-        assert [(h["outcome"], h["reason"]) for h in history] == [("no action", "LOW_PROBABILITY")]
+        filled = {e.payload.get("ticker") for e in events if e.event_type is LedgerEventType.FILL}
+        assert coherent_suite.COMPANY in filled
+        [d] = [e for e in events if e.event_type is LedgerEventType.DECISION]
+        assert len(d.payload["turns"]) == 4
+        assert all(t["grounded"] is True and t["llm_call_id"] for t in d.payload["turns"])

@@ -36073,7 +36073,7 @@
     "build_id": "synthetic",
     "fallback": {
       "code": "SMALL_PEER_GROUP",
-      "message": "Only 0 peers in SIC group 356 within the size band (minimum 5): compared with the whole Industrials sector in the same band (217 companies)"
+      "message": "Only 1 peer in SIC group 356 within the size band (minimum 5): compared with the whole Industrials sector in the same band (262 companies)"
     },
     "inputs": [
       {
@@ -36083,7 +36083,7 @@
         "period_end": "2026-01-01",
         "source": "metric market_cap: Unadjusted close × shares outstanding (§4.3 rules 11–12), shares adjusted for splits after the count's share basis, up to the price date: a cover-page count's own date, or for a balance-sheet or diluted count the date its filing was issued (statements already reflect a split made before they're issued). Share basis: the latest cover-page total (else balance-sheet, else diluted weighted count, DERIVED_INPUT); for an Up-C, its economic count (the sum of its cover-page classes). Multi-class companies: Σ class shares × a close per class, counts from the latest 10-K/10-Q cover: each separately listed class at its own close; an unlisted class the filing confirms has the same dividend and liquidation rights (quoted in config/share_classes.yaml `unlisted_economic`) at the close of the listed class it converts into. Voting-only classes never count. STALE_DATA if the share count is more than a year older than the latest balance sheet.",
         "unit": "usd",
-        "value": 8751281052.8
+        "value": 6035630026.8
       },
       {
         "accession": null,
@@ -36092,7 +36092,7 @@
         "period_end": "2025-09-30",
         "source": "metric pe_ttm: market_cap / net_income_ttm. Null (NEGATIVE_DENOMINATOR) if NI ≤ 0.",
         "unit": "x",
-        "value": 22.295023933911466
+        "value": 15.376550597776355
       },
       {
         "accession": null,
@@ -36104,7 +36104,7 @@
         "period_end": "2025-09-30",
         "source": "metric ev_ebit: enterprise_value / ebit_ttm (EBIT = reported operating income; for a company that files no operating-income line, income before taxes + interest expense, marked DERIVED_INPUT; never for banks, insurers or capital-markets firms). Null (NEGATIVE_DENOMINATOR) if EBIT ≤ 0.",
         "unit": "x",
-        "value": 15.155196739830101
+        "value": 10.09578563836683
       },
       {
         "accession": null,
@@ -36116,7 +36116,7 @@
         "period_end": "2025-09-30",
         "source": "metric ev_sales: enterprise_value / revenue_ttm.",
         "unit": "x",
-        "value": 3.179056306050401
+        "value": 2.117760102304218
       },
       {
         "accession": null,
@@ -36128,7 +36128,7 @@
         "period_end": "2025-09-30",
         "source": "metric p_fcf: market_cap / fcf_ttm (FCF = CFO − capex). Null (NEGATIVE_DENOMINATOR) if FCF ≤ 0.",
         "unit": "x",
-        "value": 20.607145742763763
+        "value": 14.212445796364168
       },
       {
         "accession": null,
@@ -36140,286 +36140,65 @@
         "period_end": "2025-09-30",
         "source": "metric fcf_yield: fcf_ttm / market_cap. Keeps negatives.",
         "unit": "frac",
-        "value": 0.04852685628969999
+        "value": 0.07036086640737235
       }
     ],
     "metrics": [
       {
-        "company_value": 22.295023933911466,
-        "median": 15.750892,
+        "company_value": 15.376550597776355,
+        "median": 16.366685,
         "metric_id": "pe_ttm",
         "note": null,
-        "peer_count": 168,
-        "percentile": 0.6011904761904762
+        "peer_count": 194,
+        "percentile": 0.4742268041237113
       },
       {
-        "company_value": 15.155196739830101,
-        "median": 13.918865499999999,
+        "company_value": 10.09578563836683,
+        "median": 13.849225,
         "metric_id": "ev_ebit",
         "note": {
           "code": "DERIVED_INPUT",
           "message": "uses derived input: enterprise_value"
         },
-        "peer_count": 156,
-        "percentile": 0.5769230769230769
+        "peer_count": 182,
+        "percentile": 0.3626373626373626
       },
       {
-        "company_value": 3.179056306050401,
-        "median": 1.9377019999999998,
+        "company_value": 2.117760102304218,
+        "median": 1.822737,
         "metric_id": "ev_sales",
         "note": {
           "code": "DERIVED_INPUT",
           "message": "uses derived input: enterprise_value"
         },
-        "peer_count": 212,
-        "percentile": 0.7924528301886793
+        "peer_count": 259,
+        "percentile": 0.5752895752895753
       },
       {
-        "company_value": 20.607145742763763,
-        "median": 13.019187,
+        "company_value": 14.212445796364168,
+        "median": 14.540332,
         "metric_id": "p_fcf",
         "note": {
           "code": "DERIVED_INPUT",
           "message": "uses derived input: fcf_ttm"
         },
-        "peer_count": 159,
-        "percentile": 0.6163522012578616
+        "peer_count": 189,
+        "percentile": 0.49206349206349204
       },
       {
-        "company_value": 0.04852685628969999,
-        "median": 0.042418,
+        "company_value": 0.07036086640737235,
+        "median": 0.0409555,
         "metric_id": "fcf_yield",
         "note": {
           "code": "DERIVED_INPUT",
           "message": "uses derived input: fcf_ttm"
         },
-        "peer_count": 213,
-        "percentile": 0.5446009389671361
+        "peer_count": 256,
+        "percentile": 0.63671875
       }
     ],
-    "peer_rule": "Industrials (whole sector), market cap $2.2B–$35.0B (1/4× to 4×): 217 peers",
+    "peer_rule": "Industrials (whole sector), market cap $1.5B–$24.1B (1/4× to 4×): 262 peers",
     "peers": [
-      {
-        "cik": "9000002434",
-        "display_name": "Synthetic Co 2434",
-        "excluded_from_medians": [],
-        "ticker": "SYN2434",
-        "values": {
-          "ev_ebit": 6.285178,
-          "ev_sales": 1.004279,
-          "fcf_yield": 0.259416,
-          "p_fcf": 3.854815,
-          "pe_ttm": 5.409184
-        }
-      },
-      {
-        "cik": "9000004504",
-        "display_name": "Synthetic Co 4504",
-        "excluded_from_medians": [],
-        "ticker": "SYN4504",
-        "values": {
-          "ev_ebit": 8.876541,
-          "ev_sales": 1.475352,
-          "fcf_yield": 0.356461,
-          "p_fcf": 2.805357,
-          "pe_ttm": 3.327935
-        }
-      },
-      {
-        "cik": "9000004843",
-        "display_name": "Synthetic Co 4843",
-        "excluded_from_medians": [],
-        "ticker": "SYN4843",
-        "values": {
-          "ev_ebit": 15.536864,
-          "ev_sales": 2.433041,
-          "fcf_yield": 0.028774,
-          "p_fcf": 34.753949,
-          "pe_ttm": 29.240522
-        }
-      },
-      {
-        "cik": "9000002032",
-        "display_name": "Synthetic Co 2032",
-        "excluded_from_medians": [],
-        "ticker": "SYN2032",
-        "values": {
-          "ev_ebit": 14.79016,
-          "ev_sales": 2.434167,
-          "fcf_yield": 0.065028,
-          "p_fcf": 15.378054,
-          "pe_ttm": 24.198927
-        }
-      },
-      {
-        "cik": "9000003302",
-        "display_name": "Synthetic Co 3302",
-        "excluded_from_medians": [],
-        "ticker": "SYN3302",
-        "values": {
-          "ev_ebit": 5.852841,
-          "ev_sales": null,
-          "fcf_yield": 0.331603,
-          "p_fcf": 3.015657,
-          "pe_ttm": 1.355452
-        }
-      },
-      {
-        "cik": "9000000720",
-        "display_name": "Synthetic Co 0720",
-        "excluded_from_medians": [],
-        "ticker": "SYN0720",
-        "values": {
-          "ev_ebit": 13.102426,
-          "ev_sales": 2.210755,
-          "fcf_yield": 0.056807,
-          "p_fcf": 17.603416,
-          "pe_ttm": 10.362079
-        }
-      },
-      {
-        "cik": "9000004194",
-        "display_name": "Synthetic Co 4194",
-        "excluded_from_medians": [],
-        "ticker": "SYN4194",
-        "values": {
-          "ev_ebit": null,
-          "ev_sales": 1.244745,
-          "fcf_yield": -0.06512,
-          "p_fcf": null,
-          "pe_ttm": null
-        }
-      },
-      {
-        "cik": "9000005752",
-        "display_name": "Synthetic Co 5752",
-        "excluded_from_medians": [],
-        "ticker": "SYN5752",
-        "values": {
-          "ev_ebit": null,
-          "ev_sales": 3.765975,
-          "fcf_yield": -0.060834,
-          "p_fcf": null,
-          "pe_ttm": null
-        }
-      },
-      {
-        "cik": "9000005100",
-        "display_name": "Synthetic Co 5100",
-        "excluded_from_medians": [],
-        "ticker": "SYN5100",
-        "values": {
-          "ev_ebit": 48.260168,
-          "ev_sales": 2.086408,
-          "fcf_yield": 0.019121,
-          "p_fcf": 52.298162,
-          "pe_ttm": 25.803538
-        }
-      },
-      {
-        "cik": "9000005109",
-        "display_name": "Synthetic Co 5109",
-        "excluded_from_medians": [],
-        "ticker": "SYN5109",
-        "values": {
-          "ev_ebit": 14.499912,
-          "ev_sales": 1.503421,
-          "fcf_yield": -0.018613,
-          "p_fcf": null,
-          "pe_ttm": 27.18406
-        }
-      },
-      {
-        "cik": "9000000050",
-        "display_name": "Synthetic Co 0050",
-        "excluded_from_medians": [],
-        "ticker": "SYN0050",
-        "values": {
-          "ev_ebit": 5.630127,
-          "ev_sales": null,
-          "fcf_yield": 0.179414,
-          "p_fcf": 5.573695,
-          "pe_ttm": 6.069738
-        }
-      },
-      {
-        "cik": "9000005913",
-        "display_name": "Synthetic Co 5913",
-        "excluded_from_medians": [],
-        "ticker": "SYN5913",
-        "values": {
-          "ev_ebit": 61.011464,
-          "ev_sales": 3.773344,
-          "fcf_yield": 0.011759,
-          "p_fcf": null,
-          "pe_ttm": 148.928249
-        }
-      },
-      {
-        "cik": "9000000108",
-        "display_name": "Synthetic Co 0108",
-        "excluded_from_medians": [],
-        "ticker": "SYN0108",
-        "values": {
-          "ev_ebit": 21.489052,
-          "ev_sales": 2.021392,
-          "fcf_yield": 0.025124,
-          "p_fcf": 39.802799,
-          "pe_ttm": 20.590188
-        }
-      },
-      {
-        "cik": "9000004920",
-        "display_name": "Synthetic Co 4920",
-        "excluded_from_medians": [],
-        "ticker": "SYN4920",
-        "values": {
-          "ev_ebit": 4.989512,
-          "ev_sales": 0.660153,
-          "fcf_yield": 0.082696,
-          "p_fcf": 12.092492,
-          "pe_ttm": 4.650543
-        }
-      },
-      {
-        "cik": "9000003223",
-        "display_name": "Synthetic Co 3223",
-        "excluded_from_medians": [],
-        "ticker": "SYN3223",
-        "values": {
-          "ev_ebit": null,
-          "ev_sales": 0.681123,
-          "fcf_yield": -0.441173,
-          "p_fcf": null,
-          "pe_ttm": null
-        }
-      },
-      {
-        "cik": "9000005142",
-        "display_name": "Synthetic Co 5142",
-        "excluded_from_medians": [],
-        "ticker": "SYN5142",
-        "values": {
-          "ev_ebit": 12.192576,
-          "ev_sales": 2.935687,
-          "fcf_yield": 0.054368,
-          "p_fcf": 18.393066,
-          "pe_ttm": 15.152711
-        }
-      },
-      {
-        "cik": "9000004021",
-        "display_name": "Synthetic Co 4021",
-        "excluded_from_medians": [],
-        "ticker": "SYN4021",
-        "values": {
-          "ev_ebit": 31.805817,
-          "ev_sales": 3.212459,
-          "fcf_yield": 0.019545,
-          "p_fcf": 51.162868,
-          "pe_ttm": 61.006084
-        }
-      },
       {
         "cik": "9000005981",
         "display_name": "Synthetic Co 5981",
@@ -39032,6 +38811,816 @@
           "fcf_yield": 0.63084,
           "p_fcf": 1.585188,
           "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000004891",
+        "display_name": "Synthetic Co 4891",
+        "excluded_from_medians": [],
+        "ticker": "SYN4891",
+        "values": {
+          "ev_ebit": 4.41779,
+          "ev_sales": 0.911487,
+          "fcf_yield": 0.264042,
+          "p_fcf": 3.787273,
+          "pe_ttm": 5.399968
+        }
+      },
+      {
+        "cik": "9000000859",
+        "display_name": "Synthetic Co 0859",
+        "excluded_from_medians": [],
+        "ticker": "SYN0859",
+        "values": {
+          "ev_ebit": 65.669996,
+          "ev_sales": 2.14039,
+          "fcf_yield": 0.078977,
+          "p_fcf": 12.661858,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000005480",
+        "display_name": "Synthetic Co 5480",
+        "excluded_from_medians": [],
+        "ticker": "SYN5480",
+        "values": {
+          "ev_ebit": 5.682104,
+          "ev_sales": 0.992646,
+          "fcf_yield": 0.164481,
+          "p_fcf": 6.079734,
+          "pe_ttm": 4.257786
+        }
+      },
+      {
+        "cik": "9000003411",
+        "display_name": "Synthetic Co 3411",
+        "excluded_from_medians": [],
+        "ticker": "SYN3411",
+        "values": {
+          "ev_ebit": 20.660283,
+          "ev_sales": 3.068328,
+          "fcf_yield": 0.029937,
+          "p_fcf": 33.403076,
+          "pe_ttm": 18.270591
+        }
+      },
+      {
+        "cik": "9000005171",
+        "display_name": "Synthetic Co 5171",
+        "excluded_from_medians": [],
+        "ticker": "SYN5171",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 0.960116,
+          "fcf_yield": 0.032855,
+          "p_fcf": 30.436928,
+          "pe_ttm": 49.588262
+        }
+      },
+      {
+        "cik": "9000001246",
+        "display_name": "Synthetic Co 1246",
+        "excluded_from_medians": [],
+        "ticker": "SYN1246",
+        "values": {
+          "ev_ebit": 13.813388,
+          "ev_sales": 1.675513,
+          "fcf_yield": 0.068774,
+          "p_fcf": 14.540332,
+          "pe_ttm": 39.190968
+        }
+      },
+      {
+        "cik": "9000005341",
+        "display_name": "Synthetic Co 5341",
+        "excluded_from_medians": [],
+        "ticker": "SYN5341",
+        "values": {
+          "ev_ebit": 11.669311,
+          "ev_sales": 1.376754,
+          "fcf_yield": 0.011774,
+          "p_fcf": 84.92941,
+          "pe_ttm": 6.629335
+        }
+      },
+      {
+        "cik": "9000005167",
+        "display_name": "Synthetic Co 5167",
+        "excluded_from_medians": [],
+        "ticker": "SYN5167",
+        "values": {
+          "ev_ebit": 6.204099,
+          "ev_sales": 0.670277,
+          "fcf_yield": 0.145267,
+          "p_fcf": null,
+          "pe_ttm": 192.110209
+        }
+      },
+      {
+        "cik": "9000004424",
+        "display_name": "Synthetic Co 4424",
+        "excluded_from_medians": [],
+        "ticker": "SYN4424",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 3.089724,
+          "fcf_yield": 0.010346,
+          "p_fcf": 96.651339,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000005606",
+        "display_name": "Synthetic Co 5606",
+        "excluded_from_medians": [],
+        "ticker": "SYN5606",
+        "values": {
+          "ev_ebit": 46.186748,
+          "ev_sales": 3.694053,
+          "fcf_yield": 0.004204,
+          "p_fcf": 237.872518,
+          "pe_ttm": 36.632295
+        }
+      },
+      {
+        "cik": "9000001898",
+        "display_name": "Synthetic Co 1898",
+        "excluded_from_medians": [],
+        "ticker": "SYN1898",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.731139,
+          "fcf_yield": -0.112901,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000001173",
+        "display_name": "Synthetic Co 1173",
+        "excluded_from_medians": [],
+        "ticker": "SYN1173",
+        "values": {
+          "ev_ebit": 10.904847,
+          "ev_sales": 2.925607,
+          "fcf_yield": 0.046408,
+          "p_fcf": 21.547914,
+          "pe_ttm": 10.104479
+        }
+      },
+      {
+        "cik": "9000003901",
+        "display_name": "Synthetic Co 3901",
+        "excluded_from_medians": [],
+        "ticker": "SYN3901",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 3.842836,
+          "fcf_yield": 0.003589,
+          "p_fcf": 278.649297,
+          "pe_ttm": 479.706807
+        }
+      },
+      {
+        "cik": "9000001490",
+        "display_name": "Synthetic Co 1490",
+        "excluded_from_medians": [],
+        "ticker": "SYN1490",
+        "values": {
+          "ev_ebit": 40.989995,
+          "ev_sales": 3.56823,
+          "fcf_yield": 0.035609,
+          "p_fcf": 28.082951,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000001413",
+        "display_name": "Synthetic Co 1413",
+        "excluded_from_medians": [],
+        "ticker": "SYN1413",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.814589,
+          "fcf_yield": -0.027736,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000003227",
+        "display_name": "Synthetic Co 3227",
+        "excluded_from_medians": [],
+        "ticker": "SYN3227",
+        "values": {
+          "ev_ebit": 9.307299,
+          "ev_sales": 0.88653,
+          "fcf_yield": 0.063555,
+          "p_fcf": 15.734508,
+          "pe_ttm": 15.712546
+        }
+      },
+      {
+        "cik": "9000003193",
+        "display_name": "Synthetic Co 3193",
+        "excluded_from_medians": [],
+        "ticker": "SYN3193",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 0.502731,
+          "fcf_yield": -0.213834,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000005071",
+        "display_name": "Synthetic Co 5071",
+        "excluded_from_medians": [],
+        "ticker": "SYN5071",
+        "values": {
+          "ev_ebit": 5.157469,
+          "ev_sales": 1.37239,
+          "fcf_yield": 0.264867,
+          "p_fcf": null,
+          "pe_ttm": 5.794904
+        }
+      },
+      {
+        "cik": "9000002487",
+        "display_name": "Synthetic Co 2487",
+        "excluded_from_medians": [],
+        "ticker": "SYN2487",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.650644,
+          "fcf_yield": -0.076184,
+          "p_fcf": null,
+          "pe_ttm": 33.475316
+        }
+      },
+      {
+        "cik": "9000004417",
+        "display_name": "Synthetic Co 4417",
+        "excluded_from_medians": [],
+        "ticker": "SYN4417",
+        "values": {
+          "ev_ebit": 69.731994,
+          "ev_sales": 1.917746,
+          "fcf_yield": -0.007293,
+          "p_fcf": null,
+          "pe_ttm": 27.164693
+        }
+      },
+      {
+        "cik": "9000000988",
+        "display_name": "Synthetic Co 0988",
+        "excluded_from_medians": [],
+        "ticker": "SYN0988",
+        "values": {
+          "ev_ebit": 87.38966,
+          "ev_sales": 2.592115,
+          "fcf_yield": 0.047474,
+          "p_fcf": 21.06403,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000003952",
+        "display_name": "Synthetic Co 3952",
+        "excluded_from_medians": [],
+        "ticker": "SYN3952",
+        "values": {
+          "ev_ebit": 2.367562,
+          "ev_sales": 0.761382,
+          "fcf_yield": 0.304076,
+          "p_fcf": 3.288657,
+          "pe_ttm": 2.593458
+        }
+      },
+      {
+        "cik": "9000004693",
+        "display_name": "Synthetic Co 4693",
+        "excluded_from_medians": [],
+        "ticker": "SYN4693",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.399008,
+          "fcf_yield": -0.160504,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000001245",
+        "display_name": "Synthetic Co 1245",
+        "excluded_from_medians": [],
+        "ticker": "SYN1245",
+        "values": {
+          "ev_ebit": 28.20511,
+          "ev_sales": 1.539723,
+          "fcf_yield": 0.007894,
+          "p_fcf": 126.684429,
+          "pe_ttm": 41.435503
+        }
+      },
+      {
+        "cik": "9000004898",
+        "display_name": "Synthetic Co 4898",
+        "excluded_from_medians": [],
+        "ticker": "SYN4898",
+        "values": {
+          "ev_ebit": 4.506478,
+          "ev_sales": 1.387785,
+          "fcf_yield": 0.277819,
+          "p_fcf": 3.599461,
+          "pe_ttm": 2.955037
+        }
+      },
+      {
+        "cik": "9000002982",
+        "display_name": "Synthetic Co 2982",
+        "excluded_from_medians": [],
+        "ticker": "SYN2982",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 2.86887,
+          "fcf_yield": -0.062045,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000004160",
+        "display_name": "Synthetic Co 4160",
+        "excluded_from_medians": [],
+        "ticker": "SYN4160",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 0.507667,
+          "fcf_yield": 0.082322,
+          "p_fcf": 12.147419,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000004206",
+        "display_name": "Synthetic Co 4206",
+        "excluded_from_medians": [],
+        "ticker": "SYN4206",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.744641,
+          "fcf_yield": -0.035592,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000000694",
+        "display_name": "Synthetic Co 0694",
+        "excluded_from_medians": [],
+        "ticker": "SYN0694",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.755635,
+          "fcf_yield": 0.058254,
+          "p_fcf": 17.16607,
+          "pe_ttm": 20.782707
+        }
+      },
+      {
+        "cik": "9000001532",
+        "display_name": "Synthetic Co 1532",
+        "excluded_from_medians": [],
+        "ticker": "SYN1532",
+        "values": {
+          "ev_ebit": 20.032965,
+          "ev_sales": 1.584059,
+          "fcf_yield": 0.034691,
+          "p_fcf": 28.825755,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000002344",
+        "display_name": "Synthetic Co 2344",
+        "excluded_from_medians": [],
+        "ticker": "SYN2344",
+        "values": {
+          "ev_ebit": 26.518798,
+          "ev_sales": 2.265838,
+          "fcf_yield": 0.001183,
+          "p_fcf": 845.601757,
+          "pe_ttm": 22.136245
+        }
+      },
+      {
+        "cik": "9000002525",
+        "display_name": "Synthetic Co 2525",
+        "excluded_from_medians": [],
+        "ticker": "SYN2525",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 2.812416,
+          "fcf_yield": -0.074677,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000001303",
+        "display_name": "Synthetic Co 1303",
+        "excluded_from_medians": [
+          "fcf_yield"
+        ],
+        "ticker": "SYN1303",
+        "values": {
+          "ev_ebit": 1.607695,
+          "ev_sales": 0.588472,
+          "fcf_yield": 5.807778,
+          "p_fcf": 0.172183,
+          "pe_ttm": 0.179126
+        }
+      },
+      {
+        "cik": "9000005456",
+        "display_name": "Synthetic Co 5456",
+        "excluded_from_medians": [],
+        "ticker": "SYN5456",
+        "values": {
+          "ev_ebit": 8.905002,
+          "ev_sales": 1.575708,
+          "fcf_yield": 0.08641,
+          "p_fcf": 11.572671,
+          "pe_ttm": 10.699956
+        }
+      },
+      {
+        "cik": "9000005966",
+        "display_name": "Synthetic Co 5966",
+        "excluded_from_medians": [],
+        "ticker": "SYN5966",
+        "values": {
+          "ev_ebit": 23.750239,
+          "ev_sales": 1.158128,
+          "fcf_yield": 0.086251,
+          "p_fcf": 11.594068,
+          "pe_ttm": 53.251786
+        }
+      },
+      {
+        "cik": "9000005756",
+        "display_name": "Synthetic Co 5756",
+        "excluded_from_medians": [],
+        "ticker": "SYN5756",
+        "values": {
+          "ev_ebit": 19.75483,
+          "ev_sales": 2.974708,
+          "fcf_yield": 0.049871,
+          "p_fcf": 20.051719,
+          "pe_ttm": 16.889343
+        }
+      },
+      {
+        "cik": "9000000803",
+        "display_name": "Synthetic Co 0803",
+        "excluded_from_medians": [],
+        "ticker": "SYN0803",
+        "values": {
+          "ev_ebit": 22.785899,
+          "ev_sales": 2.952659,
+          "fcf_yield": 0.066907,
+          "p_fcf": 14.946085,
+          "pe_ttm": 21.026921
+        }
+      },
+      {
+        "cik": "9000002644",
+        "display_name": "Synthetic Co 2644",
+        "excluded_from_medians": [],
+        "ticker": "SYN2644",
+        "values": {
+          "ev_ebit": 38.513319,
+          "ev_sales": 1.913424,
+          "fcf_yield": 0.056987,
+          "p_fcf": 17.547764,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000002651",
+        "display_name": "Synthetic Co 2651",
+        "excluded_from_medians": [],
+        "ticker": "SYN2651",
+        "values": {
+          "ev_ebit": 8.575036,
+          "ev_sales": 2.314332,
+          "fcf_yield": 0.136617,
+          "p_fcf": 7.319749,
+          "pe_ttm": 5.906242
+        }
+      },
+      {
+        "cik": "9000000774",
+        "display_name": "Synthetic Co 0774",
+        "excluded_from_medians": [],
+        "ticker": "SYN0774",
+        "values": {
+          "ev_ebit": 3.532683,
+          "ev_sales": 0.504279,
+          "fcf_yield": null,
+          "p_fcf": 6.089292,
+          "pe_ttm": 1.474279
+        }
+      },
+      {
+        "cik": "9000003111",
+        "display_name": "Synthetic Co 3111",
+        "excluded_from_medians": [],
+        "ticker": "SYN3111",
+        "values": {
+          "ev_ebit": 160.604947,
+          "ev_sales": 4.472872,
+          "fcf_yield": 0.028039,
+          "p_fcf": 35.66498,
+          "pe_ttm": 192.58499
+        }
+      },
+      {
+        "cik": "9000004383",
+        "display_name": "Synthetic Co 4383",
+        "excluded_from_medians": [],
+        "ticker": "SYN4383",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.211939,
+          "fcf_yield": -0.231272,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000001276",
+        "display_name": "Synthetic Co 1276",
+        "excluded_from_medians": [],
+        "ticker": "SYN1276",
+        "values": {
+          "ev_ebit": 8.214386,
+          "ev_sales": 1.575062,
+          "fcf_yield": 0.038731,
+          "p_fcf": 25.819401,
+          "pe_ttm": 16.215518
+        }
+      },
+      {
+        "cik": "9000000294",
+        "display_name": "Synthetic Co 0294",
+        "excluded_from_medians": [],
+        "ticker": "SYN0294",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.341761,
+          "fcf_yield": -0.062519,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000002092",
+        "display_name": "Synthetic Co 2092",
+        "excluded_from_medians": [],
+        "ticker": "SYN2092",
+        "values": {
+          "ev_ebit": 31.375751,
+          "ev_sales": 4.344398,
+          "fcf_yield": 0.021872,
+          "p_fcf": 45.720428,
+          "pe_ttm": 32.328923
+        }
+      },
+      {
+        "cik": "9000005111",
+        "display_name": "Synthetic Co 5111",
+        "excluded_from_medians": [],
+        "ticker": "SYN5111",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.131806,
+          "fcf_yield": -0.010416,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000002863",
+        "display_name": "Synthetic Co 2863",
+        "excluded_from_medians": [],
+        "ticker": "SYN2863",
+        "values": {
+          "ev_ebit": 21.466259,
+          "ev_sales": 2.476098,
+          "fcf_yield": 0.045501,
+          "p_fcf": 21.97771,
+          "pe_ttm": 32.159878
+        }
+      },
+      {
+        "cik": "9000005501",
+        "display_name": "Synthetic Co 5501",
+        "excluded_from_medians": [],
+        "ticker": "SYN5501",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 2.617406,
+          "fcf_yield": -0.026234,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000001969",
+        "display_name": "Synthetic Co 1969",
+        "excluded_from_medians": [],
+        "ticker": "SYN1969",
+        "values": {
+          "ev_ebit": 7.500212,
+          "ev_sales": 1.816383,
+          "fcf_yield": 0.064906,
+          "p_fcf": 15.406958,
+          "pe_ttm": 11.070192
+        }
+      },
+      {
+        "cik": "9000004084",
+        "display_name": "Synthetic Co 4084",
+        "excluded_from_medians": [],
+        "ticker": "SYN4084",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 2.752893,
+          "fcf_yield": -0.029366,
+          "p_fcf": null,
+          "pe_ttm": 35.106682
+        }
+      },
+      {
+        "cik": "9000004386",
+        "display_name": "Synthetic Co 4386",
+        "excluded_from_medians": [],
+        "ticker": "SYN4386",
+        "values": {
+          "ev_ebit": 11.041741,
+          "ev_sales": 1.275804,
+          "fcf_yield": 0.116965,
+          "p_fcf": 8.549588,
+          "pe_ttm": 15.36251
+        }
+      },
+      {
+        "cik": "9000002416",
+        "display_name": "Synthetic Co 2416",
+        "excluded_from_medians": [],
+        "ticker": "SYN2416",
+        "values": {
+          "ev_ebit": 30.658972,
+          "ev_sales": 1.487325,
+          "fcf_yield": 0.036447,
+          "p_fcf": 27.437014,
+          "pe_ttm": 18.933088
+        }
+      },
+      {
+        "cik": "9000005095",
+        "display_name": "Synthetic Co 5095",
+        "excluded_from_medians": [],
+        "ticker": "SYN5095",
+        "values": {
+          "ev_ebit": 25.091565,
+          "ev_sales": 1.839977,
+          "fcf_yield": 0.01586,
+          "p_fcf": 63.051215,
+          "pe_ttm": 66.80985
+        }
+      },
+      {
+        "cik": "9000005392",
+        "display_name": "Synthetic Co 5392",
+        "excluded_from_medians": [],
+        "ticker": "SYN5392",
+        "values": {
+          "ev_ebit": 6.812551,
+          "ev_sales": 1.12008,
+          "fcf_yield": 0.120926,
+          "p_fcf": 8.269541,
+          "pe_ttm": 8.634493
+        }
+      },
+      {
+        "cik": "9000001368",
+        "display_name": "Synthetic Co 1368",
+        "excluded_from_medians": [],
+        "ticker": "SYN1368",
+        "values": {
+          "ev_ebit": 13.073434,
+          "ev_sales": 3.366775,
+          "fcf_yield": 0.095302,
+          "p_fcf": 10.492934,
+          "pe_ttm": 14.824404
+        }
+      },
+      {
+        "cik": "9000003905",
+        "display_name": "Synthetic Co 3905",
+        "excluded_from_medians": [],
+        "ticker": "SYN3905",
+        "values": {
+          "ev_ebit": 7.412188,
+          "ev_sales": 1.012412,
+          "fcf_yield": 0.098886,
+          "p_fcf": 10.112676,
+          "pe_ttm": 11.961233
+        }
+      },
+      {
+        "cik": "9000004101",
+        "display_name": "Synthetic Co 4101",
+        "excluded_from_medians": [],
+        "ticker": "SYN4101",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.694486,
+          "fcf_yield": -0.07993,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000003309",
+        "display_name": "Synthetic Co 3309",
+        "excluded_from_medians": [],
+        "ticker": "SYN3309",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 3.217098,
+          "fcf_yield": -0.019981,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000003876",
+        "display_name": "Synthetic Co 3876",
+        "excluded_from_medians": [],
+        "ticker": "SYN3876",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 0.708857,
+          "fcf_yield": -0.408878,
+          "p_fcf": null,
+          "pe_ttm": null
+        }
+      },
+      {
+        "cik": "9000005162",
+        "display_name": "Synthetic Co 5162",
+        "excluded_from_medians": [
+          "pe_ttm"
+        ],
+        "ticker": "SYN5162",
+        "values": {
+          "ev_ebit": null,
+          "ev_sales": 1.894839,
+          "fcf_yield": -0.021871,
+          "p_fcf": null,
+          "pe_ttm": 17942.070077
+        }
+      },
+      {
+        "cik": "9000003174",
+        "display_name": "Synthetic Co 3174",
+        "excluded_from_medians": [],
+        "ticker": "SYN3174",
+        "values": {
+          "ev_ebit": 12.385744,
+          "ev_sales": 1.379777,
+          "fcf_yield": 0.078692,
+          "p_fcf": 12.707846,
+          "pe_ttm": 18.067866
+        }
+      },
+      {
+        "cik": "9000003742",
+        "display_name": "Synthetic Co 3742",
+        "excluded_from_medians": [],
+        "ticker": "SYN3742",
+        "values": {
+          "ev_ebit": 24.778752,
+          "ev_sales": 4.411305,
+          "fcf_yield": 0.002786,
+          "p_fcf": 358.914161,
+          "pe_ttm": 27.086721
         }
       }
     ],

@@ -106,7 +106,7 @@ QUALITY = Profile(
     gross_margin=0.44, gross_margin_drift=0.004, operating_margin=0.21,
     operating_margin_drift=0.005, rnd=0.05, dna=0.04, sbc=0.025, capex=0.045, tax_rate=0.21,
     dso=48, dio=70, dpo=42, accrued=0.08, cash0=0.15, debt=0.35, interest_rate=0.045, dps0=0.10,
-    dps_growth=0.08, buyback=0.30, issuance=0.002, shares0=2.1e8, share_drift=-0.012, pe=22.0,
+    dps_growth=0.08, buyback=0.30, issuance=0.002, shares0=2.1e8, share_drift=-0.012, pe=15.0,
     return_12m=0.16, volatility=0.24, adv_to_cap=0.004,
 )  # fmt: skip
 WEAK_TWIN = Profile(

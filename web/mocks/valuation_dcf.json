@@ -1552,11 +1552,11 @@
         "period_end": "2026-01-01",
         "source": "close of SYNQ (tier 2: market data)",
         "unit": "usd",
-        "value": 45.76
+        "value": 31.56
       }
     ],
     "result": {
-      "implied_growth": 0.05243782227782582,
+      "implied_growth": -0.0015977615519839202,
       "note": null,
       "terminal_share": 0.569907156678085,
       "value_per_share": 44.98300680504178

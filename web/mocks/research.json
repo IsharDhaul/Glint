@@ -26046,7 +26046,7 @@
           "source_id": "metric price",
           "source_kind": "price",
           "unit": "usd",
-          "value": 45.76
+          "value": 31.56
         },
         {
           "accession": "9100000001-25-000031",
@@ -26059,7 +26059,7 @@
           "source_id": "metric market_cap",
           "source_kind": "metric",
           "unit": "usd",
-          "value": 8751281052.8
+          "value": 6035630026.8
         },
         {
           "accession": "9100000001-25-000031",
@@ -26072,7 +26072,7 @@
           "source_id": "metric enterprise_value",
           "source_kind": "metric",
           "unit": "usd",
-          "value": 8134588146.799999
+          "value": 5418937120.8
         },
         {
           "accession": "9100000001-25-000031",
@@ -26319,7 +26319,7 @@
           "source_id": "metric pe_ttm",
           "source_kind": "metric",
           "unit": "x",
-          "value": 22.295023933911466
+          "value": 15.376550597776355
         },
         {
           "accession": "9100000001-25-000031",
@@ -26332,7 +26332,7 @@
           "source_id": "metric ev_ebit",
           "source_kind": "metric",
           "unit": "x",
-          "value": 15.155196739830101
+          "value": 10.09578563836683
         },
         {
           "accession": "9100000001-25-000031",
@@ -26345,7 +26345,7 @@
           "source_id": "metric ev_sales",
           "source_kind": "metric",
           "unit": "x",
-          "value": 3.179056306050401
+          "value": 2.117760102304218
         },
         {
           "accession": "9100000001-25-000031",
@@ -26358,7 +26358,7 @@
           "source_id": "metric p_fcf",
           "source_kind": "metric",
           "unit": "x",
-          "value": 20.607145742763763
+          "value": 14.212445796364168
         },
         {
           "accession": "9100000001-25-000031",
@@ -26371,7 +26371,7 @@
           "source_id": "metric fcf_yield",
           "source_kind": "metric",
           "unit": "frac",
-          "value": 0.04852685628969999
+          "value": 0.07036086640737235
         },
         {
           "accession": "9100000001-25-000031",
@@ -26384,7 +26384,7 @@
           "source_id": "metric dividend_yield",
           "source_kind": "metric",
           "unit": "frac",
-          "value": 0.014791415361821119
+          "value": 0.021446614922589806
         },
         {
           "accession": "9100000001-25-000031",
@@ -26397,7 +26397,7 @@
           "source_id": "metric buyback_yield",
           "source_kind": "metric",
           "unit": "frac",
-          "value": 0.012871133074164135
+          "value": 0.018662327296379934
         },
         {
           "accession": null,
@@ -26410,7 +26410,7 @@
           "source_id": "metric return_12m",
           "source_kind": "price",
           "unit": "frac",
-          "value": 0.15760182140146717
+          "value": 0.15731573157315726
         },
         {
           "accession": null,
@@ -26423,7 +26423,7 @@
           "source_id": "metric pct_from_52w_high",
           "source_kind": "price",
           "unit": "frac",
-          "value": -0.03009749894022895
+          "value": -0.030116779348494216
         },
         {
           "accession": null,
@@ -26436,7 +26436,7 @@
           "source_id": "metric volatility_1y",
           "source_kind": "price",
           "unit": "frac",
-          "value": 0.24394035861049496
+          "value": 0.24398289496188738
         },
         {
           "accession": "9100000001-21-000012",
@@ -26839,7 +26839,7 @@
           "source_id": "comps pe_ttm company",
           "source_kind": "valuation",
           "unit": "x",
-          "value": 22.295023933911466
+          "value": 15.376550597776355
         },
         {
           "accession": null,
@@ -26852,7 +26852,7 @@
           "source_id": "comps pe_ttm median",
           "source_kind": "valuation",
           "unit": "x",
-          "value": 15.750892
+          "value": 16.366685
         },
         {
           "accession": null,
@@ -26865,7 +26865,7 @@
           "source_id": "comps pe_ttm percentile",
           "source_kind": "valuation",
           "unit": "frac",
-          "value": 0.6011904761904762
+          "value": 0.4742268041237113
         },
         {
           "accession": null,
@@ -26878,7 +26878,7 @@
           "source_id": "comps ev_ebit company",
           "source_kind": "valuation",
           "unit": "x",
-          "value": 15.155196739830101
+          "value": 10.09578563836683
         },
         {
           "accession": null,
@@ -26891,7 +26891,7 @@
           "source_id": "comps ev_ebit median",
           "source_kind": "valuation",
           "unit": "x",
-          "value": 13.918865499999999
+          "value": 13.849225
         },
         {
           "accession": null,
@@ -26904,7 +26904,7 @@
           "source_id": "comps ev_ebit percentile",
           "source_kind": "valuation",
           "unit": "frac",
-          "value": 0.5769230769230769
+          "value": 0.3626373626373626
         },
         {
           "accession": null,
@@ -26917,7 +26917,7 @@
           "source_id": "comps ev_sales company",
           "source_kind": "valuation",
           "unit": "x",
-          "value": 3.179056306050401
+          "value": 2.117760102304218
         },
         {
           "accession": null,
@@ -26930,7 +26930,7 @@
           "source_id": "comps ev_sales median",
           "source_kind": "valuation",
           "unit": "x",
-          "value": 1.9377019999999998
+          "value": 1.822737
         },
         {
           "accession": null,
@@ -26943,7 +26943,7 @@
           "source_id": "comps ev_sales percentile",
           "source_kind": "valuation",
           "unit": "frac",
-          "value": 0.7924528301886793
+          "value": 0.5752895752895753
         },
         {
           "accession": null,
@@ -26956,7 +26956,7 @@
           "source_id": "comps p_fcf company",
           "source_kind": "valuation",
           "unit": "x",
-          "value": 20.607145742763763
+          "value": 14.212445796364168
         },
         {
           "accession": null,
@@ -26969,7 +26969,7 @@
           "source_id": "comps p_fcf median",
           "source_kind": "valuation",
           "unit": "x",
-          "value": 13.019187
+          "value": 14.540332
         },
         {
           "accession": null,
@@ -26982,7 +26982,7 @@
           "source_id": "comps p_fcf percentile",
           "source_kind": "valuation",
           "unit": "frac",
-          "value": 0.6163522012578616
+          "value": 0.49206349206349204
         },
         {
           "accession": null,
@@ -26995,7 +26995,7 @@
           "source_id": "comps fcf_yield company",
           "source_kind": "valuation",
           "unit": "frac",
-          "value": 0.04852685628969999
+          "value": 0.07036086640737235
         },
         {
           "accession": null,
@@ -27008,7 +27008,7 @@
           "source_id": "comps fcf_yield median",
           "source_kind": "valuation",
           "unit": "frac",
-          "value": 0.042418
+          "value": 0.0409555
         },
         {
           "accession": null,
@@ -27021,7 +27021,7 @@
           "source_id": "comps fcf_yield percentile",
           "source_kind": "valuation",
           "unit": "frac",
-          "value": 0.5446009389671361
+          "value": 0.63671875
         },
         {
           "accession": null,
@@ -27112,7 +27112,7 @@
           "source_id": "reverse dcf result",
           "source_kind": "valuation",
           "unit": "frac",
-          "value": 0.05243782227782582
+          "value": -0.0015977615519839202
         },
         {
           "accession": "9100000001-25-000031",
@@ -27164,7 +27164,7 @@
           "source_id": "close of SYNQ (tier 2: market data)",
           "source_kind": "valuation",
           "unit": "usd",
-          "value": 45.76
+          "value": 31.56
         },
         {
           "accession": "9100000001-25-000031",

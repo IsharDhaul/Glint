@@ -17,11 +17,12 @@ recordings still replay.
 the PM. The threshold is in no request, so the same recordings replay under the configured
 threshold too (`debate`, the default).
 
-**Recorded 2026-12-12: the analyst's own no action** (LOW_PROBABILITY, `p_thesis` 0.48; one call,
-$0.0615). SYNQ is priced at 22 times its earnings, which puts it at its DCF value ($45.76 against
-$44.98), so the analyst saw a quality business with no edge to trade on. It reasoned from the DCF,
-the comps, ROIC and growth, every one valued: unlike the agent-room suite's companies, it didn't
-stop for missing or conflicting figures. `tests/agents/test_coherent_replay.py` replays it.
+**Recorded 2026-12-12: a whole debate** (4 calls, $0.2542). At $31.56 SYNQ trades below its DCF
+value ($44.98), at a price that implies −0.2% growth against 9.1% revenue growth. The analyst
+proposed a buy (`p_thesis` 0.55), the risk manager accepted 4.0% at most, the analyst revised to
+it and the PM approved it: "Your decision" under either threshold. A first recording, with SYNQ
+at 22 times earnings (at its DCF value), ended at the analyst's own no action (0.48), so the
+profile's P/E became 15. `tests/agents/test_coherent_replay.py` replays it.
 
 Nothing here is real data: SYNQ is labelled synthetic wherever it appears (principle 13), and the
 model's words are a model's. **Where rows go:** as `glint.agents.suite`, a throwaway database,

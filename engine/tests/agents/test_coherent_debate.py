@@ -1,7 +1,7 @@
 """A whole debate on the coherent synthetic company (SYNQ, `fixtures/coherent.py`), on planted
 answers: its digest has every figure a thesis rests on, so the room runs from proposal to a paper
 fill on synthetic data. No model is called. The recorded live debate on it
-(`glint.agents.coherent_suite`, `test_coherent_replay.py`) ended at the analyst's no action."""
+(`glint.agents.coherent_suite`, `test_coherent_replay.py`) reaches the PM as well."""
 
 from contextlib import closing
 from pathlib import Path
