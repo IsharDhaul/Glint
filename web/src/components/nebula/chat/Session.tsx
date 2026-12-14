@@ -4,7 +4,7 @@ import { useQueries } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { EXAMPLES, FILING_START, SharedBar, useArrivalLanding } from "@/components/home/AskBar";
+import { FILING_START, SharedBar, useArrivalLanding } from "@/components/home/AskBar";
 import { useSky } from "@/components/sky/SkyProvider";
 import { SkyPart } from "@/components/sky/SkyPage";
 import { Button } from "@/components/ui/Button";
@@ -21,11 +21,19 @@ import { type Conversation, type Item, modelLabel, printed, replies, working, wo
 import { costLine, replyCosts } from "@/lib/nebula/cost";
 import { useFreePath } from "@/lib/nebula/free";
 import { useLiveChat } from "@/lib/nebula/live";
-import { useDraftText } from "@/lib/nebula/draft";
+import { keepDraft, useDraftText } from "@/lib/nebula/draft";
 import { useNebulaChoice } from "@/lib/nebula/useChoice";
 import { chatIdFrom, COMPOSER_ID, type Go } from "./NebulaShell";
+import { NebulaMark } from "./NebulaMark";
+import { Overview } from "./Overview";
 import { NebulaPickers } from "./Pickers";
 import { ReplyView, useOpenRows } from "./Thread";
+
+/** The composer's words before anything is typed, as Claude's are (WT-75). */
+export const PLACEHOLDER = "How can I help you today?";
+
+/** The page's column: the thread and the composer share it (672 px inside, the width Home's bar has). */
+const COLUMN = "mx-auto w-full max-w-180 px-4 sm:px-6";
 
 /** How many of the newest chats are read for this month's average reply cost (GETs; nothing spends). */
 export const COST_CHATS_READ = 8;
@@ -64,7 +72,9 @@ function UnderBar({ text, open, sendError, busy }: { text: string; open: Convers
   // the line under the bar never grows by a line when a reply starts or shrinks when it ends.
   if (sendError) parts.push(<span key="err" className="block text-neg">{sendError}</span>);
   else if (busy) parts.push(<span key="busy" className="block">Nebula is still answering. Write your next message now; Send opens again when the answer is in.</span>);
-  else if (line) parts.push(<span key="cost" data-cost-line={line.kind} className="block">{line.text}</span>);
+  // The cost is said once there are words to send (WT-75: an empty box says nothing), and always
+  // when no reply can be sent at all (no key, the budget spent).
+  else if (line && (text.trim() || line.kind === "no_key" || line.kind === "budget")) parts.push(<span key="cost" data-cost-line={line.kind} className="block">{line.text}</span>);
   else if (!line && options.isError) parts.push(<span key="cost" className="block">Nebula’s options didn’t load, so the cost of a reply can’t be said yet.</span>);
   if (free)
     parts.push(
@@ -106,8 +116,9 @@ function useSkyWork(conv: Conversation | undefined, bar: React.RefObject<HTMLFor
 }
 
 /**
- * The session (WT-72 steps 3 to 9): a new chat is a greeting, the composer in the middle and the
- * four examples; a chat is its thread, steps as they arrive and then the checked answer, with the
+ * The session (WT-72 steps 3 to 9; the new chat is WT-75's): a new chat is three cards across the
+ * top (the stock last viewed, the fund, the fund's latest call), then Nebula's mark and "Let's
+ * invest" with the composer under it, and nothing else, as Claude's new chat is; a chat is its thread, steps as they arrive and then the checked answer, with the
  * composer at its foot. On the first send the chat is made, the URL becomes /nebula/<id> without
  * remounting anything, and the composer glides to the foot (`slow`, `standard`).
  */
@@ -211,12 +222,13 @@ export function ChatSession({ id, go }: { id: string | null; go: Go }) {
           requestAnimationFrame(() => el.setSelectionRange(FILING_START.length, FILING_START.length));
         }
       }}
-      examples={EXAMPLES}
+      placeholder={PLACEHOLDER}
+      afterCommit={keepDraft}
       sendDisabled={busy}
       status={<UnderBar text={text} open={conv} sendError={sendError} busy={busy && !sending} />}
       inputRef={input}
       barRef={bar}
-      pickers={<NebulaPickers />}
+      below={<NebulaPickers />}
     />
   );
 
@@ -231,10 +243,14 @@ export function ChatSession({ id, go }: { id: string | null; go: Go }) {
   let body: ReactNode;
   if (empty) {
     body = (
-      <div data-arrival-part="greeting" className="flex flex-1 flex-col justify-end pb-6">
-        {header}
-        <h1 className="mt-4 font-display text-headline font-semibold text-ink">Ask Nebula</h1>
-        <p className="mt-2 max-w-prose text-lead text-ink-soft">It reads this build’s filings and figures and answers with its sources. Each reply says its model, effort and cost.</p>
+      <div className="flex flex-1 flex-col pt-2">
+        {header && <div className="mb-3">{header}</div>}
+        <Overview />
+        <div className="min-h-12 flex-1" />
+        <h1 data-arrival-part="greeting" className="flex items-center justify-center gap-3.5 pb-6 font-wordmark text-greeting font-medium text-ink">
+          <NebulaMark size={48} working={sending} />
+          Let’s invest
+        </h1>
       </div>
     );
   } else if (missing) {
@@ -304,7 +320,7 @@ export function ChatSession({ id, go }: { id: string | null; go: Go }) {
       <div className={`flex flex-1 flex-col ${empty ? "" : "min-[1100px]:overflow-y-auto"}`}>
         {/* Switching chats crossfades the thread alone (MOTION.md §8; the page doesn't, inside one shell). */}
         <SkyPart part={id}>
-          <div className="mx-auto flex w-full max-w-190 flex-1 flex-col px-4 sm:px-6">{body}</div>
+          <div className={`${COLUMN} flex flex-1 flex-col`}>{body}</div>
         </SkyPart>
       </div>
       <motion.div
@@ -317,32 +333,13 @@ export function ChatSession({ id, go }: { id: string | null; go: Go }) {
         style={{ viewTransitionName: glide ? "none" : "nebula-composer" }}
         className={`z-10 shrink-0 ${empty ? "" : "sticky bottom-tabbar bg-gradient-to-t from-ground via-ground/90 to-transparent pt-3"}`}
       >
-        <div className="mx-auto w-full max-w-190 px-4 sm:px-6">
+        <div className={COLUMN}>
           {/* Home's bar glides here on arrival (WT-73). */}
           <SharedBar named>{composer}</SharedBar>
         </div>
       </motion.div>
-      {empty && (
-        <div className="flex-1 pt-1 pb-10">
-          <ul aria-label="Examples" className="mx-auto flex max-w-190 flex-wrap justify-center gap-2.5 px-4 sm:px-6">
-            {EXAMPLES.map((ex) => (
-              <li key={ex}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    // A chip fills the composer; it never sends (CHAT.md C5).
-                    setText(ex);
-                    input.current?.focus();
-                  }}
-                  className="inline-flex h-9.5 items-center rounded-full bg-ground/55 px-3.75 text-label text-ink-soft ring-1 ring-line transition-colors duration-(--dur-fast) hover:text-ink hover:ring-line-strong focus-visible:text-ink"
-                >
-                  {ex}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {/* Under the composer, room that keeps it a little above the middle, as Claude's sits. */}
+      {empty && <div aria-hidden className="min-h-6 flex-[0.8]" />}
     </div>
   );
 }

@@ -10,7 +10,7 @@ import { useSkyFocus } from "@/components/sky/useSkyFocus";
 import { prefersReducedMotion } from "@/components/ui/motion";
 import { PromptBar, type PromptState } from "@/components/ui/PromptBar";
 import { DURATION } from "@/lib/motion/tokens";
-import { arrivalMode, arrivals, draft, fillBox, glides, travelsOn, travelsOnCompositionEnd, useDraftText } from "@/lib/nebula/draft";
+import { arrivalMode, arrivals, draft, fillBox, glides, keepDraft, travelsOn, travelsOnCompositionEnd, useDraftText } from "@/lib/nebula/draft";
 
 // Home's prompt bar (WT-59; the arrival since WT-73, docs/design/MOTION.md §9a). Typing in it
 // carries you to Nebula's page with your words: the first printable character (a paste counts;
@@ -177,7 +177,7 @@ export function AskBar({ id, shortcut = false, inputRef: given, className = "" }
   return (
     <div className={className}>
       {/* The composer's width (WT-72's measure), so the bar only translates on the way. */}
-      <div className="mx-auto w-full max-w-178">
+      <div className="mx-auto w-full max-w-168">
         <SharedBar named={named}>
           <PromptBar
             id={id}
@@ -193,11 +193,12 @@ export function AskBar({ id, shortcut = false, inputRef: given, className = "" }
               }
             }}
             examples={EXAMPLES}
+            afterCommit={keepDraft}
             state={state === "sent" ? "previewing" : "idle"}
             status={state === "sent" ? TRAVELLING_TEXT : null}
             inputRef={input}
             barRef={bar}
-            pickers={<NebulaPickers />}
+            below={<NebulaPickers />}
           />
         </SharedBar>
       </div>

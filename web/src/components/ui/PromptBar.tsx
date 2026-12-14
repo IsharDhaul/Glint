@@ -4,11 +4,13 @@ import { type FormEvent, type KeyboardEvent, type ReactNode, type RefObject, use
 import { Icon } from "@/components/ui/Icon";
 import { useReducedMotion } from "@/components/ui/motion";
 
-// The prompt bar (WT-59, docs/design/DUNE.md §1; a composer since WT-72): a real form with a
-// labelled, growing text box. What it does with the text is the caller's (Home's `ask()`, or a
-// message to Nebula on /nebula); this is the text box, the Nebula chip with the caller's pickers,
-// "Add a filing", the ⌘K hint and the send button, and the line under the bar that says what will
-// happen before anything is sent. Home and /nebula use it at one size (WT-73 glides between them).
+// The prompt bar (WT-59, docs/design/DUNE.md §1; a composer since WT-72; Claude's shape since
+// WT-75): a real form with a labelled, growing text box. What it does with the text is the
+// caller's (Home's `ask()`, or a message to Nebula on /nebula); this is the box (the text, a quiet
+// "+" that starts a filing request, the send button), the caller's pickers under it as quiet
+// buttons, and the line that says what will happen before anything is sent. Home and /nebula use
+// it at one size (WT-73 glides between them): the pickers sit outside the box, so the box that
+// glides is the same on both.
 
 /** The text box grows with what is typed, up to this many lines, then scrolls. */
 export const MAX_LINES = 8;
@@ -82,12 +84,14 @@ export function PromptBar({
   onSubmit,
   onAddFiling,
   examples,
+  placeholder,
   state = "idle",
   status,
   inputRef,
   barRef,
-  pickers,
+  below,
   sendDisabled = false,
+  afterCommit,
   label = "Ask Nebula",
   className = "",
 }: {
@@ -97,18 +101,22 @@ export function PromptBar({
   onSubmit: (text: string) => void;
   /** "Add a filing": the caller starts a filing request in the bar. */
   onAddFiling: () => void;
-  /** Full requests the placeholder types in turn. */
-  examples: readonly string[];
+  /** Full requests the placeholder types in turn (Home). */
+  examples?: readonly string[];
+  /** A still placeholder instead of the typed examples (/nebula: "How can I help you today?"). */
+  placeholder?: string;
   state?: PromptState;
   /** What will happen, said before sending; or what happened. */
   status?: ReactNode;
   inputRef?: RefObject<HTMLTextAreaElement | null>;
   /** The bar's box, for the sky's working state (setWork('sent', barRef)). */
   barRef?: RefObject<HTMLFormElement | null>;
-  /** The model and effort pickers, beside the Nebula chip (WT-72). */
-  pickers?: ReactNode;
+  /** Under the box, on the right: the model and effort pickers (WT-72), as quiet buttons. */
+  below?: ReactNode;
   /** Typing goes on, but Enter and the send button wait (Nebula is still answering). */
   sendDisabled?: boolean;
+  /** Called with the text box after every commit of the bar (the draft's `keepDraft`). */
+  afterCommit?: (el: HTMLTextAreaElement | null) => void;
   label?: string;
   className?: string;
 }) {
@@ -128,6 +136,8 @@ export function PromptBar({
   };
   const own = useRef<HTMLTextAreaElement>(null);
   const box = inputRef ?? own;
+  // After every commit, before paint (no deps on purpose): the caller may put newer words back.
+  useLayoutEffect(() => afterCommit?.(box.current));
   // The box is as tall as its text, from one line to MAX_LINES, before paint: growing follows the
   // typing (so it is not a layout shift) and nothing is drawn at the old height.
   useLayoutEffect(() => {
@@ -146,12 +156,12 @@ export function PromptBar({
         onSubmit={submit}
         aria-label={label}
         data-state={state}
-        className="prompt-bar @container/bar relative flex flex-col gap-4 rounded-[22px] bg-raised-sky px-5 pt-5 pb-4 text-left shadow-lift ring-1 ring-line-strong transition-[box-shadow] duration-(--dur-fast) focus-within:ring-brand-soft/70 sm:px-6.5"
+        className="prompt-bar relative flex min-h-25 flex-col justify-between gap-3 rounded-[18px] bg-raised-sky px-4 pt-3.5 pb-3 text-left shadow-lift ring-1 ring-line transition-[box-shadow] duration-(--dur-fast) focus-within:ring-brand-soft/60"
       >
         <label htmlFor={id} className="sr-only">
           {label}
         </label>
-        <div className="relative font-display text-title sm:text-[1.5rem] sm:leading-[2.125rem]">
+        <div className="relative px-1 text-section">
           <textarea
             ref={box}
             id={id}
@@ -164,44 +174,42 @@ export function PromptBar({
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="send"
+            placeholder={placeholder}
             aria-describedby={status ? statusId : undefined}
             readOnly={sent}
-            className="block w-full resize-none overflow-hidden bg-transparent py-0.5 text-ink outline-none placeholder:text-transparent"
+            className={`block w-full resize-none overflow-hidden bg-transparent py-0.5 text-ink outline-none focus-visible:shadow-none ${placeholder ? "placeholder:text-muted" : "placeholder:text-transparent"}`}
           />
-          <Ghost examples={examples} paused={focused || value.length > 0} />
+          {!placeholder && examples && <Ghost examples={examples} paused={focused || value.length > 0} />}
         </div>
-        {/* One row from a 36rem bar up; below it the pickers take a line of their own, kept even
-            before they load, so they never push the row onto a second line as they arrive. */}
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2.5">
-          <span className="inline-flex h-9.5 items-center gap-2 rounded-full bg-ground/55 px-3.75 text-label text-ink ring-1 ring-line" title="Nebula answers with sources, and writes reports, pitches and the debate">
-            <Icon name="spark" className="fill-current text-[0.875rem] text-brand" />
-            Nebula
-          </span>
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onAddFiling}
-            className="inline-flex h-9.5 items-center gap-2 rounded-full bg-ground/55 px-3.75 text-label text-ink-soft ring-1 ring-line transition-colors duration-(--dur-fast) hover:text-ink hover:ring-line-strong"
+            aria-label="Add a filing"
+            title="Add a filing"
+            className="ghost inline-flex size-8 items-center justify-center text-ink-soft"
           >
-            <Icon name="link" className="text-[0.875rem]" />
-            Add a filing
+            <Icon name="plus" className="text-[1rem]" />
           </button>
           <span className="flex-1" />
-          {pickers !== undefined && <div className="order-last flex min-h-9.5 basis-full items-center gap-2 @[36rem]/bar:order-none @[36rem]/bar:basis-auto">{pickers}</div>}
-          <kbd className="num hidden text-meta text-muted sm:inline">⌘K</kbd>
           <button
             type="submit"
             aria-label={`${label}: send`}
             disabled={blocked}
-            className="inline-flex size-12 items-center justify-center rounded-[14px] bg-brand text-on-brand transition-[background-color,scale] duration-(--dur-instant) hover:bg-brand-soft active:scale-[0.97] disabled:opacity-70"
+            data-empty={value.trim() ? undefined : ""}
+            className="inline-flex size-8 items-center justify-center rounded-[10px] bg-brand text-on-brand transition-[background-color,opacity,scale] duration-(--dur-instant) hover:bg-brand-soft active:scale-[0.97] disabled:opacity-50 data-empty:opacity-50"
           >
-            <Icon name="arrow-up" weight={600} className="text-[1.125rem]" />
+            <Icon name="arrow-up" weight={600} className="text-[0.9375rem]" />
           </button>
         </div>
       </form>
+      {/* Outside the box, so the box is one size on Home and /nebula (WT-73's glide). Room is kept
+          even before the pickers load, so nothing below moves as they arrive. */}
+      {below !== undefined && <div className="mt-2 flex min-h-9 flex-wrap items-center justify-end gap-1">{below}</div>}
       {/* Room is kept for the line, so a sentence arriving never pushes the page down. It sits on a
           chip: it can carry a figure (a cost), and a figure never sits straight on the sky. */}
-      <div className="mt-3 flex min-h-24 items-start justify-center sm:min-h-14">
-        <p id={statusId} role="status" aria-live="polite" className={`max-w-full rounded-control px-3 py-1.5 text-label text-ink-soft ${status ? "bg-raised-sky ring-1 ring-line" : ""}`}>
+      <div className="mt-2 flex min-h-24 items-start justify-center sm:min-h-14">
+        <p id={statusId} role="status" aria-live="polite" className={`max-w-full rounded-control px-3 py-1.5 text-label text-ink-soft empty:hidden ${status ? "bg-raised-sky ring-1 ring-line" : ""}`}>
           {status}
         </p>
       </div>
