@@ -605,9 +605,10 @@ class _Debate:
         with closing(r.connect()) as con:
             hist = ins.history(con, r.owner_id, p.fund_id, p.cik)
             thesis = theses.latest(con, r.owner_id, p.fund_id, p.cik)
+            did = None if thesis is None else theses.fund_did(con, r.owner_id, thesis)
         extra: dict[str, Any] = {}
-        if thesis is not None:  # WT-67 (N5): the latest version, never an earlier turn's prose
-            extra[theses.PROMPT_KEY] = theses.prompt_view(thesis)
+        if thesis is not None and did is not None:  # WT-67 (N5): the latest version only
+            extra[theses.PROMPT_KEY] = theses.prompt_view(thesis, did)
         return {
             "ticker": p.ticker,
             "company": self.digest.company.display_name or self.digest.company.name,
