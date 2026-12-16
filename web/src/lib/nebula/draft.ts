@@ -102,6 +102,51 @@ export function keepDraft(el: HTMLTextAreaElement | null): void {
   if (el && el.value !== current.text) fillBox(el);
 }
 
+/**
+ * Pure: the draft after one key pressed with no text box to take it: a character (space
+ * included) replaces the selection, Backspace and Delete remove it or the character beside the
+ * caret. Null for any other key (Enter, arrows, Tab, shortcuts): it is not the draft's.
+ */
+export function typed(d: Draft, key: string): Draft | null {
+  const { text, start, end } = d;
+  if ([...key].length === 1) {
+    const at = start + key.length;
+    return { text: text.slice(0, start) + key + text.slice(end), start: at, end: at };
+  }
+  if (key === "Backspace" || key === "Delete") {
+    if (start !== end) return { text: text.slice(0, start) + text.slice(end), start, end: start };
+    if (key === "Backspace") return start === 0 ? d : { text: text.slice(0, start - 1) + text.slice(end), start: start - 1, end: start - 1 };
+    return end === text.length ? d : { text: text.slice(0, start) + text.slice(end + 1), start, end: start };
+  }
+  return null;
+}
+
+const isTextBox = (el: Element | null): boolean =>
+  typeof HTMLElement !== "undefined" && el instanceof HTMLElement && (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "INPUT");
+
+/**
+ * A key pressed during a trip while no text box has focus. Home's bar loses focus as the route
+ * changes (the old page is hidden, which blurs it), and the composer takes focus when it lands, in
+ * a later commit: 50 to 170 ms apart on CI's runner, where every key typed in between landed on
+ * the page body and was lost (the arrival's e2e test, decisions/WT-73.md). Such a key goes into
+ * the draft, quietly, and the composer lands with it. Keys a text box takes are left to that box.
+ */
+function onStrayKey(e: KeyboardEvent): void {
+  if (!arrival.pending || e.defaultPrevented || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (isTextBox(document.activeElement)) return;
+  const next = typed(current, e.key);
+  if (!next) return;
+  // Nothing else should act on it: a space would scroll the page, a focused button would click.
+  e.preventDefault();
+  draft.write(next.text, next.start, next.end);
+}
+
+function catchStrayKeys(on: boolean): void {
+  if (typeof document === "undefined") return;
+  if (on) document.addEventListener("keydown", onStrayKey, { capture: true });
+  else document.removeEventListener("keydown", onStrayKey, { capture: true });
+}
+
 export function fillBox(el: HTMLTextAreaElement): void {
   const d = current;
   if (el.value !== d.text) el.value = d.text;
@@ -217,6 +262,8 @@ export const arrivals = {
   start(mode: ArrivalMode, from: BarId | null, o: { glide?: boolean; width?: number } = {}): void {
     clearMarks();
     arrival = { mode, from, pending: true, glide: o.glide ?? mode !== "instant", width: o.width ?? 0 };
+    // Until the composer lands, a key no text box takes still reaches the draft.
+    catchStrayKeys(true);
     storage()?.setItem(ARRIVED_KEY, "1");
     // The marks the arrival's CSS keys on (sky.css): the mode, and no glide when it may not.
     if (mode !== "instant" && typeof document !== "undefined") {
@@ -240,6 +287,7 @@ export const arrivals = {
   abandon(): void {
     if (!arrival.pending) return;
     arrival = NONE;
+    catchStrayKeys(false);
     clearMarks();
     for (const f of abandoned) f();
   },
@@ -252,10 +300,12 @@ export const arrivals = {
   land(): Arrival {
     const was = arrival;
     arrival = { ...arrival, pending: false };
+    catchStrayKeys(false);
     return was;
   },
   clear(): void {
     arrival = NONE;
+    catchStrayKeys(false);
     clearMarks();
   },
 };

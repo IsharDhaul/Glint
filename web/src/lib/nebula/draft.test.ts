@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { arrivalMode, arrivals, draft, glides, keepDraft, travelsOn, travelsOnCompositionEnd } from "./draft";
+import { arrivalMode, arrivals, draft, glides, keepDraft, travelsOn, travelsOnCompositionEnd, typed } from "./draft";
 
 afterEach(() => {
   draft.reset();
@@ -115,7 +115,7 @@ describe("a trip's lifecycle: the marks on <html>, landing, and a trip that goes
   // The unit tests run in Node: a stand-in for the one thing the marks touch.
   const withDocument = () => {
     const dataset: Record<string, string> = {};
-    vi.stubGlobal("document", { documentElement: { dataset } });
+    vi.stubGlobal("document", { documentElement: { dataset }, addEventListener() {}, removeEventListener() {} });
     return dataset;
   };
   afterEach(() => {
@@ -191,5 +191,85 @@ describe("keepDraft (WT-75)", () => {
     keepDraft(el);
     expect([el.selectionStart, el.selectionEnd]).toEqual([5, 5]);
     keepDraft(null); // no box yet: nothing to do
+  });
+});
+
+describe("typed: a key with no text box to take it", () => {
+  const d = (text: string, start = text.length, end = start) => ({ text, start, end });
+
+  it("a character goes in at the caret, or replaces the selection; a space is a character", () => {
+    expect(typed(d("What"), " ")).toEqual(d("What "));
+    expect(typed(d("Wat", 1), "h")).toEqual(d("What", 2));
+    expect(typed(d("What is", 5, 7), "?")).toEqual(d("What ?", 6));
+    expect(typed(d(""), "😀")).toEqual(d("😀"));
+  });
+
+  it("Backspace and Delete take the selection, or the character beside the caret, and stop at the ends", () => {
+    expect(typed(d("What"), "Backspace")).toEqual(d("Wha"));
+    expect(typed(d("What", 0), "Backspace")).toEqual(d("What", 0));
+    expect(typed(d("What", 1), "Delete")).toEqual(d("Wat", 1));
+    expect(typed(d("What"), "Delete")).toEqual(d("What"));
+    expect(typed(d("What is", 4, 7), "Backspace")).toEqual(d("What", 4));
+  });
+
+  it("any other key is not the draft's", () => {
+    for (const key of ["Enter", "Tab", "ArrowLeft", "Shift", "Escape", "F5"]) expect(typed(d("What"), key)).toBeNull();
+  });
+});
+
+describe("stray keys during a trip (keys that land on no text box)", () => {
+  /** A stand-in document: its capture keydown listeners, and what has focus. */
+  function fakeDocument(active: unknown) {
+    const listeners = new Set<(e: KeyboardEvent) => void>();
+    const doc = {
+      activeElement: active,
+      documentElement: { dataset: {} as Record<string, string> },
+      addEventListener: (_: string, f: (e: KeyboardEvent) => void) => listeners.add(f),
+      removeEventListener: (_: string, f: (e: KeyboardEvent) => void) => listeners.delete(f),
+    };
+    vi.stubGlobal("document", doc);
+    const press = (key: string, o: Partial<KeyboardEvent> = {}) => {
+      const e = { key, defaultPrevented: false, isComposing: false, metaKey: false, ctrlKey: false, altKey: false, ...o, preventDefault: vi.fn() };
+      for (const f of [...listeners]) f(e as unknown as KeyboardEvent);
+      return e;
+    };
+    return { doc, listeners, press };
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("from the trigger until landing, a key on the page body goes into the draft quietly, and only then", () => {
+    const { listeners, press } = fakeDocument(null);
+    draft.set("What pr");
+    const heard: string[] = [];
+    const off = draft.subscribe(() => heard.push(draft.get().text));
+    press("o");
+    expect(draft.get().text).toBe("What pr"); // no trip: not caught
+    arrivals.start("instant", "ask");
+    expect(listeners.size).toBe(1);
+    const e = press("o");
+    press("t");
+    press("x");
+    press("Backspace");
+    expect(draft.get()).toEqual({ text: "What prot", start: 9, end: 9 });
+    expect(e.preventDefault).toHaveBeenCalled();
+    expect(heard).toEqual([]); // quiet: no render mid-trip
+    press("Enter");
+    press("a", { metaKey: true });
+    press("a", { isComposing: true });
+    expect(draft.get().text).toBe("What prot");
+    arrivals.land();
+    expect(listeners.size).toBe(0);
+    off();
+  });
+
+  it("a trip abandoned stops catching too", () => {
+    const { listeners } = fakeDocument(null);
+    arrivals.start("first", "ask");
+    expect(listeners.size).toBe(1);
+    arrivals.abandon();
+    expect(listeners.size).toBe(0);
   });
 });
