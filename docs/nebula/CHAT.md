@@ -1,6 +1,6 @@
 # Nebula chat: its own page, a model behind it, and the arrival from Home
 
-Agreed with Ishar on 11 Dec 2026. This file decides; the briefs (WT-70 to WT-73, wave 15) carry the steps. Read it with `docs/nebula/NEBULA.md` (the fund's agents), `docs/design/DUNE.md` and `docs/design/MOTION.md`.
+Agreed with Ishar on 11 Dec 2026. This file decides; the briefs (WT-70 to WT-73, wave 15) carry the steps. **Wave 16 extends it:** `docs/nebula/OPEN-CHAT.md` opens the chat to any question, in blocks tagged by source; C1, C2, C3, C4 and C12 stand, and §4's brief is replaced by v2 (WT-76). Read it with `docs/nebula/NEBULA.md` (the fund's agents), `docs/design/DUNE.md` and `docs/design/MOTION.md`.
 
 Until now Home's prompt bar routed a sentence to a page by rules and called no model (WT-59). From wave 15, Nebula has a page of its own, `/nebula`, laid out like a chat: a composer, earlier chats on the left, a model that answers. Typing in Home's bar carries you there.
 
