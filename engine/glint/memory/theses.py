@@ -13,7 +13,10 @@ the claim keys and evidence ids it cited. Versions count 1, 2, 3… per fund and
 - An answer of **no action** states no thesis and writes no version.
 
 The next debate or review on the company reads the latest version (`prompt_view`) in place of any
-earlier turn's text. `p_thesis`, upside and downside are the agent's choices, labelled so.
+earlier turn's text, with a line code writes from the ledger on what the fund did with the debate
+that wrote it (`fund_did`): a blocked or rejected proposal still writes a version, and the next
+debate must not read it as the fund's position. `p_thesis`, upside and downside are the agent's
+choices, labelled so.
 """
 
 import sqlite3
@@ -24,10 +27,18 @@ from typing import Any
 import orjson
 from pydantic import BaseModel
 
+from glint.agents import store
 from glint.agents.inputs import trigger_words
 from glint.agents.roles import AnalystAnswer, ReviewHold, ReviewTrade
 from glint.agents.store import decision_fields
-from glint.contracts.enums import AgentRole, Direction, ProposalAction, ThesisOrigin
+from glint.contracts.enums import (
+    AgentRole,
+    DebateStatus,
+    DecisionOutcome,
+    Direction,
+    ProposalAction,
+    ThesisOrigin,
+)
 from glint.contracts.memory import ThesisVersion
 from glint.contracts.room import KeyUnknown, KillCriterion
 from glint.llm import format as fmt
@@ -202,9 +213,42 @@ def criterion_words(k: KillCriterion) -> str:
     return MISSING if k.trigger is None else trigger_words(k.trigger)
 
 
-def prompt_view(v: ThesisVersion) -> dict[str, Any]:
+def fund_did(con: sqlite3.Connection, owner_id: str, v: ThesisVersion) -> str:
+    """What the fund did with the debate that wrote this version, in words code writes from the
+    stored record: whether it acted, and if not, why (WT-67 follow-up)."""
+    if v.origin is ThesisOrigin.REVIEW_HOLD:
+        return "The fund held: the review changed nothing in the book."
+    try:
+        record = store.read(con, owner_id, v.debate_id)
+    except store.DebateNotFoundError:
+        return f"{MISSING} (the debate that wrote it isn't stored)"
+    status = record.status
+    if status is DebateStatus.DECIDED and record.decision is not None:
+        d = record.decision.decision
+        size = MISSING if d.size is None else fmt.format_frac(d.size)
+        if d.outcome is DecisionOutcome.APPROVE:
+            return f"The fund acted on it: the trade was approved at {size} of NAV."
+        if d.outcome is DecisionOutcome.RESIZE:
+            return (
+                f"The fund acted on it at a smaller size: the limit checker cut the trade to {size}"
+                " of NAV at decision time."
+            )
+        return "The fund did not act on it: the trade was rejected."
+    words = {
+        DebateStatus.BLOCKED: "The fund did not act on it: the limit checker allowed no size.",
+        DebateStatus.WITHHELD: (
+            "The fund did not act on it: the debate stopped before a decision"
+            " (an answer failed grounding twice)."
+        ),
+        DebateStatus.NO_ACTION: "The fund did not act on it: the debate ended with no action.",
+    }
+    return words.get(status, "No decision yet: the trade still waits for one.")
+
+
+def prompt_view(v: ThesisVersion, fund_did: str) -> dict[str, Any]:
     """The latest version as a prompt reads it: structure and the thesis, never any other prose
-    from the debate it came from (no variant view, no case against, no one's reasons)."""
+    from the debate it came from (no variant view, no case against, no one's reasons), and what
+    the fund did with that debate (`fund_did`, code's words)."""
 
     def frac(x: float | None) -> str:
         return MISSING if x is None else fmt.format_frac(x)
@@ -220,6 +264,7 @@ def prompt_view(v: ThesisVersion) -> dict[str, Any]:
         "written_from": ORIGIN_WORDS[v.origin] + held_from,
         "session": MISSING if v.session is None else v.session.isoformat(),
         "action": v.action.value,
+        "what_the_fund_did": fund_did,
         "thesis": v.thesis if v.thesis is not None else f"{MISSING} (no thesis recorded yet)",
         "p_thesis": frac(v.p_thesis),
         "upside": frac(v.upside),

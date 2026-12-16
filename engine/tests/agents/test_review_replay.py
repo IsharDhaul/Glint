@@ -121,8 +121,9 @@ def test_the_recorded_fired_stop_loss_proposes_a_sale_and_stops_at_your_decision
         "filing:0000796343-26-000147",
     ]
     # The filing criterion was checked against the release, which raised the target. The
-    # recording of 2026-12-13 (WT-67, the review now reads the fund's thesis) judged it
-    # cannot_tell where the earlier one said not_met: a model's call, recorded as made.
+    # recordings since WT-67 (the review reads the fund's thesis; 2026-12-13, and 2026-12-16 with
+    # what the fund did with it) judge it cannot_tell where the earlier one said not_met: a
+    # model's call, recorded as made.
     assert review.payload["criteria"] == [{"id": "K2", "status": "cannot_tell"}]
 
     # Every check ran, and the size only shrinks the holding.
@@ -154,10 +155,9 @@ def test_the_suite_sends_what_it_recorded_and_plants_only_the_decision(tmp_path:
         assert sent == []  # the decision was planted locally: nothing asked of the suite
         rs.review(room, "replay")
     roles = [request_role(r) for r in sent]  # type: ignore[arg-type]
-    # Two outlook-label calls (no role), then the analyst, the risk manager and the PM. In the
-    # recording of 2026-12-13 the analyst's first answer invented two figures, grounding sent it
-    # back once, and the retry passed: the analyst is asked twice.
-    assert roles == [None, None, AgentRole.ANALYST, AgentRole.ANALYST, AgentRole.RISK, AgentRole.PM]
+    # Two outlook-label calls (no role), then the analyst, the risk manager and the PM. The
+    # recording of 2026-12-16 passed grounding first time (2026-12-13's needed one retry).
+    assert roles == [None, None, AgentRole.ANALYST, AgentRole.RISK, AgentRole.PM]
     text = str(sent)
     assert rs.NOTE not in text  # the planted prose
     assert rs.KILL_CONDITION in text  # the kill criterion, as structure

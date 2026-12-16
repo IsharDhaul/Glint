@@ -141,6 +141,8 @@ test.describe("desktop", () => {
     await expect(proposed).toContainText("Cites 5 matured decisions");
     await expect(proposed.getByRole("link", { name: /^ADBE · buy · / })).toBeVisible();
     await expect(page.getByRole("region", { name: "Active" })).toHaveCount(0); // none approved yet
+    // After a client-side navigation Next sets the title a moment later: axe reads it.
+    await expect(page).toHaveTitle("Lessons · Glint");
     await axe(page, "/fund/lessons");
     // Approval is a deliberate act: a confirm that says what it does, then the lesson is active.
     await proposed.getByRole("button", { name: "Approve" }).click();
