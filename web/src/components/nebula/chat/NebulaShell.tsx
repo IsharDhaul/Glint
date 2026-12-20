@@ -7,6 +7,7 @@ import { Group, Panel, Separator } from "react-resizable-panels";
 import { Icon } from "@/components/ui/Icon";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useConversations } from "@/lib/api/hooks";
+import { COMPOSER_ID } from "@/lib/nebula/draft";
 import { ChatList } from "./ChatList";
 import { ChatSession } from "./Session";
 
@@ -100,5 +101,5 @@ export function NebulaShell() {
   );
 }
 
-/** The composer's text box, which "Ask Nebula" focuses. */
-export const COMPOSER_ID = "nebula-composer";
+/** The composer's text box, which "Ask Nebula" focuses (the id is the draft's: the arrival finds the box by it). */
+export { COMPOSER_ID };

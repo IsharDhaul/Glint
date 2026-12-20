@@ -12,6 +12,9 @@ export interface Draft {
   end: number;
 }
 
+/** The id of the composer's text box on /nebula: where the words land, and what "Ask Nebula" focuses. */
+export const COMPOSER_ID = "nebula-composer";
+
 const EMPTY: Draft = Object.freeze({ text: "", start: 0, end: 0 });
 
 let current: Draft = EMPTY;
@@ -125,10 +128,12 @@ const isTextBox = (el: Element | null): boolean =>
   typeof HTMLElement !== "undefined" && el instanceof HTMLElement && (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "INPUT");
 
 /**
- * A key pressed during a trip while no text box has focus. Home's bar loses focus as the route
- * changes (the old page is hidden, which blurs it), and the composer takes focus when it lands, in
- * a later commit: 50 to 170 ms apart on CI's runner, where every key typed in between landed on
- * the page body and was lost (the arrival's e2e test, decisions/WT-73.md). Such a key goes into
+ * A key pressed during a trip while no text box has focus. Home's box leaves the document in the
+ * commit that brings /nebula in, and the composer takes focus in that commit's layout effects,
+ * which React can run later: it waits up to 500 ms for a font the new page starts to load (50 to
+ * 170 ms on CI's runner, where every key typed in between landed on the page body and was lost;
+ * decisions/WT-73.md, 2026-12-16 and 2026-12-19). The composer now takes the focus as soon as it is
+ * in the document (AskBar's `watchForComposer`), so this is the net under it: such a key goes into
  * the draft, quietly, and the composer lands with it. Keys a text box takes are left to that box.
  */
 function onStrayKey(e: KeyboardEvent): void {

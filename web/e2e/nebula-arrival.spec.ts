@@ -125,6 +125,98 @@ test.describe("the arrival", () => {
   });
 });
 
+// React can put /nebula in the document and then wait, up to 500 ms, before it runs the layout
+// effects in which the composer takes the words and the focus: for a font the new page starts to
+// load (react-dom's startViewTransition). Home's box is gone by then. /nebula's greeting is in a
+// weight Home doesn't load, and Chromium starts that font inside React's check only where
+// `documentElement.clientHeight` forces layout: with classic scrollbars (Linux, Windows), not
+// macOS's overlay ones. So CI lost keys from the middle of the text and no Mac did
+// (docs/decisions/WT-73.md, 2026-12-19). The wait is played here on every platform: `fonts.status`
+// says "loading" once the composer is in the document, and `fonts.ready` waits for the test.
+const HOLD_FONTS = () => {
+  const w = window as unknown as { __fonts: { waited: boolean; release: () => void; inWait?: () => void } };
+  let release = () => {};
+  const held = new Promise<void>((ok) => (release = ok));
+  w.__fonts = { waited: false, release };
+  const fonts = document.fonts;
+  const status = Object.getOwnPropertyDescriptor(FontFaceSet.prototype, "status")!.get!;
+  const ready = Object.getOwnPropertyDescriptor(FontFaceSet.prototype, "ready")!.get!;
+  Object.defineProperty(fonts, "status", {
+    get() {
+      if (w.__fonts.waited || !document.getElementById("nebula-composer")) return status.call(fonts);
+      w.__fonts.waited = true;
+      // The next task: React's update has returned by then, and the wait has only begun.
+      setTimeout(() => w.__fonts.inWait?.(), 0);
+      return "loading";
+    },
+  });
+  Object.defineProperty(fonts, "ready", { get: () => (w.__fonts.waited ? held.then(() => fonts) : ready.call(fonts)) });
+};
+/**
+ * React has put /nebula in the document and is waiting for the font. Polled on a timer: no
+ * animation frame runs while a view transition's update is held, and React gives up at 500 ms.
+ */
+const fontWait = (page: Page) => page.waitForFunction(() => (window as unknown as { __fonts: { waited: boolean } }).__fonts.waited, null, { polling: 10 });
+const releaseFonts = (page: Page) => page.evaluate(() => (window as unknown as { __fonts: { release: () => void } }).__fonts.release());
+
+test.describe("React waits for a font before the composer lands", () => {
+  for (const reduced of [false, true]) {
+    test(`keys pressed in the wait reach the composer, in order${reduced ? " (reduced motion)" : ""}`, async ({ page }) => {
+      if (reduced) await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.addInitScript(HOLD_FONTS);
+      await openHome(page);
+      await homeBar(page).focus();
+      await page.keyboard.type(FORTY.slice(0, 8));
+      await fontWait(page);
+      // Home's box is gone and the composer's layout effect hasn't run: these keys used to go to <body>.
+      await page.keyboard.type(FORTY.slice(8, 16));
+      await expect(composer(page)).toHaveValue(FORTY.slice(0, 16));
+      await expect(composer(page)).toBeFocused();
+      await releaseFonts(page);
+      await page.keyboard.type(FORTY.slice(16));
+      await landedWith(page, FORTY);
+    });
+  }
+
+  test("a paste in the wait arrives whole, between what was typed before and after", async ({ page }) => {
+    await page.addInitScript(HOLD_FONTS);
+    await openHome(page);
+    await homeBar(page).focus();
+    await page.keyboard.type("Pitch ");
+    await fontWait(page);
+    // A paste presses no key the page could catch: only a focused text box takes it.
+    await page.keyboard.insertText("Adobe long");
+    await releaseFonts(page);
+    await page.keyboard.type(", ten slides");
+    await landedWith(page, "Pitch Adobe long, ten slides");
+  });
+
+  test("Enter pressed in the wait sends nothing, and the words stay", async ({ page }) => {
+    const writes = watchWrites(page);
+    await page.addInitScript(HOLD_FONTS);
+    // Pressed in the page, as the wait begins: a key from the test can arrive after React's 500 ms
+    // limit, when the composer has landed and Enter rightly sends.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __fonts: { inWait?: () => void }; __enterOn?: string };
+      w.__fonts.inWait = () => {
+        const el = document.activeElement!;
+        w.__enterOn = el.id;
+        el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+      };
+    });
+    await openHome(page);
+    await homeBar(page).focus();
+    await page.keyboard.type("Hello");
+    await fontWait(page);
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __enterOn?: string }).__enterOn)).toBe("nebula-composer");
+    await page.keyboard.type(" there");
+    await releaseFonts(page);
+    await landedWith(page, "Hello there");
+    await page.waitForLoadState("networkidle");
+    expect(writes).toEqual([]);
+  });
+});
+
 /**
  * Every animation of the arrival's view transitions, as the page ran them: read when each
  * transition is ready (every pseudo-element's animation exists then), and each frame besides.

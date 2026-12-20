@@ -10,7 +10,7 @@ import { useSkyFocus } from "@/components/sky/useSkyFocus";
 import { prefersReducedMotion } from "@/components/ui/motion";
 import { PromptBar, type PromptState } from "@/components/ui/PromptBar";
 import { DURATION } from "@/lib/motion/tokens";
-import { arrivalMode, arrivals, draft, fillBox, glides, keepDraft, travelsOn, travelsOnCompositionEnd, useDraftText } from "@/lib/nebula/draft";
+import { arrivalMode, arrivals, COMPOSER_ID, draft, fillBox, glides, keepDraft, travelsOn, travelsOnCompositionEnd, useDraftText } from "@/lib/nebula/draft";
 
 // Home's prompt bar (WT-59; the arrival since WT-73, docs/design/MOTION.md §9a). Typing in it
 // carries you to Nebula's page with your words: the first printable character (a paste counts;
@@ -105,6 +105,7 @@ export function AskBar({ id, shortcut = false, inputRef: given, className = "" }
   useEffect(
     () =>
       arrivals.onAbandon(() => {
+        stopWatching();
         travelling.current = false;
         setNamed(false);
         setState("idle");
@@ -124,6 +125,7 @@ export function AskBar({ id, shortcut = false, inputRef: given, className = "" }
     noteLeaving();
     // The marks the arrival's CSS keys on (set by `start`), and the name, before the route changes.
     arrivals.start(mode, id, { glide, width: bar.current?.getBoundingClientRect().width ?? 0 });
+    watchForComposer();
     if (mode !== "instant") flushSync(() => setNamed(true));
     setState("sent");
     router.push(NEBULA_PATH);
@@ -222,8 +224,8 @@ export function AskBar({ id, shortcut = false, inputRef: given, className = "" }
   );
 }
 
-/** Ends the composer's hold (`holdKeys`), if one is on. */
-let endHold: (() => void) | null = null;
+/** Ends the composer's hold (`holdKeys`), if one is on; `tell` false leaves React untold (another hold follows). */
+let endHold: ((tell?: boolean) => void) | null = null;
 
 /**
  * The glide has started: React calls this (SharedBar's `onShare`) as it lets go of the transition,
@@ -239,27 +241,79 @@ function glideStarted(): void {
  * then cancels it: a controlled text box renders on every key. The composer shows each key all the
  * same (the box is the DOM's), and React catches up when the hold ends: when the glide starts, at
  * the latest after the arrival, or at once on Enter, so the words sent are the words in the box.
+ *
+ * `early`: the hold before the composer has landed (`watchForComposer`). Its layout effects haven't
+ * run, so there is nothing to send from yet: Enter does nothing, as it does on Home during a trip.
  */
-function holdKeys(el: HTMLTextAreaElement): void {
-  endHold?.();
+function holdKeys(el: HTMLTextAreaElement, early = false): void {
+  endHold?.(false);
   const onInput = (e: Event) => {
     e.stopPropagation();
     draft.write(el.value, el.selectionStart, el.selectionEnd);
   };
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) flushSync(end);
+    if (e.key !== "Enter" || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+    if (early) {
+      e.preventDefault();
+      e.stopPropagation();
+    } else flushSync(() => end());
   };
-  const timer = window.setTimeout(end, ARRIVAL_MS);
-  function end() {
+  const timer = window.setTimeout(() => end(), ARRIVAL_MS);
+  function end(tell = true) {
     el.removeEventListener("input", onInput);
     el.removeEventListener("keydown", onKey);
     window.clearTimeout(timer);
     if (endHold === end) endHold = null;
-    draft.tell();
+    if (tell) draft.tell();
   }
   el.addEventListener("input", onInput);
   el.addEventListener("keydown", onKey);
   endHold = end;
+}
+
+/** The words, the focus and the caret, into the composer's box. Focusing can move the caret, so it is put back. */
+function takeWords(el: HTMLTextAreaElement): void {
+  fillBox(el);
+  el.focus({ preventScroll: true });
+  fillBox(el);
+}
+
+/** Watches the document for the composer's box while a trip is pending (`watchForComposer`). */
+let watching: MutationObserver | null = null;
+
+function stopWatching(): void {
+  watching?.disconnect();
+  watching = null;
+}
+
+/**
+ * From the trigger until the composer lands: the moment its box is in the document, it gets the
+ * words, the focus and the caret, and its keys go to the draft (an early `holdKeys`).
+ *
+ * The composer takes them in its layout effect (`useArrivalLanding`), normally in the same task as
+ * the commit that removes Home's box. But React can put the new page in the document and then
+ * wait before it runs layout effects: up to 500 ms, for a font the page starts to load or an image
+ * (react-dom's `startViewTransition`). Home's box is gone by then and nothing has the focus, so
+ * keys pressed in that wait went to <body> and were lost from the middle of the text. /nebula's
+ * greeting is in a weight Home doesn't load, so a first arrival waited wherever React's check
+ * really lays the page out: Chromium with classic scrollbars (Linux, Windows), not macOS, which
+ * is why only CI lost keys (docs/decisions/WT-73.md, 2026-12-19).
+ *
+ * An observer's callback is a microtask: it runs as React's update returns, before the browser can
+ * deliver another key. When there was no wait the composer has landed already, and this does nothing.
+ */
+function watchForComposer(): void {
+  stopWatching();
+  if (typeof MutationObserver !== "function") return;
+  watching = new MutationObserver(() => {
+    if (!arrivals.get().pending) return stopWatching();
+    const el = document.getElementById(COMPOSER_ID);
+    if (!(el instanceof HTMLTextAreaElement)) return;
+    stopWatching();
+    takeWords(el);
+    holdKeys(el, true);
+  });
+  watching.observe(document.body, { childList: true, subtree: true });
 }
 
 /**
@@ -273,6 +327,7 @@ export function useArrivalLanding(input: RefObject<HTMLTextAreaElement | null>) 
   const sky = useSky();
   useLayoutEffect(() => {
     if (!arrivals.get().pending) return;
+    stopWatching();
     const a = arrivals.land();
     // The marks go once the galaxy is done; a later route change is a plain one.
     arrivals.unmarkAfter(ARRIVAL_MS);
@@ -285,11 +340,11 @@ export function useArrivalLanding(input: RefObject<HTMLTextAreaElement | null>) 
     // The galaxy, the first time in a session with the sky moving: it turns round the bar's box,
     // which the sky watches from here (MOTION.md §9a).
     if (a.mode === "first" && form) sky.arrive({ current: form });
-    fillBox(el);
-    el.focus({ preventScroll: true });
-    // Focusing can move the caret: put it back where it was on Home.
-    fillBox(el);
+    // Every key pressed since the trigger is in the draft: Home's box wrote it, then an early hold.
+    takeWords(el);
     if (a.mode !== "instant" && document.documentElement.dataset.arrivalGlide !== "off") holdKeys(el);
+    // No glide to wait for: an early hold ends here, and React hears the draft.
+    else endHold?.();
   }, [input, sky]);
   return { landed };
 }
