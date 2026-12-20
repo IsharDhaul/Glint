@@ -387,7 +387,7 @@ test.describe("phone", () => {
   test("the list folds behind a button; a question gets its answer; no sideways scroll; axe", async ({ page }) => {
     await open(page);
     await expect(list(page)).toBeHidden();
-    const toggle = page.getByRole("button", { name: /^Chats \(3\)$|^Hide chats$/ });
+    const toggle = page.getByRole("button", { name: /^Chats \(6\)$|^Hide chats$/ });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await toggle.click();
     await expect(list(page)).toBeVisible();
