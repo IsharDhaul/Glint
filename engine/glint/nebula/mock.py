@@ -10,6 +10,12 @@ the API would answer, in the shapes `web/src/mocks/nebula.ts` reads:
   Adobe world; a screen on the synthetic world; and "Should I buy Adobe?" replayed under a
   reply cap low enough that it stops after its first steps, so there is a plain view with what
   the tools printed kept.
+- three more, built in code with no model, for wave 16's answer blocks (docs/nebula/
+  OPEN-CHAT.md), each titled "Illustrative: …": a definition (one `general` block), a news
+  question on the fictional company the recorded screen found (`web` blocks, example.com pages
+  only), and a mixed one (a `glint` block citing the ROIC that screen's tool printed, a
+  `general` block with a table, a `web` block). They stand in until WT-76 and WT-77 record real
+  ones, and leave `cost_usd` empty rather than invent one.
 - `script`: the reply mock mode plays for any new message: the Adobe chat's steps and answer,
   what it cost, and for each plain view the page can show, its sentence and how many steps play
   before it. The reasons under `grounding_failed` are the check's own words for a planted
@@ -35,11 +41,26 @@ from typing import Any
 import orjson
 
 from glint.agents.mock import replay_config
-from glint.contracts.enums import ChatItemKind, ChatPlainReason, LlmSurface
+from glint.contracts.enums import (
+    AnswerSource,
+    ChatItemKind,
+    ChatPlainReason,
+    ChatStatus,
+    LlmSurface,
+)
 from glint.contracts.llm import GroundingResult
 from glint.contracts.nebula import (
+    AnswerBlock,
+    ChatAnswer,
+    ChatFigure,
     ChatModelOption,
+    ChatToolCall,
+    ChatToolResult,
+    ChatUserMessage,
+    ChatWebSource,
+    ConversationItem,
     ConversationResponse,
+    ConversationSummary,
     NebulaOptionsResponse,
 )
 from glint.contracts.user import ConversationItemRow
@@ -68,6 +89,19 @@ ASKED = (
     datetime(2026, 12, 9, 14, 2, tzinfo=UTC),
     datetime(2026, 12, 4, 14, 2, tzinfo=UTC),
 )
+# Wave 16's illustrative chats, dated before the recorded ones so the list keeps its order.
+SHOWN_IDS = (
+    "0000000000000000000000000000c704",
+    "0000000000000000000000000000c705",
+    "0000000000000000000000000000c706",
+)
+SHOWN_ASKED = (
+    datetime(2026, 12, 3, 14, 2, tzinfo=UTC),
+    datetime(2026, 12, 2, 14, 2, tzinfo=UTC),
+    datetime(2026, 12, 1, 14, 2, tzinfo=UTC),
+)
+SHOWN_PASSED = GroundingResult(passed=True, attempts=1, reasons=[], fallback=False)
+EXAMPLE = "https://example.com"  # never a real site's name or page: these pages are made up
 STEP_SECONDS = 3  # between one stored row and the next. Plumbing: the stamps only have to order.
 PLANTED = "Its operating margin is 41.0%, which the stock is undervalued for."
 """A sentence no tool printed, for the `grounding_failed` view's reasons: a figure and a verdict."""
@@ -195,6 +229,225 @@ def _plains(rows: list[ConversationItemRow], steps: int) -> dict[str, dict[str, 
     return out
 
 
+class _Chat:
+    """One illustrative chat, item by item, with the mock's deterministic ids and stamps."""
+
+    def __init__(self, index: int, build_id: str | None) -> None:
+        self.id = SHOWN_IDS[index]
+        self.build_id = build_id
+        # The turn is ...0001 and the items count up from ...0002, under the chat's own prefix.
+        self._prefix = f"{0x704 + index:028x}"
+        self.turn = f"{self._prefix}0001"
+        self._at = SHOWN_ASKED[index]
+        self._n = 0
+        self.items: list[ConversationItem] = []
+
+    def add(self, kind: ChatItemKind, **payload: Any) -> ConversationItem:
+        self._n += 1
+        item = ConversationItem(
+            id=f"{self._prefix}{self._n + 1:04x}",
+            seq=self._n,
+            turn_id=self.turn,
+            kind=kind,
+            created_at=self._at + timedelta(seconds=STEP_SECONDS * (self._n - 1)),
+            **payload,
+        )
+        self.items.append(item)
+        return item
+
+    def search(self, call_id: str, query: str, pages: list[ChatWebSource]) -> None:
+        self.add(
+            ChatItemKind.TOOL_CALL,
+            tool_call=ChatToolCall(
+                call_id=call_id,
+                tool="web_search",
+                label="Searching the web",
+                input={"query": query},
+            ),
+        )
+        self.add(
+            ChatItemKind.TOOL_RESULT,
+            tool_result=ChatToolResult(
+                call_id=call_id,
+                tool="web_search",
+                ok=True,
+                summary=f"{len(pages)} pages",
+                figures=[],
+                excerpts=[],
+                view=None,
+                error=None,
+                sources=pages,
+            ),
+        )
+
+    def done(self, title: str, model: str, effort: Any) -> ConversationResponse:
+        first, last = self.items[0].created_at, self.items[-1].created_at
+        return ConversationResponse(
+            build_id=self.build_id,
+            conversation=ConversationSummary(
+                id=self.id,
+                title=title,
+                model=model,
+                effort=effort,
+                status=ChatStatus.IDLE,
+                created_at=first,
+                updated_at=last,
+            ),
+            items=self.items,
+        )
+
+
+def _page(slug: str, title: str) -> ChatWebSource:
+    return ChatWebSource(
+        url=f"{EXAMPLE}/{slug}", title=f"Illustrative page: {title}", page_age=None
+    )
+
+
+def _the_roic(
+    screen: ConversationResponse,
+) -> tuple[ChatToolCall, ChatToolResult, ChatFigure, str]:
+    """The recorded screen chat's step that printed a company's ROIC, the figure, its ticker."""
+    calls = {i.tool_call.call_id: i.tool_call for i in screen.items if i.tool_call is not None}
+    for item in screen.items:
+        result = item.tool_result
+        if result is None or not result.ok:
+            continue
+        for fig in result.figures:
+            if fig.metric_id == "roic" and fig.ticker and fig.value is not None:
+                return calls[result.call_id], result, fig, fig.ticker
+    raise RuntimeError("the recorded screen chat printed no company's ROIC: record it again")
+
+
+def illustrative(screen: ConversationResponse) -> list[ConversationResponse]:
+    """Wave 16's three illustrative chats (docs/worktrees/CONTRACT-answer-blocks.md step 3)."""
+    cfg = loop.chat_config()
+    model, effort = cfg.default_model, cfg.default_effort
+    build_id = screen.build_id
+    call, result, roic, ticker = _the_roic(screen)
+    slug = ticker.lower()
+
+    define = _Chat(0, build_id)
+    define.add(ChatItemKind.USER, user=ChatUserMessage(text="What is ROIC?"))
+    define.add(
+        ChatItemKind.ANSWER,
+        answer=ChatAnswer(
+            blocks=[
+                AnswerBlock(
+                    source=AnswerSource.GENERAL,
+                    text=(
+                        "**Return on invested capital (ROIC)** is the operating profit a company "
+                        "earns on the capital put into the business.\n\n"
+                        "- **NOPAT**: operating income less the tax on it.\n"
+                        "- **Invested capital**: the debt and equity that fund operations, less "
+                        "cash the business doesn't need.\n\n"
+                        "ROIC is NOPAT divided by invested capital. Above the cost of capital, "
+                        "growth adds value; below it, growth takes value away."
+                    ),
+                )
+            ],
+            grounding=SHOWN_PASSED,
+        ),
+        model=model,
+        effort=effort,
+        build_id=build_id,
+        web_searches=0,
+    )
+
+    news = _Chat(1, build_id)
+    news.add(ChatItemKind.USER, user=ChatUserMessage(text=f"What's the latest news on {ticker}?"))
+    plant, ramp, cfo = (
+        _page(f"{slug}-plant", f"{ticker} opens a second plant"),
+        _page(f"{slug}-plant-ramp", f"What the new plant means for {ticker}"),
+        _page(f"{slug}-cfo", f"{ticker} names a new finance chief"),
+    )
+    news.search("srvtoolu_illustrative_news", f"{ticker} news", [plant, ramp, cfo])
+    news.add(
+        ChatItemKind.ANSWER,
+        answer=ChatAnswer(
+            blocks=[
+                AnswerBlock(
+                    source=AnswerSource.WEB,
+                    text=(
+                        f"Two of the pages found say {ticker} has opened a second plant and "
+                        "expects it to reach full output next year."
+                    ),
+                    urls=[plant.url, ramp.url],
+                ),
+                AnswerBlock(
+                    source=AnswerSource.WEB,
+                    text="A third reports that the company has named a new finance chief.",
+                    urls=[cfo.url],
+                ),
+            ],
+            unknowns=["Whether the plant's cost is in the company's filings yet"],
+            grounding=SHOWN_PASSED,
+        ),
+        model=model,
+        effort=effort,
+        build_id=build_id,
+        web_searches=1,
+    )
+
+    mixed = _Chat(2, build_id)
+    mixed.add(
+        ChatItemKind.USER,
+        user=ChatUserMessage(
+            text=f"What is {ticker}'s return on capital, and is there news on it?"
+        ),
+    )
+    mixed.add(ChatItemKind.TOOL_CALL, tool_call=call)
+    mixed.add(ChatItemKind.TOOL_RESULT, tool_result=result)
+    first, second = (
+        _page(f"{slug}-expansion", f"{ticker} plans to expand"),
+        _page(f"{slug}-pricing", f"Pricing in {ticker}'s industry"),
+    )
+    mixed.search("srvtoolu_illustrative_mixed_1", f"{ticker} news", [first])
+    mixed.search("srvtoolu_illustrative_mixed_2", f"{ticker} industry pricing", [second])
+    mixed.add(
+        ChatItemKind.ANSWER,
+        answer=ChatAnswer(
+            blocks=[
+                AnswerBlock(
+                    source=AnswerSource.GLINT,
+                    text=f"In Glint's build, {ticker}'s ROIC is {roic.text}.",
+                    cites=[roic.id],
+                ),
+                AnswerBlock(
+                    source=AnswerSource.GENERAL,
+                    text=(
+                        "What moves a return on capital:\n\n"
+                        "| Driver | It rises when |\n"
+                        "| --- | --- |\n"
+                        "| Margin | profit grows faster than sales |\n"
+                        "| Capital turns | each dollar of sales needs less capital |"
+                    ),
+                ),
+                AnswerBlock(
+                    source=AnswerSource.WEB,
+                    text=(
+                        f"The pages found discuss {ticker}'s plans to expand and pricing "
+                        "across its industry."
+                    ),
+                    urls=[first.url, second.url],
+                ),
+            ],
+            cites=[roic.id],
+            questions=[f"How much of {ticker}'s capital the expansion would need"],
+            grounding=SHOWN_PASSED,
+        ),
+        model=model,
+        effort=effort,
+        build_id=build_id,
+        web_searches=2,
+    )
+
+    return [
+        define.done("Illustrative: What is ROIC?", model, effort),
+        news.done(f"Illustrative: the latest news on {ticker}", model, effort),
+        mixed.done(f"Illustrative: {ticker}'s return on capital and the news", model, effort),
+    ]
+
+
 def responses(folder: Path) -> dict[str, Any]:
     cfg = loop.chat_config()
     margin, margin_rows = _held(folder, "margin", 0)
@@ -221,7 +474,7 @@ def responses(folder: Path) -> dict[str, Any]:
     body = {
         "_about": ABOUT,
         "options": options,
-        "conversations": [margin, screen, capped],
+        "conversations": [margin, screen, capped, *illustrative(screen)],
         "script": {
             "steps": steps,
             "answer": end.answer,

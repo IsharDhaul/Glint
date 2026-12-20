@@ -204,7 +204,7 @@ test.describe("desktop", () => {
     await expect(confirm).toBeDisabled();
     await page.keyboard.type(", renamed");
     await page.keyboard.press("Enter");
-    await expect(list(page).locator("[data-chat]")).toHaveCount(2);
+    await expect(list(page).locator("[data-chat]")).toHaveCount(5); // six in the mock, one deleted
     await expect(list(page)).not.toContainText("Adobe's margin, renamed");
     await expect(page.locator("[data-new-chat]")).toBeFocused();
   });
@@ -387,7 +387,7 @@ test.describe("phone", () => {
   test("the list folds behind a button; a question gets its answer; no sideways scroll; axe", async ({ page }) => {
     await open(page);
     await expect(list(page)).toBeHidden();
-    const toggle = page.getByRole("button", { name: /^Chats \(3\)$|^Hide chats$/ });
+    const toggle = page.getByRole("button", { name: /^Chats \(6\)$|^Hide chats$/ });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await toggle.click();
     await expect(list(page)).toBeVisible();

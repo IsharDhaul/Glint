@@ -11,7 +11,7 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from glint.contracts.enums import ChatEffort, ModelRole
+from glint.contracts.enums import ChatEffort, LadderStep, ModelRole
 from glint.contracts.fund import MandateLimits, ScorecardSettings
 from glint.core.settings import REPO_ROOT
 
@@ -105,6 +105,20 @@ class LlmChatModel(_Config):
     label: str = Field(min_length=1, description="Anthropic's own name for the model")
 
 
+class LlmChatWeb(_Config):
+    """Web search and fetch in Nebula's chat (wave 16, docs/nebula/OPEN-CHAT.md D1). WT-77 uses
+    it; until then nothing searches."""
+
+    enabled: bool
+    max_searches: int = Field(ge=0, le=10, description="Web searches in one reply, at most")
+    fetch: bool = Field(description="True: Nebula may read a URL the person pastes")
+    usd_per_search: float = Field(
+        ge=0, description="Reserved per search against the run and monthly caps"
+    )
+    off_at: LadderStep = Field(description="The ladder step at which web search turns off first")
+    blocked_domains: list[str] = Field(default_factory=list)
+
+
 class LlmChat(_Config):
     """Nebula's chat (docs/nebula/CHAT.md): what the composer offers and where a reply stops."""
 
@@ -115,6 +129,7 @@ class LlmChat(_Config):
     max_tool_rounds: int = Field(gt=0, le=20, description="Model calls in one reply, at most")
     max_message_chars: int = Field(gt=0)
     max_history_tokens: int = Field(gt=0, description="Past this the chat asks for a new one")
+    web: LlmChatWeb | None = Field(default=None, description="null: Nebula doesn't search the web")
 
     @model_validator(mode="after")
     def _defaults_offered(self) -> "LlmChat":

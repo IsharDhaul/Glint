@@ -29,7 +29,8 @@
           "turn_id": "00000000000000000000000007010002",
           "user": {
             "text": "What protects Adobe's margin?"
-          }
+          },
+          "web_searches": null
         },
         {
           "answer": null,
@@ -52,7 +53,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -72,6 +74,7 @@
             "excerpts": [],
             "figures": [],
             "ok": true,
+            "sources": [],
             "summary": "1 match",
             "tool": "find_company",
             "view": {
@@ -91,7 +94,8 @@
             }
           },
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -119,7 +123,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -142,7 +147,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -165,7 +171,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -624,6 +631,7 @@
               }
             ],
             "ok": true,
+            "sources": [],
             "summary": "24 figures",
             "tool": "company_snapshot",
             "view": {
@@ -633,7 +641,8 @@
             }
           },
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -994,6 +1003,7 @@
             ],
             "figures": [],
             "ok": true,
+            "sources": [],
             "summary": "34 excerpts",
             "tool": "filing_text",
             "view": {
@@ -1005,7 +1015,8 @@
             }
           },
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -1196,6 +1207,7 @@
               }
             ],
             "ok": true,
+            "sources": [],
             "summary": "33 peers, 5 metrics",
             "tool": "comps",
             "view": {
@@ -1239,7 +1251,8 @@
             }
           },
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": {
@@ -1264,6 +1277,32 @@
                 "kind": "generate_report",
                 "label": "Generate a research report on ADBE",
                 "ticker": "ADBE"
+              }
+            ],
+            "blocks": [
+              {
+                "cites": [
+                  "f1",
+                  "f2",
+                  "f5",
+                  "f12",
+                  "f11",
+                  "f18",
+                  "f10",
+                  "f21",
+                  "f8",
+                  "e26",
+                  "e19",
+                  "e16",
+                  "e2",
+                  "e3",
+                  "e4",
+                  "f25",
+                  "f26"
+                ],
+                "source": "glint",
+                "text": "Nothing in Glint's data states what protects Adobe's margin. The figures show a very high and cash-rich margin, and the filing's own words point to risks as much as to defences. Any moat reading is my inference.\n\nThe margins first. On a trailing twelve month basis (period ending 2026-08-28), gross margin is 89.3%, operating margin is 35.7% and FCF margin is 40.8%. Gross margin is revenue less cost of revenue, so it says each extra dollar of software revenue costs very little to deliver. Operating margin is operating income over revenue. After stock-based compensation, the FCF margin is 32.8%, because SBC is 8.0% of revenue. Part of the cash margin is therefore paid in shares.\n\nThe cash profile fits a light-asset subscription model. Capex is 0.8% of revenue, cash conversion is 1.5x, and the accruals ratio is −12.0%, so reported profit is backed by cash rather than accounting entries. ROIC is 59.4% (mixed bases). That is consistent with a business that needs little capital to earn its margin, though it does not say why competitors can't copy it.\n\nWhat the filing says bears on this. It reports no customer at ten percent of revenue or more, so no single buyer can squeeze price. Revenue is recognised over the subscription term, which is the filing's own reason that renewals show up in results with a lag. It calls its intellectual property portfolio \"a valuable asset\" and warns it may not be able to protect it. Its first two risk headings are about failing to innovate quickly enough and facing intensely competitive markets, and a further heading covers harm from the use of AI in its solutions. My inference is that scale in delivery cost, recurring subscriptions and a diversified customer base are the likely supports, and that competition and technology change are the main threats. Evidence that would test this: gross and operating margin held through a period of heavier competition, and renewal or retention data. This build holds no such data.\n\nOn the outside view, the peer set here is a rule's choice. It gave valuation multiples only, with no peer margins, so I can't say how Adobe's margin ranks among peers. Adobe's P/E (TTM) is 10.9x against a peer median of 33.0x. That means the market price implies far lower growth or durability than for most peers. I don't read that as a judgement on the margin.",
+                "urls": []
               }
             ],
             "choices": [
@@ -1320,7 +1359,8 @@
           "tool_call": null,
           "tool_result": null,
           "turn_id": "00000000000000000000000007010002",
-          "user": null
+          "user": null,
+          "web_searches": null
         }
       ]
     },
@@ -1352,7 +1392,8 @@
           "turn_id": "00000000000000000000000007020002",
           "user": {
             "text": "Find quality compounders and tell me who nearly made it"
-          }
+          },
+          "web_searches": null
         },
         {
           "answer": null,
@@ -1373,7 +1414,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007020002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -1393,6 +1435,7 @@
             "excerpts": [],
             "figures": [],
             "ok": true,
+            "sources": [],
             "summary": "12 presets",
             "tool": "list_presets",
             "view": {
@@ -1449,7 +1492,8 @@
             }
           },
           "turn_id": "00000000000000000000000007020002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -1473,7 +1517,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007020002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -1885,6 +1930,7 @@
               }
             ],
             "ok": true,
+            "sources": [],
             "summary": "2 companies pass of 45",
             "tool": "run_screen",
             "view": {
@@ -1990,7 +2036,8 @@
             }
           },
           "turn_id": "00000000000000000000000007020002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -2014,7 +2061,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007020002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -2034,12 +2082,14 @@
             "excerpts": [],
             "figures": [],
             "ok": false,
+            "sources": [],
             "summary": "",
             "tool": "run_screen",
             "view": null
           },
           "turn_id": "00000000000000000000000007020002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": {
@@ -2071,6 +2121,32 @@
                 "kind": "open_research",
                 "label": "Open SYN0044’s research page",
                 "ticker": "SYN0044"
+              }
+            ],
+            "blocks": [
+              {
+                "cites": [
+                  "f1",
+                  "f2",
+                  "f7",
+                  "f8",
+                  "f9",
+                  "f10",
+                  "f11",
+                  "f12",
+                  "f13",
+                  "f14",
+                  "f16",
+                  "f17",
+                  "f18",
+                  "f19",
+                  "f20",
+                  "f21",
+                  "f22"
+                ],
+                "source": "glint",
+                "text": "Every company here is fictional, part of a synthetic build. Under Glint's quality-compounders preset, two companies pass and two nearly pass.\n\nThe preset needs ROIC of at least 15%, gross margin of at least 40%, three-year revenue growth of at least 8% a year, FCF margin of at least 10%, and net debt of at most 2× EBITDA. The universe held 45 companies. Another 15 were left out before any filter: 3 with no recent annual report and 12 below the dollar-volume floor. The ROIC filter did most of the cutting: it left 7 and removed 38, of which 11 had no data to test. So some companies may have been dropped for missing data, not for weak quality.\n\nThe two passers are SYN0033 (Consumer Discretionary) and SYN0001 (Health Care). SYN0033 ranks first: ROIC of 43.5%, gross margin of 44.1% on a trailing-twelve-month basis, revenue CAGR over three years of 14.9%, net debt / EBITDA of 0.3x, and FCF margin of 10.6%. Its FCF yield is 29.7% on a $873M market cap. Its FCF margin is only just above the bar. SYN0001 has ROIC of 15.7%, gross margin of 57.1%, revenue CAGR of 32.2%, net debt / EBITDA of 0.7x and FCF margin of 12.7%. Its FCF yield is 3.4% on a $3.93B market cap. ROIC, net debt / EBITDA and FCF yield are on mixed bases, so read those with care. The two sit in different sectors, so don't rank them side by side as like for like.\n\nThe near misses each failed exactly one filter. SYN0044 (Materials) has a gross margin of 28.1%, below the 40.0% bar. The preset notes that asset-heavy businesses often have naturally low gross margins, so this may reflect the sector. SYN0046 (Technology) has an FCF margin of −9.9%. That is a cash-burn problem, not a rounding miss. The preset also warns that it misses young companies still investing heavily.\n\nThis is a description of who passed a mechanical test, not a view on any of them.",
+                "urls": []
               }
             ],
             "choices": [
@@ -2126,7 +2202,8 @@
           "tool_call": null,
           "tool_result": null,
           "turn_id": "00000000000000000000000007020002",
-          "user": null
+          "user": null,
+          "web_searches": null
         }
       ]
     },
@@ -2158,7 +2235,8 @@
           "turn_id": "00000000000000000000000007030002",
           "user": {
             "text": "Should I buy Adobe?"
-          }
+          },
+          "web_searches": null
         },
         {
           "answer": null,
@@ -2181,7 +2259,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -2201,6 +2280,7 @@
             "excerpts": [],
             "figures": [],
             "ok": true,
+            "sources": [],
             "summary": "1 match",
             "tool": "find_company",
             "view": {
@@ -2220,7 +2300,8 @@
             }
           },
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -2248,7 +2329,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -2271,7 +2353,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -2294,7 +2377,8 @@
           },
           "tool_result": null,
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -2958,6 +3042,7 @@
               }
             ],
             "ok": true,
+            "sources": [],
             "summary": "35 figures",
             "tool": "company_snapshot",
             "view": {
@@ -2967,7 +3052,8 @@
             }
           },
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -3164,6 +3250,7 @@
               }
             ],
             "ok": true,
+            "sources": [],
             "summary": "10 figures",
             "tool": "valuation",
             "view": {
@@ -3172,7 +3259,8 @@
             }
           },
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -3363,6 +3451,7 @@
               }
             ],
             "ok": true,
+            "sources": [],
             "summary": "33 peers, 5 metrics",
             "tool": "comps",
             "view": {
@@ -3406,7 +3495,8 @@
             }
           },
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
         },
         {
           "answer": null,
@@ -3426,7 +3516,980 @@
           "tool_call": null,
           "tool_result": null,
           "turn_id": "00000000000000000000000007030002",
-          "user": null
+          "user": null,
+          "web_searches": null
+        }
+      ]
+    },
+    {
+      "build_id": "synthetic",
+      "conversation": {
+        "created_at": "2026-12-03T14:02:00Z",
+        "effort": "medium",
+        "id": "0000000000000000000000000000c704",
+        "model": "claude-sonnet-5-5",
+        "status": "idle",
+        "title": "Illustrative: What is ROIC?",
+        "updated_at": "2026-12-03T14:02:03Z"
+      },
+      "items": [
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-03T14:02:00Z",
+          "effort": null,
+          "id": "00000000000000000000000007040002",
+          "kind": "user",
+          "model": null,
+          "plain": null,
+          "seq": 1,
+          "tool_call": null,
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007040001",
+          "user": {
+            "text": "What is ROIC?"
+          },
+          "web_searches": null
+        },
+        {
+          "answer": {
+            "actions": [],
+            "blocks": [
+              {
+                "cites": [],
+                "source": "general",
+                "text": "**Return on invested capital (ROIC)** is the operating profit a company earns on the capital put into the business.\n\n- **NOPAT**: operating income less the tax on it.\n- **Invested capital**: the debt and equity that fund operations, less cash the business doesn't need.\n\nROIC is NOPAT divided by invested capital. Above the cost of capital, growth adds value; below it, growth takes value away.",
+                "urls": []
+              }
+            ],
+            "choices": [],
+            "cites": [],
+            "grounding": {
+              "attempts": 1,
+              "fallback": false,
+              "passed": true,
+              "reasons": []
+            },
+            "questions": [],
+            "text": "**Return on invested capital (ROIC)** is the operating profit a company earns on the capital put into the business.\n\n- **NOPAT**: operating income less the tax on it.\n- **Invested capital**: the debt and equity that fund operations, less cash the business doesn't need.\n\nROIC is NOPAT divided by invested capital. Above the cost of capital, growth adds value; below it, growth takes value away.",
+            "unknowns": []
+          },
+          "build_id": "synthetic",
+          "cost_usd": null,
+          "created_at": "2026-12-03T14:02:03Z",
+          "effort": "medium",
+          "id": "00000000000000000000000007040003",
+          "kind": "answer",
+          "model": "claude-sonnet-5-5",
+          "plain": null,
+          "seq": 2,
+          "tool_call": null,
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007040001",
+          "user": null,
+          "web_searches": 0
+        }
+      ]
+    },
+    {
+      "build_id": "synthetic",
+      "conversation": {
+        "created_at": "2026-12-02T14:02:00Z",
+        "effort": "medium",
+        "id": "0000000000000000000000000000c705",
+        "model": "claude-sonnet-5-5",
+        "status": "idle",
+        "title": "Illustrative: the latest news on SYN0033",
+        "updated_at": "2026-12-02T14:02:09Z"
+      },
+      "items": [
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-02T14:02:00Z",
+          "effort": null,
+          "id": "00000000000000000000000007050002",
+          "kind": "user",
+          "model": null,
+          "plain": null,
+          "seq": 1,
+          "tool_call": null,
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007050001",
+          "user": {
+            "text": "What's the latest news on SYN0033?"
+          },
+          "web_searches": null
+        },
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-02T14:02:03Z",
+          "effort": null,
+          "id": "00000000000000000000000007050003",
+          "kind": "tool_call",
+          "model": null,
+          "plain": null,
+          "seq": 2,
+          "tool_call": {
+            "call_id": "srvtoolu_illustrative_news",
+            "input": {
+              "query": "SYN0033 news"
+            },
+            "label": "Searching the web",
+            "tool": "web_search"
+          },
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007050001",
+          "user": null,
+          "web_searches": null
+        },
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-02T14:02:06Z",
+          "effort": null,
+          "id": "00000000000000000000000007050004",
+          "kind": "tool_result",
+          "model": null,
+          "plain": null,
+          "seq": 3,
+          "tool_call": null,
+          "tool_result": {
+            "call_id": "srvtoolu_illustrative_news",
+            "error": null,
+            "excerpts": [],
+            "figures": [],
+            "ok": true,
+            "sources": [
+              {
+                "page_age": null,
+                "title": "Illustrative page: SYN0033 opens a second plant",
+                "url": "https://example.com/syn0033-plant"
+              },
+              {
+                "page_age": null,
+                "title": "Illustrative page: What the new plant means for SYN0033",
+                "url": "https://example.com/syn0033-plant-ramp"
+              },
+              {
+                "page_age": null,
+                "title": "Illustrative page: SYN0033 names a new finance chief",
+                "url": "https://example.com/syn0033-cfo"
+              }
+            ],
+            "summary": "3 pages",
+            "tool": "web_search",
+            "view": null
+          },
+          "turn_id": "00000000000000000000000007050001",
+          "user": null,
+          "web_searches": null
+        },
+        {
+          "answer": {
+            "actions": [],
+            "blocks": [
+              {
+                "cites": [],
+                "source": "web",
+                "text": "Two of the pages found say SYN0033 has opened a second plant and expects it to reach full output next year.",
+                "urls": [
+                  "https://example.com/syn0033-plant",
+                  "https://example.com/syn0033-plant-ramp"
+                ]
+              },
+              {
+                "cites": [],
+                "source": "web",
+                "text": "A third reports that the company has named a new finance chief.",
+                "urls": [
+                  "https://example.com/syn0033-cfo"
+                ]
+              }
+            ],
+            "choices": [],
+            "cites": [],
+            "grounding": {
+              "attempts": 1,
+              "fallback": false,
+              "passed": true,
+              "reasons": []
+            },
+            "questions": [],
+            "text": "Two of the pages found say SYN0033 has opened a second plant and expects it to reach full output next year.\n\nA third reports that the company has named a new finance chief.",
+            "unknowns": [
+              "Whether the plant's cost is in the company's filings yet"
+            ]
+          },
+          "build_id": "synthetic",
+          "cost_usd": null,
+          "created_at": "2026-12-02T14:02:09Z",
+          "effort": "medium",
+          "id": "00000000000000000000000007050005",
+          "kind": "answer",
+          "model": "claude-sonnet-5-5",
+          "plain": null,
+          "seq": 4,
+          "tool_call": null,
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007050001",
+          "user": null,
+          "web_searches": 1
+        }
+      ]
+    },
+    {
+      "build_id": "synthetic",
+      "conversation": {
+        "created_at": "2026-12-01T14:02:00Z",
+        "effort": "medium",
+        "id": "0000000000000000000000000000c706",
+        "model": "claude-sonnet-5-5",
+        "status": "idle",
+        "title": "Illustrative: SYN0033's return on capital and the news",
+        "updated_at": "2026-12-01T14:02:21Z"
+      },
+      "items": [
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-01T14:02:00Z",
+          "effort": null,
+          "id": "00000000000000000000000007060002",
+          "kind": "user",
+          "model": null,
+          "plain": null,
+          "seq": 1,
+          "tool_call": null,
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007060001",
+          "user": {
+            "text": "What is SYN0033's return on capital, and is there news on it?"
+          },
+          "web_searches": null
+        },
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-01T14:02:03Z",
+          "effort": null,
+          "id": "00000000000000000000000007060003",
+          "kind": "tool_call",
+          "model": null,
+          "plain": null,
+          "seq": 2,
+          "tool_call": {
+            "call_id": "toolu_016LofCWm9piRXNmijMFVcH5",
+            "input": {
+              "preset": "quality-compounders",
+              "screen": ""
+            },
+            "label": "Running quality-compounders",
+            "tool": "run_screen"
+          },
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007060001",
+          "user": null,
+          "web_searches": null
+        },
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-01T14:02:06Z",
+          "effort": null,
+          "id": "00000000000000000000000007060004",
+          "kind": "tool_result",
+          "model": null,
+          "plain": null,
+          "seq": 3,
+          "tool_call": null,
+          "tool_result": {
+            "call_id": "toolu_016LofCWm9piRXNmijMFVcH5",
+            "error": null,
+            "excerpts": [],
+            "figures": [
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f1",
+                "label": "Companies in the screen's universe",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "45",
+                "ticker": null,
+                "unit": null,
+                "value": 45.0
+              },
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f2",
+                "label": "Remaining after “ROIC ≥ 15.0%”",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "7",
+                "ticker": null,
+                "unit": null,
+                "value": 7.0
+              },
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f3",
+                "label": "Remaining after “Gross margin ≥ 40.0%”",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "3",
+                "ticker": null,
+                "unit": null,
+                "value": 3.0
+              },
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f4",
+                "label": "Remaining after “Revenue CAGR (3y) ≥ 8.0%”",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "3",
+                "ticker": null,
+                "unit": null,
+                "value": 3.0
+              },
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f5",
+                "label": "Remaining after “Net debt / EBITDA ≤ 2.0x”",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "3",
+                "ticker": null,
+                "unit": null,
+                "value": 3.0
+              },
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f6",
+                "label": "Remaining after “FCF margin ≥ 10.0%”",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "2",
+                "ticker": null,
+                "unit": null,
+                "value": 2.0
+              },
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f7",
+                "label": "Companies that pass every filter",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "2",
+                "ticker": null,
+                "unit": null,
+                "value": 2.0
+              },
+              {
+                "accession": null,
+                "basis": "mixed",
+                "choice": false,
+                "id": "f8",
+                "label": "SYN0033 Market cap",
+                "line_item": null,
+                "metric_id": "market_cap",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "$873M",
+                "ticker": "SYN0033",
+                "unit": "usd",
+                "value": 873430992.855857
+              },
+              {
+                "accession": null,
+                "basis": "mixed",
+                "choice": false,
+                "id": "f9",
+                "label": "SYN0033 ROIC",
+                "line_item": null,
+                "metric_id": "roic",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "43.5%",
+                "ticker": "SYN0033",
+                "unit": "frac",
+                "value": 0.435104
+              },
+              {
+                "accession": null,
+                "basis": "ttm",
+                "choice": false,
+                "id": "f10",
+                "label": "SYN0033 Gross margin",
+                "line_item": null,
+                "metric_id": "gross_margin",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "44.1%",
+                "ticker": "SYN0033",
+                "unit": "frac",
+                "value": 0.440937
+              },
+              {
+                "accession": null,
+                "basis": "fy",
+                "choice": false,
+                "id": "f11",
+                "label": "SYN0033 Revenue CAGR (3y)",
+                "line_item": null,
+                "metric_id": "revenue_cagr_3y",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "14.9%",
+                "ticker": "SYN0033",
+                "unit": "frac",
+                "value": 0.148939
+              },
+              {
+                "accession": null,
+                "basis": "mixed",
+                "choice": false,
+                "id": "f12",
+                "label": "SYN0033 Net debt / EBITDA",
+                "line_item": null,
+                "metric_id": "net_debt_to_ebitda",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "0.3x",
+                "ticker": "SYN0033",
+                "unit": "x",
+                "value": 0.292526
+              },
+              {
+                "accession": null,
+                "basis": "ttm",
+                "choice": false,
+                "id": "f13",
+                "label": "SYN0033 FCF margin",
+                "line_item": null,
+                "metric_id": "fcf_margin",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "10.6%",
+                "ticker": "SYN0033",
+                "unit": "frac",
+                "value": 0.105794
+              },
+              {
+                "accession": null,
+                "basis": "mixed",
+                "choice": false,
+                "id": "f14",
+                "label": "SYN0033 FCF yield",
+                "line_item": null,
+                "metric_id": "fcf_yield",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "29.7%",
+                "ticker": "SYN0033",
+                "unit": "frac",
+                "value": 0.297094
+              },
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f15",
+                "label": "SYN0033 Rank score",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "0.95",
+                "ticker": "SYN0033",
+                "unit": "score",
+                "value": 0.9545454545454546
+              },
+              {
+                "accession": null,
+                "basis": "mixed",
+                "choice": false,
+                "id": "f16",
+                "label": "SYN0001 Market cap",
+                "line_item": null,
+                "metric_id": "market_cap",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "$3.93B",
+                "ticker": "SYN0001",
+                "unit": "usd",
+                "value": 3930251058.52399
+              },
+              {
+                "accession": null,
+                "basis": "mixed",
+                "choice": false,
+                "id": "f17",
+                "label": "SYN0001 ROIC",
+                "line_item": null,
+                "metric_id": "roic",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "15.7%",
+                "ticker": "SYN0001",
+                "unit": "frac",
+                "value": 0.156924
+              },
+              {
+                "accession": null,
+                "basis": "ttm",
+                "choice": false,
+                "id": "f18",
+                "label": "SYN0001 Gross margin",
+                "line_item": null,
+                "metric_id": "gross_margin",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "57.1%",
+                "ticker": "SYN0001",
+                "unit": "frac",
+                "value": 0.570993
+              },
+              {
+                "accession": null,
+                "basis": "fy",
+                "choice": false,
+                "id": "f19",
+                "label": "SYN0001 Revenue CAGR (3y)",
+                "line_item": null,
+                "metric_id": "revenue_cagr_3y",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "32.2%",
+                "ticker": "SYN0001",
+                "unit": "frac",
+                "value": 0.321952
+              },
+              {
+                "accession": null,
+                "basis": "mixed",
+                "choice": false,
+                "id": "f20",
+                "label": "SYN0001 Net debt / EBITDA",
+                "line_item": null,
+                "metric_id": "net_debt_to_ebitda",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "0.7x",
+                "ticker": "SYN0001",
+                "unit": "x",
+                "value": 0.651486
+              },
+              {
+                "accession": null,
+                "basis": "ttm",
+                "choice": false,
+                "id": "f21",
+                "label": "SYN0001 FCF margin",
+                "line_item": null,
+                "metric_id": "fcf_margin",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "12.7%",
+                "ticker": "SYN0001",
+                "unit": "frac",
+                "value": 0.126674
+              },
+              {
+                "accession": null,
+                "basis": "mixed",
+                "choice": false,
+                "id": "f22",
+                "label": "SYN0001 FCF yield",
+                "line_item": null,
+                "metric_id": "fcf_yield",
+                "note": null,
+                "period_end": null,
+                "source": "metric",
+                "tag": null,
+                "text": "3.4%",
+                "ticker": "SYN0001",
+                "unit": "frac",
+                "value": 0.034416
+              },
+              {
+                "accession": null,
+                "basis": null,
+                "choice": false,
+                "id": "f23",
+                "label": "SYN0001 Rank score",
+                "line_item": null,
+                "metric_id": null,
+                "note": null,
+                "period_end": null,
+                "source": "screen",
+                "tag": null,
+                "text": "0.72",
+                "ticker": "SYN0001",
+                "unit": "score",
+                "value": 0.7167832167832169
+              }
+            ],
+            "ok": true,
+            "sources": [],
+            "summary": "2 companies pass of 45",
+            "tool": "run_screen",
+            "view": {
+              "custom": false,
+              "funnel": [
+                {
+                  "binding": false,
+                  "filter_path": null,
+                  "index": 0,
+                  "label": "Universe",
+                  "remaining": 45,
+                  "removed": 15,
+                  "removed_by": {
+                    "avg_dollar_volume_min": 12,
+                    "exchanges": 0,
+                    "exclude_kinds": 0,
+                    "include_no_facts": 0,
+                    "include_stale": 3
+                  },
+                  "removed_missing": 0
+                },
+                {
+                  "binding": true,
+                  "filter_path": [
+                    "filters",
+                    "children",
+                    0
+                  ],
+                  "index": 1,
+                  "label": "ROIC ≥ 15.0%",
+                  "remaining": 7,
+                  "removed": 38,
+                  "removed_by": null,
+                  "removed_missing": 11
+                },
+                {
+                  "binding": false,
+                  "filter_path": [
+                    "filters",
+                    "children",
+                    1
+                  ],
+                  "index": 2,
+                  "label": "Gross margin ≥ 40.0%",
+                  "remaining": 3,
+                  "removed": 4,
+                  "removed_by": null,
+                  "removed_missing": 0
+                },
+                {
+                  "binding": false,
+                  "filter_path": [
+                    "filters",
+                    "children",
+                    2
+                  ],
+                  "index": 3,
+                  "label": "Revenue CAGR (3y) ≥ 8.0%",
+                  "remaining": 3,
+                  "removed": 0,
+                  "removed_by": null,
+                  "removed_missing": 0
+                },
+                {
+                  "binding": false,
+                  "filter_path": [
+                    "filters",
+                    "children",
+                    3
+                  ],
+                  "index": 4,
+                  "label": "Net debt / EBITDA ≤ 2.0x",
+                  "remaining": 3,
+                  "removed": 0,
+                  "removed_by": null,
+                  "removed_missing": 0
+                },
+                {
+                  "binding": false,
+                  "filter_path": [
+                    "filters",
+                    "children",
+                    4
+                  ],
+                  "index": 5,
+                  "label": "FCF margin ≥ 10.0%",
+                  "remaining": 2,
+                  "removed": 1,
+                  "removed_by": null,
+                  "removed_missing": 0
+                }
+              ],
+              "href": "/screener?preset=quality-compounders",
+              "name": "Quality compounders",
+              "preset": "quality-compounders",
+              "screen": null,
+              "tickers": [
+                "SYN0033",
+                "SYN0001"
+              ],
+              "total": 2,
+              "universe_count": 45
+            }
+          },
+          "turn_id": "00000000000000000000000007060001",
+          "user": null,
+          "web_searches": null
+        },
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-01T14:02:09Z",
+          "effort": null,
+          "id": "00000000000000000000000007060005",
+          "kind": "tool_call",
+          "model": null,
+          "plain": null,
+          "seq": 4,
+          "tool_call": {
+            "call_id": "srvtoolu_illustrative_mixed_1",
+            "input": {
+              "query": "SYN0033 news"
+            },
+            "label": "Searching the web",
+            "tool": "web_search"
+          },
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007060001",
+          "user": null,
+          "web_searches": null
+        },
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-01T14:02:12Z",
+          "effort": null,
+          "id": "00000000000000000000000007060006",
+          "kind": "tool_result",
+          "model": null,
+          "plain": null,
+          "seq": 5,
+          "tool_call": null,
+          "tool_result": {
+            "call_id": "srvtoolu_illustrative_mixed_1",
+            "error": null,
+            "excerpts": [],
+            "figures": [],
+            "ok": true,
+            "sources": [
+              {
+                "page_age": null,
+                "title": "Illustrative page: SYN0033 plans to expand",
+                "url": "https://example.com/syn0033-expansion"
+              }
+            ],
+            "summary": "1 pages",
+            "tool": "web_search",
+            "view": null
+          },
+          "turn_id": "00000000000000000000000007060001",
+          "user": null,
+          "web_searches": null
+        },
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-01T14:02:15Z",
+          "effort": null,
+          "id": "00000000000000000000000007060007",
+          "kind": "tool_call",
+          "model": null,
+          "plain": null,
+          "seq": 6,
+          "tool_call": {
+            "call_id": "srvtoolu_illustrative_mixed_2",
+            "input": {
+              "query": "SYN0033 industry pricing"
+            },
+            "label": "Searching the web",
+            "tool": "web_search"
+          },
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007060001",
+          "user": null,
+          "web_searches": null
+        },
+        {
+          "answer": null,
+          "build_id": null,
+          "cost_usd": null,
+          "created_at": "2026-12-01T14:02:18Z",
+          "effort": null,
+          "id": "00000000000000000000000007060008",
+          "kind": "tool_result",
+          "model": null,
+          "plain": null,
+          "seq": 7,
+          "tool_call": null,
+          "tool_result": {
+            "call_id": "srvtoolu_illustrative_mixed_2",
+            "error": null,
+            "excerpts": [],
+            "figures": [],
+            "ok": true,
+            "sources": [
+              {
+                "page_age": null,
+                "title": "Illustrative page: Pricing in SYN0033's industry",
+                "url": "https://example.com/syn0033-pricing"
+              }
+            ],
+            "summary": "1 pages",
+            "tool": "web_search",
+            "view": null
+          },
+          "turn_id": "00000000000000000000000007060001",
+          "user": null,
+          "web_searches": null
+        },
+        {
+          "answer": {
+            "actions": [],
+            "blocks": [
+              {
+                "cites": [
+                  "f9"
+                ],
+                "source": "glint",
+                "text": "In Glint's build, SYN0033's ROIC is 43.5%.",
+                "urls": []
+              },
+              {
+                "cites": [],
+                "source": "general",
+                "text": "What moves a return on capital:\n\n| Driver | It rises when |\n| --- | --- |\n| Margin | profit grows faster than sales |\n| Capital turns | each dollar of sales needs less capital |",
+                "urls": []
+              },
+              {
+                "cites": [],
+                "source": "web",
+                "text": "The pages found discuss SYN0033's plans to expand and pricing across its industry.",
+                "urls": [
+                  "https://example.com/syn0033-expansion",
+                  "https://example.com/syn0033-pricing"
+                ]
+              }
+            ],
+            "choices": [],
+            "cites": [
+              "f9"
+            ],
+            "grounding": {
+              "attempts": 1,
+              "fallback": false,
+              "passed": true,
+              "reasons": []
+            },
+            "questions": [
+              "How much of SYN0033's capital the expansion would need"
+            ],
+            "text": "In Glint's build, SYN0033's ROIC is 43.5%.\n\nWhat moves a return on capital:\n\n| Driver | It rises when |\n| --- | --- |\n| Margin | profit grows faster than sales |\n| Capital turns | each dollar of sales needs less capital |\n\nThe pages found discuss SYN0033's plans to expand and pricing across its industry.",
+            "unknowns": []
+          },
+          "build_id": "synthetic",
+          "cost_usd": null,
+          "created_at": "2026-12-01T14:02:21Z",
+          "effort": "medium",
+          "id": "00000000000000000000000007060009",
+          "kind": "answer",
+          "model": "claude-sonnet-5-5",
+          "plain": null,
+          "seq": 8,
+          "tool_call": null,
+          "tool_result": null,
+          "turn_id": "00000000000000000000000007060001",
+          "user": null,
+          "web_searches": 2
         }
       ]
     }
@@ -3482,6 +4545,32 @@
           "kind": "generate_report",
           "label": "Generate a research report on ADBE",
           "ticker": "ADBE"
+        }
+      ],
+      "blocks": [
+        {
+          "cites": [
+            "f1",
+            "f2",
+            "f5",
+            "f12",
+            "f11",
+            "f18",
+            "f10",
+            "f21",
+            "f8",
+            "e26",
+            "e19",
+            "e16",
+            "e2",
+            "e3",
+            "e4",
+            "f25",
+            "f26"
+          ],
+          "source": "glint",
+          "text": "Nothing in Glint's data states what protects Adobe's margin. The figures show a very high and cash-rich margin, and the filing's own words point to risks as much as to defences. Any moat reading is my inference.\n\nThe margins first. On a trailing twelve month basis (period ending 2026-08-28), gross margin is 89.3%, operating margin is 35.7% and FCF margin is 40.8%. Gross margin is revenue less cost of revenue, so it says each extra dollar of software revenue costs very little to deliver. Operating margin is operating income over revenue. After stock-based compensation, the FCF margin is 32.8%, because SBC is 8.0% of revenue. Part of the cash margin is therefore paid in shares.\n\nThe cash profile fits a light-asset subscription model. Capex is 0.8% of revenue, cash conversion is 1.5x, and the accruals ratio is −12.0%, so reported profit is backed by cash rather than accounting entries. ROIC is 59.4% (mixed bases). That is consistent with a business that needs little capital to earn its margin, though it does not say why competitors can't copy it.\n\nWhat the filing says bears on this. It reports no customer at ten percent of revenue or more, so no single buyer can squeeze price. Revenue is recognised over the subscription term, which is the filing's own reason that renewals show up in results with a lag. It calls its intellectual property portfolio \"a valuable asset\" and warns it may not be able to protect it. Its first two risk headings are about failing to innovate quickly enough and facing intensely competitive markets, and a further heading covers harm from the use of AI in its solutions. My inference is that scale in delivery cost, recurring subscriptions and a diversified customer base are the likely supports, and that competition and technology change are the main threats. Evidence that would test this: gross and operating margin held through a period of heavier competition, and renewal or retention data. This build holds no such data.\n\nOn the outside view, the peer set here is a rule's choice. It gave valuation multiples only, with no peer margins, so I can't say how Adobe's margin ranks among peers. Adobe's P/E (TTM) is 10.9x against a peer median of 33.0x. That means the market price implies far lower growth or durability than for most peers. I don't read that as a judgement on the margin.",
+          "urls": []
         }
       ],
       "choices": [
@@ -3591,6 +4680,7 @@
           "excerpts": [],
           "figures": [],
           "ok": true,
+          "sources": [],
           "summary": "1 match",
           "tool": "find_company",
           "view": {
@@ -4069,6 +5159,7 @@
             }
           ],
           "ok": true,
+          "sources": [],
           "summary": "24 figures",
           "tool": "company_snapshot",
           "view": {
@@ -4434,6 +5525,7 @@
           ],
           "figures": [],
           "ok": true,
+          "sources": [],
           "summary": "34 excerpts",
           "tool": "filing_text",
           "view": {
@@ -4631,6 +5723,7 @@
             }
           ],
           "ok": true,
+          "sources": [],
           "summary": "33 peers, 5 metrics",
           "tool": "comps",
           "view": {

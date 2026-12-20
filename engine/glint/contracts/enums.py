@@ -285,6 +285,7 @@ class LlmSurface(StrEnum):
     RESEARCH = "research"  # verdict phrases rejected
     FUND = "fund"  # pitches and agent turns: verdicts allowed
     TOOL = "tool"  # no company numbers sent at all
+    CHAT = "chat"  # Nebula's chat: per-block rules by `AnswerSource` (docs/nebula/OPEN-CHAT.md §2)
 
 
 class LadderStep(StrEnum):
@@ -602,6 +603,16 @@ class ChatItemKind(StrEnum):
     TOOL_RESULT = "tool_result"  # what the tool printed
     ANSWER = "answer"  # the grounded answer; ends a reply
     PLAIN = "plain"  # no answer, and why; ends a reply
+
+
+class AnswerSource(StrEnum):
+    """Where a block of Nebula's answer came from; it sets the block's check and its label
+    (docs/nebula/OPEN-CHAT.md §2). A company's figures come from Glint or the web, never from
+    what the model knows."""
+
+    GLINT = "glint"  # figures and excerpts Glint's tools printed; today's grounding
+    WEB = "web"  # what a web search or fetch in this reply found; each block names its URLs
+    GENERAL = "general"  # what Nebula knows: definitions, arithmetic, code; no company figure
 
 
 class ChatFigureSource(StrEnum):

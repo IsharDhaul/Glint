@@ -7220,6 +7220,44 @@
         "title": "AgentTurn",
         "description": "One turn. The decision fields (WT-64) are the analyst's choices, read from its answer:\nnull on risk and PM turns, on withheld turns and on rows stored before WT-64."
       },
+      "AnswerBlock": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/AnswerSource"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Markdown subset (OPEN-CHAT.md D4): bullet and numbered lists, tables, fenced code, bold. No headings, links, images or raw HTML"
+          },
+          "cites": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cites",
+            "description": "`glint` blocks: ids of the figures and excerpts used"
+          },
+          "urls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Urls",
+            "description": "`web` blocks: the pages it rests on, each one a source of this reply"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "text",
+          "cites",
+          "urls"
+        ],
+        "title": "AnswerBlock",
+        "description": "One part of an answer, tagged with where it came from (docs/nebula/OPEN-CHAT.md §2). The\ntag sets the check the block passed and the label the page shows."
+      },
       "AnswerLabel": {
         "type": "string",
         "enum": [
@@ -7229,6 +7267,16 @@
         ],
         "title": "AnswerLabel",
         "description": "The call classifier's label for one analyst question (WT-30)."
+      },
+      "AnswerSource": {
+        "type": "string",
+        "enum": [
+          "glint",
+          "web",
+          "general"
+        ],
+        "title": "AnswerSource",
+        "description": "Where a block of Nebula's answer came from; it sets the block's check and its label\n(docs/nebula/OPEN-CHAT.md §2). A company's figures come from Glint or the web, never from\nwhat the model knows."
       },
       "Applicability": {
         "properties": {
@@ -7804,7 +7852,16 @@
           "text": {
             "type": "string",
             "title": "Text",
-            "description": "The prose. Every figure in it is one a tool printed"
+            "description": "The whole answer as text; filled from `blocks` when left out",
+            "default": ""
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerBlock"
+            },
+            "type": "array",
+            "title": "Blocks",
+            "description": "The answer in order; a pre-wave-16 answer is one block"
           },
           "cites": {
             "items": {
@@ -7812,7 +7869,7 @@
             },
             "type": "array",
             "title": "Cites",
-            "description": "Ids of the figures and excerpts the prose rests on"
+            "description": "Ids of the figures and excerpts the answer rests on"
           },
           "choices": {
             "items": {
@@ -7853,6 +7910,7 @@
         "type": "object",
         "required": [
           "text",
+          "blocks",
           "cites",
           "choices",
           "unknowns",
@@ -7861,7 +7919,7 @@
           "grounding"
         ],
         "title": "ChatAnswer",
-        "description": "Nebula's answer, after grounding. Research, not a decision: it describes and asks\n(principle 5)."
+        "description": "Nebula's answer, after grounding. Research, not a decision: it describes and asks\n(principle 5).\n\nSince wave 16 an answer is `blocks`. `text` stays beside them: the blocks' text joined by a\nblank line, for the CLI and search. An answer stored before wave 16 has only `text` and\n`cites`, and reads as one `glint` block. The lists after them may be empty: a simple answer\nhas no choices, unknowns, questions or actions."
       },
       "ChatEffort": {
         "type": "string",
@@ -8377,6 +8435,14 @@
             ],
             "title": "Error",
             "description": "Why the tool had nothing, in words; null when ok"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/ChatWebSource"
+            },
+            "type": "array",
+            "title": "Sources",
+            "description": "The pages a web search or fetch returned; else empty"
           }
         },
         "additionalProperties": false,
@@ -8392,7 +8458,7 @@
           "error"
         ],
         "title": "ChatToolResult",
-        "description": "What the tool printed. `view` is the tool's own payload for the page (a screen's funnel, a\ncomps table); its shape belongs to the tool."
+        "description": "What the tool printed. `view` is the tool's own payload for the page (a screen's funnel, a\ncomps table); its shape belongs to the tool. A web search or fetch is a step like any tool:\nits pages are in `sources`."
       },
       "ChatUserMessage": {
         "properties": {
@@ -8407,6 +8473,38 @@
           "text"
         ],
         "title": "ChatUserMessage"
+      },
+      "ChatWebSource": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "page_age": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Age",
+            "description": "As the search reported it, if it did"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "url",
+          "title"
+        ],
+        "title": "ChatWebSource",
+        "description": "A page a web search found or a web fetch read in this reply (wave 16, docs/nebula/\nOPEN-CHAT.md). A `web` block may name only these URLs."
       },
       "Claim": {
         "properties": {
@@ -9165,6 +9263,19 @@
               }
             ],
             "title": "Build Id"
+          },
+          "web_searches": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Web Searches",
+            "description": "Web searches the reply made; null before wave 16"
           }
         },
         "additionalProperties": false,
