@@ -90,6 +90,17 @@ chat:
   max_tool_rounds: 8
   max_message_chars: 8000
   max_history_tokens: 150000
+  # Web search and fetch (wave 16, docs/nebula/OPEN-CHAT.md D1: on, at most 5 searches a reply).
+  # Price read on 2026-12-19 from https://platform.claude.com/docs/en/about-claude/pricing: web
+  # search is $10 per 1,000 searches plus the tokens of its results (a failed search isn't
+  # billed); web fetch has no charge beyond the tokens of the page it reads.
+  web:
+    enabled: true
+    max_searches: 5
+    fetch: true
+    usd_per_search: 0.01
+    off_at: reduce          # the spend ladder turns web search off first, before any other chat work
+    blocked_domains: []
 
 # Grounding (principle 10): one retry carrying the reason, then the plain view.
 retry:

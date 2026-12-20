@@ -17,7 +17,7 @@ from glint.contracts.config import (
     load_stress,
     load_valuation,
 )
-from glint.contracts.enums import ModelRole
+from glint.contracts.enums import LadderStep, ModelRole
 from glint.contracts.metrics import load_registry
 
 
@@ -75,6 +75,32 @@ def test_the_chat_block_offers_priced_models_and_its_defaults() -> None:
     )
     bad({"models": [base["chat"]["models"][1]] * 2}, "twice")
     bad({"max_tool_rounds": 0}, "greater than 0")
+
+
+def test_the_chat_web_block_is_on_capped_and_priced() -> None:
+    # Wave 16 (docs/nebula/OPEN-CHAT.md D1): web search on, at most 5 a reply, priced per search,
+    # and the first thing the spend ladder turns off.
+    cfg = load_llm()
+    assert cfg.chat is not None and cfg.chat.web is not None
+    web = cfg.chat.web
+    assert (web.enabled, web.max_searches, web.fetch) == (True, 5, True)
+    assert web.usd_per_search == 0.01  # $10 per 1,000 searches, read 2026-12-19
+    assert web.off_at is LadderStep.REDUCE and web.blocked_domains == []
+
+    base = cfg.model_dump(mode="json")
+    no_web = {k: v for k, v in base["chat"].items() if k != "web"}
+    assert LlmConfig.model_validate({**base, "chat": no_web}).chat.web is None  # pyright: ignore[reportOptionalMemberAccess]
+
+    def bad(change: dict[str, object], match: str) -> None:
+        web = {**base["chat"]["web"], **change}
+        with pytest.raises(ValidationError, match=match):
+            LlmConfig.model_validate({**base, "chat": {**base["chat"], "web": web}})
+
+    bad({"max_searches": 11}, "less than or equal to 10")
+    bad({"max_searches": -1}, "greater than or equal to 0")
+    bad({"off_at": "never"}, "'reduce' or 'essential'")
+    bad({"usd_per_search": -0.01}, "greater than or equal to 0")
+    bad({"surprise": True}, "Extra inputs")
 
 
 def test_mandate_config_loads_with_the_plan_defaults() -> None:

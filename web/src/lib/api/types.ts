@@ -1400,11 +1400,42 @@ export interface components {
             cited_evidence?: string[] | null;
         };
         /**
+         * AnswerBlock
+         * @description One part of an answer, tagged with where it came from (docs/nebula/OPEN-CHAT.md §2). The
+         *     tag sets the check the block passed and the label the page shows.
+         */
+        AnswerBlock: {
+            source: components["schemas"]["AnswerSource"];
+            /**
+             * Text
+             * @description Markdown subset (OPEN-CHAT.md D4): bullet and numbered lists, tables, fenced code, bold. No headings, links, images or raw HTML
+             */
+            text: string;
+            /**
+             * Cites
+             * @description `glint` blocks: ids of the figures and excerpts used
+             */
+            cites: string[];
+            /**
+             * Urls
+             * @description `web` blocks: the pages it rests on, each one a source of this reply
+             */
+            urls: string[];
+        };
+        /**
          * AnswerLabel
          * @description The call classifier's label for one analyst question (WT-30).
          * @enum {string}
          */
         AnswerLabel: "answered" | "partly_answered" | "deflected";
+        /**
+         * AnswerSource
+         * @description Where a block of Nebula's answer came from; it sets the block's check and its label
+         *     (docs/nebula/OPEN-CHAT.md §2). A company's figures come from Glint or the web, never from
+         *     what the model knows.
+         * @enum {string}
+         */
+        AnswerSource: "glint" | "web" | "general";
         /**
          * Applicability
          * @description Where a metric is not meaningful (§4.5). Anything not listed is `ok`.
@@ -1674,16 +1705,27 @@ export interface components {
          * ChatAnswer
          * @description Nebula's answer, after grounding. Research, not a decision: it describes and asks
          *     (principle 5).
+         *
+         *     Since wave 16 an answer is `blocks`. `text` stays beside them: the blocks' text joined by a
+         *     blank line, for the CLI and search. An answer stored before wave 16 has only `text` and
+         *     `cites`, and reads as one `glint` block. The lists after them may be empty: a simple answer
+         *     has no choices, unknowns, questions or actions.
          */
         ChatAnswer: {
             /**
              * Text
-             * @description The prose. Every figure in it is one a tool printed
+             * @description The whole answer as text; filled from `blocks` when left out
+             * @default
              */
             text: string;
             /**
+             * Blocks
+             * @description The answer in order; a pre-wave-16 answer is one block
+             */
+            blocks: components["schemas"]["AnswerBlock"][];
+            /**
              * Cites
-             * @description Ids of the figures and excerpts the prose rests on
+             * @description Ids of the figures and excerpts the answer rests on
              */
             cites: string[];
             /**
@@ -1907,7 +1949,8 @@ export interface components {
         /**
          * ChatToolResult
          * @description What the tool printed. `view` is the tool's own payload for the page (a screen's funnel, a
-         *     comps table); its shape belongs to the tool.
+         *     comps table); its shape belongs to the tool. A web search or fetch is a step like any tool:
+         *     its pages are in `sources`.
          */
         ChatToolResult: {
             /** Call Id */
@@ -1934,11 +1977,32 @@ export interface components {
              * @description Why the tool had nothing, in words; null when ok
              */
             error: string | null;
+            /**
+             * Sources
+             * @description The pages a web search or fetch returned; else empty
+             */
+            sources?: components["schemas"]["ChatWebSource"][];
         };
         /** ChatUserMessage */
         ChatUserMessage: {
             /** Text */
             text: string;
+        };
+        /**
+         * ChatWebSource
+         * @description A page a web search found or a web fetch read in this reply (wave 16, docs/nebula/
+         *     OPEN-CHAT.md). A `web` block may name only these URLs.
+         */
+        ChatWebSource: {
+            /** Url */
+            url: string;
+            /** Title */
+            title: string;
+            /**
+             * Page Age
+             * @description As the search reported it, if it did
+             */
+            page_age?: string | null;
         };
         /** Claim */
         Claim: {
@@ -2145,6 +2209,11 @@ export interface components {
             cost_usd?: number | null;
             /** Build Id */
             build_id?: string | null;
+            /**
+             * Web Searches
+             * @description Web searches the reply made; null before wave 16
+             */
+            web_searches?: number | null;
         };
         /**
          * ConversationListResponse

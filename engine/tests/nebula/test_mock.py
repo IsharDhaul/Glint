@@ -41,8 +41,9 @@ def test_the_mock_is_in_the_contract_s_shapes_and_says_it_is_illustrative(
     assert exported["_about"].startswith("Illustrative (principle 13)")
     options = NebulaOptionsResponse.model_validate(exported["options"])
     assert options.model_available and options.default_model == "claude-sonnet-5-5"
-    chats = [ConversationResponse.model_validate(c) for c in exported["conversations"]]
-    assert [c.conversation.id for c in chats] == [*mock.CHAT_IDS, mock.PLAIN_ID]
+    every = [ConversationResponse.model_validate(c) for c in exported["conversations"]]
+    assert [c.conversation.id for c in every] == [*mock.CHAT_IDS, mock.PLAIN_ID, *mock.SHOWN_IDS]
+    chats = every[:3]  # the recorded ones; wave 16's illustrative ones are tested below
     assert [c.conversation.title for c in chats] == [
         "What protects Adobe's margin?",
         "Find quality compounders and tell me who nearly made it",
@@ -89,3 +90,53 @@ def test_the_script_is_the_adobe_reply_and_every_plain_view(exported: dict[str, 
     reasons = plains["grounding_failed"]["grounding"]["reasons"]
     assert any("invented number 41.0%" in r for r in reasons)
     assert any('verdict phrase "undervalued"' in r for r in reasons)
+
+
+def test_wave_16_s_illustrative_chats_show_every_kind_of_block(exported: dict[str, Any]) -> None:
+    every = [ConversationResponse.model_validate(c) for c in exported["conversations"]]
+    define, news, mixed = every[3:]
+    assert [c.conversation.title for c in (define, news, mixed)] == [
+        "Illustrative: What is ROIC?",
+        "Illustrative: the latest news on SYN0033",
+        "Illustrative: SYN0033's return on capital and the news",
+    ]
+    answers = [c.items[-1].answer for c in (define, news, mixed)]
+    assert all(a is not None for a in answers)
+    define_a, news_a, mixed_a = (a for a in answers if a is not None)
+    assert [b.source.value for b in define_a.blocks] == ["general"]
+    assert "**" in define_a.text and "\n- " in define_a.text  # bold and a list
+    assert [b.source.value for b in news_a.blocks] == ["web", "web"]
+    assert [b.source.value for b in mixed_a.blocks] == ["glint", "general", "web"]
+    assert "| --- |" in mixed_a.blocks[1].text  # a table
+    assert [c.items[-1].web_searches for c in (define, news, mixed)] == [0, 1, 2]
+    for chat in (define, news, mixed):
+        assert chat.build_id == "synthetic" and chat.items[-1].cost_usd is None  # none invented
+        assert [i.seq for i in chat.items] == list(range(1, len(chat.items) + 1))
+        found = {s.url for i in chat.items if i.tool_result for s in i.tool_result.sources}
+        cited = {u for i in chat.items if i.answer for b in i.answer.blocks for u in b.urls}
+        assert cited <= found  # a web block names only pages this reply found
+        searches = [i for i in chat.items if i.tool_call and i.tool_call.tool == "web_search"]
+        assert len(searches) == chat.items[-1].web_searches
+
+
+def test_the_mixed_chat_cites_a_figure_its_own_step_printed(exported: dict[str, Any]) -> None:
+    mixed = ConversationResponse.model_validate(exported["conversations"][5])
+    printed = {f.id: f for i in mixed.items if i.tool_result for f in i.tool_result.figures}
+    answer = mixed.items[-1].answer
+    assert answer is not None and answer.blocks[0].cites == ["f9"]
+    roic = printed["f9"]
+    assert roic.metric_id == "roic" and roic.text in answer.blocks[0].text
+
+
+def test_every_web_page_in_the_mock_is_on_example_com(exported: dict[str, Any]) -> None:
+    def urls(value: object) -> list[str]:
+        if isinstance(value, str):
+            return [value] if value.startswith(("http://", "https://")) else []
+        if isinstance(value, dict):
+            return [u for v in value.values() for u in urls(v)]  # pyright: ignore[reportUnknownVariableType, reportUnknownArgumentType]
+        if isinstance(value, list):
+            return [u for v in value for u in urls(v)]  # pyright: ignore[reportUnknownVariableType, reportUnknownArgumentType]
+        return []
+
+    found = urls(exported)
+    assert len(found) >= 5 and all(u.startswith("https://example.com/") for u in found)

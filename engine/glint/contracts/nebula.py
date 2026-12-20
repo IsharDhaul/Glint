@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from glint.contracts.api import ApiResponse, CellNote, CellValue
 from glint.contracts.enums import (
+    AnswerSource,
     Basis,
     ChatEffort,
     ChatFigureSource,
@@ -25,6 +26,17 @@ from glint.contracts.llm import GroundingResult
 
 class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+class _Served(_Model):
+    """A shape the API only sends. Its schema is the serialized one, so a field with a default
+    (always present in what is sent) is still required in the TypeScript types."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_mode_override="serialization",
+        json_schema_serialization_defaults_required=True,
+    )
 
 
 # --- what the composer offers ---------------------------------------------------------------------
@@ -102,9 +114,19 @@ class ChatToolCall(_Model):
     input: dict[str, Any]
 
 
+class ChatWebSource(_Model):
+    """A page a web search found or a web fetch read in this reply (wave 16, docs/nebula/
+    OPEN-CHAT.md). A `web` block may name only these URLs."""
+
+    url: str
+    title: str
+    page_age: str | None = Field(default=None, description="As the search reported it, if it did")
+
+
 class ChatToolResult(_Model):
     """What the tool printed. `view` is the tool's own payload for the page (a screen's funnel, a
-    comps table); its shape belongs to the tool."""
+    comps table); its shape belongs to the tool. A web search or fetch is a step like any tool:
+    its pages are in `sources`."""
 
     call_id: str
     tool: str
@@ -114,6 +136,10 @@ class ChatToolResult(_Model):
     excerpts: list[ChatExcerpt]
     view: dict[str, Any] | None
     error: str | None = Field(description="Why the tool had nothing, in words; null when ok")
+    sources: list[ChatWebSource] = Field(
+        default_factory=list[ChatWebSource],
+        description="The pages a web search or fetch returned; else empty",
+    )
 
 
 class ChatAction(_Model):
@@ -134,19 +160,71 @@ class ChatAction(_Model):
     costs: bool = Field(description="True: the page it opens can go on to call a model")
 
 
-class ChatAnswer(_Model):
-    """Nebula's answer, after grounding. Research, not a decision: it describes and asks
-    (principle 5)."""
+class AnswerBlock(_Served):
+    """One part of an answer, tagged with where it came from (docs/nebula/OPEN-CHAT.md §2). The
+    tag sets the check the block passed and the label the page shows."""
 
-    text: str = Field(description="The prose. Every figure in it is one a tool printed")
-    cites: list[str] = Field(description="Ids of the figures and excerpts the prose rests on")
-    choices: list[str] = Field(
-        description="Assumptions and filters Nebula chose, each in a sentence. Shown as choices"
+    source: AnswerSource
+    text: str = Field(
+        description="Markdown subset (OPEN-CHAT.md D4): bullet and numbered lists, tables, fenced "
+        "code, bold. No headings, links, images or raw HTML"
     )
-    unknowns: list[str] = Field(description="What it doesn't know")
-    questions: list[str] = Field(description="Questions this raises")
-    actions: list[ChatAction]
+    cites: list[str] = Field(
+        default_factory=list, description="`glint` blocks: ids of the figures and excerpts used"
+    )
+    urls: list[str] = Field(
+        default_factory=list,
+        description="`web` blocks: the pages it rests on, each one a source of this reply",
+    )
+
+    @model_validator(mode="after")
+    def _fits_source(self) -> Self:
+        if self.source is AnswerSource.WEB and not self.urls:
+            raise ValueError("a web block names at least one URL")
+        if self.source is not AnswerSource.WEB and self.urls:
+            raise ValueError(f"a {self.source.value} block names no URL")
+        if self.source is not AnswerSource.GLINT and self.cites:
+            raise ValueError(f"a {self.source.value} block cites no Glint figure")
+        return self
+
+
+class ChatAnswer(_Served):
+    """Nebula's answer, after grounding. Research, not a decision: it describes and asks
+    (principle 5).
+
+    Since wave 16 an answer is `blocks`. `text` stays beside them: the blocks' text joined by a
+    blank line, for the CLI and search. An answer stored before wave 16 has only `text` and
+    `cites`, and reads as one `glint` block. The lists after them may be empty: a simple answer
+    has no choices, unknowns, questions or actions."""
+
+    text: str = Field(
+        default="", description="The whole answer as text; filled from `blocks` when left out"
+    )
+    blocks: list[AnswerBlock] = Field(
+        default_factory=list[AnswerBlock],
+        description="The answer in order; a pre-wave-16 answer is one block",
+    )
+    cites: list[str] = Field(
+        default_factory=list, description="Ids of the figures and excerpts the answer rests on"
+    )
+    choices: list[str] = Field(
+        default_factory=list,
+        description="Assumptions and filters Nebula chose, each in a sentence. Shown as choices",
+    )
+    unknowns: list[str] = Field(default_factory=list, description="What it doesn't know")
+    questions: list[str] = Field(default_factory=list, description="Questions this raises")
+    actions: list[ChatAction] = Field(default_factory=list[ChatAction])
     grounding: GroundingResult
+
+    @model_validator(mode="after")
+    def _blocks_and_text(self) -> Self:
+        if not self.blocks and self.text:
+            self.blocks = [
+                AnswerBlock(source=AnswerSource.GLINT, text=self.text, cites=list(self.cites))
+            ]
+        elif self.blocks and not self.text:
+            self.text = "\n\n".join(b.text for b in self.blocks)
+        return self
 
 
 class ChatPlain(_Model):
@@ -175,6 +253,9 @@ class ConversationItem(_Model):
     effort: ChatEffort | None = None
     cost_usd: float | None = None
     build_id: str | None = None
+    web_searches: int | None = Field(
+        default=None, ge=0, description="Web searches the reply made; null before wave 16"
+    )
 
     @model_validator(mode="after")
     def _one_payload(self) -> Self:
