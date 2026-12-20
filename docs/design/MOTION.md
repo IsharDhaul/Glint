@@ -165,7 +165,7 @@ Agreed 11 Dec 2026 (docs/nebula/CHAT.md §6; built by WT-73). Typing in Home's b
 
 **Trigger.** The first printable character in either Home bar. A paste counts. Not during IME composition, and not with ⌘ or Ctrl held. Travelling sends nothing.
 
-**What must hold.** Typing is never blocked, and no keystroke is lost. Home's input takes keys until the route changes, and the composer takes focus and the caret when it lands. Between the two no text box has focus (Home's bar is blurred as its page is hidden, and the composer lands in a later commit: 50 to 170 ms on CI's runner), so a key pressed then is caught on the page and goes into the draft the composer lands with.
+**What must hold.** Typing is never blocked, and no keystroke is lost. Home's input takes keys until the route changes. The composer takes the words, the focus and the caret as soon as its box is in the document, not only when it lands: React can put the new page in the document and then wait, up to 500 ms, for a font the page starts to load, before the composer's own effects run. Keys, a paste and an input method's text in that wait go to the composer and reach the draft; Enter does nothing until it has landed. Should no text box have focus during a trip all the same, a key pressed then is caught on the page and goes into the draft the composer lands with.
 
 **Timeline** (the first arrival in a session, sky moving). The bar on Home and the composer on `/nebula` are one component at one size, so the bar only translates and its text stays live.
 
